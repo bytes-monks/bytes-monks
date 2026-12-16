@@ -8,38 +8,36 @@ const sections = [
   {
     title: 'Introduction',
     content:
-      'This policy explains what Bytes Monks ("we", "us") collects, why, who sees it, and what you can ask us to do with it. It covers bytesmonks.com, our web apps, and our Android apps on Google Play.',
+      'This privacy policy explains what Bytes Monks ("we", "us") collects, uses and shares, and what you can ask us to do with it. It covers our websites, our web apps, and every mobile app we publish on Google Play under the Bytes Monks name.',
   },
   {
     title: 'What This Covers',
     content: [
-      <><P>bytesmonks.com</P> — our website and contact form.</>,
-      <><P>Genify</P> (genify.bytesmonks.com) — file conversion and AI content generation.</>,
-      <><P>Form Temple</P> (formtemple.bytesmonks.com) — a form backend with spam protection.</>,
-      <><P>Cosmo Eats Stars</P> (Google Play, com.bytesmonks.CosmoEatStar) — an arcade game for Android.</>,
-      'New products fall under this policy unless we publish a separate one.',
+      <><P>Our websites</P> — bytesmonks.com and its contact forms.</>,
+      <><P>Our web apps</P> — the online products we run, with or without an account.</>,
+      <><P>Our mobile apps</P> — the apps and games we publish on Google Play.</>,
+      'Some apps have their own privacy policy, linked from their store page. Where one exists, it applies to that app and takes precedence over this page.',
     ],
   },
   {
     title: 'What We Collect',
     content: [
-      'Contact and account data: your name, email, and whatever you write in the contact form or when you open a web app account.',
-      'Web analytics: pages visited, time on site, rough location, device type and referrer, through Google Analytics and only after you accept cookies.',
-      <>Game analytics (<P>Cosmo Eats Stars</P>): session length, scores, level progress, crash reports, device model and OS version.</>,
-      <>Advertising ID (<P>Cosmo Eats Stars</P>): Google AdMob may read the Android Advertising ID to serve ads. You can reset it or opt out under Settings → Privacy → Ads on your device.</>,
-      <>Form submissions (<P>Form Temple</P>): whatever people submit to forms you build. We process it on your behalf as a data processor.</>,
-      <>Uploaded files (<P>Genify</P>): processed in memory for the conversion and discarded afterwards, unless you save them to your account.</>,
-      'Payment data: we never see your card number. A PCI-DSS Level 1 payment provider handles it and sends us a confirmation and invoice details.',
-      'Emails and documents exchanged during a client project.',
+      'What we collect depends on which product you use.',
+      <><P>Contact and account data</P> — your name, email, and whatever you write in a form or when you open an account.</>,
+      <><P>Content you give us</P> — files you upload and data you submit to a product, used to provide the feature you asked for. When a customer uses our product to collect data from other people, we process it on that customer's behalf.</>,
+      <><P>Website analytics</P> — pages visited, time on site, rough location, device type and referrer, through Google Analytics and only after you accept cookies.</>,
+      <><P>App activity and diagnostics</P> — session length, progress and crash reports, device model and OS version.</>,
+      <><P>Device and advertising data</P> — in apps that show ads, the ad provider reads your IP address, country, device model and OS version, and may read the Android Advertising ID. It does not use the Advertising ID for children or users of unknown age (see "Children's Privacy").</>,
+      <><P>Payment data</P> — we never see your card number. A PCI-DSS Level 1 payment provider handles it and sends us a confirmation and invoice details.</>,
+      <><P>Project data</P> — emails and documents exchanged during a client project.</>,
     ],
   },
   {
-    title: 'Mobile App Permissions (Cosmo Eats Stars)',
+    title: 'Mobile App Permissions',
     content: [
-      <><P>INTERNET</P> — to load ads and send crash reports.</>,
-      <><P>ACCESS_NETWORK_STATE</P> — to check for a connection before trying.</>,
-      'Nothing else. No camera, microphone, location, contacts or storage.',
-      'The game has no accounts and asks players for no names, emails or other identifying details.',
+      'Each app asks only for the permissions its features need. The full list is on its Google Play page.',
+      'Network permissions are used to load content and ads and to send crash reports.',
+      'If a feature needs a sensitive permission, such as camera, microphone, location, contacts or storage, the app asks you first and uses it only for that feature. You can refuse, or withdraw it later in your device settings.',
     ],
   },
   {
@@ -47,7 +45,7 @@ const sections = [
     content: [
       'To answer you and do the work you asked for.',
       'To run and fix our apps.',
-      <>To show ads in <P>Cosmo Eats Stars</P> through Google AdMob, within your device's ad settings.</>,
+      "To show ads in the apps that carry them, within your device's ad settings.",
       'To send invoices, project updates and account emails.',
       'To see how the site and apps perform overall, with consent where the law requires it.',
       'To meet legal obligations.',
@@ -55,14 +53,11 @@ const sections = [
   },
   {
     title: 'Advertising',
-    content: (
-      <>
-        <P>Cosmo Eats Stars</P> shows ads from Google AdMob (Google LLC), publisher ID <P>pub-3898970011871442</P>.
-        AdMob may use the Android Advertising ID and device details to serve them. To opt out of personalised
-        ads, open <P>Settings → Privacy → Ads</P> on your device. Google explains its side at
-        google.com/policies/privacy/partners.
-      </>
-    ),
+    content: [
+      'Some of our mobile apps show ads from Google AdMob (Google LLC). AdMob uses device data to serve them, measure them and detect fraud. Google explains its side at policies.google.com/technologies/partner-sites.',
+      <>To reset or delete your Advertising ID, or opt out of personalised ads, open <P>Settings → Privacy → Ads</P> on your device.</>,
+      'Children and users of unknown age only get non-personalised ads, with no interest-based advertising or remarketing.',
+    ],
   },
   {
     title: 'Cookies',
@@ -74,11 +69,13 @@ const sections = [
     content: [
       'We don\'t sell, rent or trade your personal data.',
       'Google Analytics — aggregated site usage, only with your consent.',
-      <>Google AdMob — ads in <P>Cosmo Eats Stars</P>, under Google's privacy policy.</>,
+      "Google AdMob — device data needed to serve ads in apps that carry them, under Google's privacy policy.",
+      'Crash reporting providers — crash logs and device details from our apps.',
       'Payment processors — only what is needed to take the payment.',
+      'Form delivery provider — receives what you send through our website forms and passes it to us.',
       'Cloud hosting providers — under data-processing agreements.',
       'Authorities — when the law, a court order, or someone\'s safety requires it.',
-      'Every processor is bound by contract to handle your data securely and only on our instructions.',
+      'Every processor acting for us is bound by contract to handle your data securely and only on our instructions.',
     ],
   },
   {
@@ -86,9 +83,9 @@ const sections = [
     content: [
       'Contact form submissions: up to 2 years.',
       'Client project data: 5 years after the project ends, for accounting and legal reasons.',
-      <>Web app accounts (<P>Genify</P>, <P>Form Temple</P>): while the account is open and up to 1 year after deletion, unless the law requires longer.</>,
-      <><P>Cosmo Eats Stars</P>: anonymised crash and analytics data for up to 12 months. We keep no player profiles.</>,
-      <>Uploaded files (<P>Genify</P>): not kept after the conversion unless you save them.</>,
+      'Accounts and their data: while the account is open, then deleted as described in "Deleting Your Account and Data".',
+      'App diagnostics and analytics: up to 12 months.',
+      'Uploaded files: not kept after processing unless you save them to your account.',
       'You can ask us to delete your data at any time. See "Your Rights".',
     ],
   },
@@ -106,36 +103,23 @@ const sections = [
     ],
   },
   {
-    title: 'Deleting Your Account',
-    content: (
-      <>
-        To delete a <P>Genify</P> or <P>Form Temple</P> account and its data, email contact@bytesmonks.com with the
-        subject "Account Deletion Request". We do it within 14 business days and confirm by email.{' '}
-        <P>Cosmo Eats Stars</P> has no accounts and stores no personal data on our servers, so there is nothing to
-        delete beyond opting out of ad personalisation on your device.
-      </>
-    ),
+    title: 'Deleting Your Account and Data',
+    content: [
+      <>To delete an account with any Bytes Monks app, and the data tied to it, email <a href="mailto:contact@bytesmonks.com?subject=Account%20Deletion%20Request" className="link-ink">contact@bytesmonks.com</a> with the subject <P>"Account Deletion Request"</P>. Write from the address on the account and name the app.</>,
+      'We delete the account and its data within 14 business days and confirm by email. Deactivating or freezing an account does not count as deletion.',
+      'We keep only what the law requires, such as invoices, or what we need for security and fraud prevention, and only for as long as that reason lasts.',
+      'You can also ask us to delete some or all of your data without closing your account, or if you never had one. Use the same address with the subject "Data Deletion Request".',
+    ],
   },
   {
     title: "Children's Privacy",
     content: [
-      'bytesmonks.com, Genify and Form Temple are not for children under 13 (under 16 in the EEA). We do not knowingly collect their data.',
-      <>
-        <P>Cosmo Eats Stars</P> is open to all ages, so we treat every player as if they might be a child.
-        Child-directed treatment is on for the whole app, no Advertising ID or persistent identifier is used
-        for profiling, all ads are non-personalised and family-safe, and no personal data is collected from
-        anyone. Full details are in the <P>Cosmo Eats Stars Privacy Policy</P> at
-        bytesmonks.com/cosmo-eat-stars/privacy.
-      </>,
-      <>
-        <P>COPPA (US):</P> we do not knowingly collect personal information from children under 13 without
-        verifiable parental consent. Cosmo Eats Stars collects none, so no consent flow is needed.
-      </>,
-      <>
-        <P>GDPR Article 8 (EEA):</P> for EEA players the game also sets AdMob's tagForUnderAgeOfConsent flag,
-        applying the strictest data rules regardless of age.
-      </>,
-      'If you think your child has given us personal data, email contact@bytesmonks.com with the subject "Child Data Deletion". We investigate and delete anything we find within 14 business days.',
+      'Our websites and web apps are not for children under 13 (under 16 in the EEA). We do not knowingly collect their data.',
+      'Some of our mobile apps are open to all ages. In those apps we give the protections below to every child and to anyone whose age we do not know.',
+      <><P>No tracking.</P> For those users we do not collect names, contact details, precise location or photos, and the Advertising ID and other persistent identifiers are not used to track or profile them.</>,
+      <><P>Safe ads.</P> They only see non-personalised, family-safe ads, served through ad SDKs certified under the Google Play Families programme.</>,
+      <><P>The law.</P> We follow the Google Play Families policy, COPPA in the US, and GDPR Article 8 in the EEA. We do not knowingly collect personal information from a child without the parental consent the law requires.</>,
+      <><P>Parents and guardians</P> can ask what we hold about their child, or have it deleted. Email contact@bytesmonks.com with the subject "Child Data Deletion". We investigate and delete anything we find within 14 business days.</>,
     ],
   },
   {
@@ -170,7 +154,7 @@ export default function PrivacyPolicy() {
     <LegalLayout
       title="Privacy Policy"
       subtitle="Legal"
-      lastUpdated="April 9, 2026"
+      lastUpdated="December 17, 2026"
       sections={sections}
     />
   );
