@@ -3,6 +3,7 @@ import { Menu, X } from 'lucide-react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Mark, Wordmark } from './Logo';
 import { prefetchRoute } from '../routes';
+import { services } from '../data/services';
 
 // Plain labels for wayfinding; the monastic name stays as a caption in the
 // mobile menu, and in every section eyebrow.
@@ -20,6 +21,7 @@ const CTAS: Record<string, { label: string; short: string; to: string }> = {
   '/talent-sourcing': { label: 'Send a Brief', short: 'Brief', to: '/talent-sourcing#brief' },
   '/product-sourcing': { label: 'Get a Quote', short: 'Quote', to: '/product-sourcing#brief' },
   '/hiring': { label: 'See Open Roles', short: 'Roles', to: '/hiring#positions' },
+  ...Object.fromEntries(services.map((s) => [s.path, { label: 'Start a Project', short: 'Contact', to: `${s.path}#contact` }])),
 };
 const DEFAULT_CTA = { label: 'Commission Work', short: 'Contact', to: '/#contact' };
 

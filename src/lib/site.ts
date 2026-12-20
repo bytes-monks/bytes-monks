@@ -2,6 +2,8 @@
 // Consumed at runtime by <Seo /> and at build time by scripts/generate-sitemap.mjs
 // and scripts/prerender.mjs. Keep every route the router serves listed here.
 
+import { services } from '../data/services';
+
 export const SITE_URL = 'https://bytesmonks.com';
 export const SITE_NAME = 'Bytes Monks';
 export const SITE_LOCALE = 'en_US';
@@ -63,6 +65,20 @@ export const ROUTES: RouteMeta[] = [
     changefreq: 'weekly',
     priority: 1.0,
   },
+  ...services.map((s): RouteMeta => ({
+    path: s.path,
+    entry: 'src/pages/ServicePage.tsx',
+    title: s.title,
+    description: s.description,
+    keywords: s.keywords,
+    ogType: 'website',
+    breadcrumb: [
+      { name: 'Home', path: '/' },
+      { name: s.subtitle, path: s.path },
+    ],
+    changefreq: 'monthly',
+    priority: 0.9,
+  })),
   {
     path: '/talent-sourcing',
     entry: 'src/pages/TalentSourcing.tsx',

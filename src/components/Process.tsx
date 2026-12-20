@@ -1,6 +1,6 @@
 import { Reveal } from './monastic';
 
-const rule = [
+export const processSteps = [
   {
     num: 'I',
     title: 'Audiamus',
@@ -50,9 +50,9 @@ export default function Process() {
       <div style={{ position: 'relative' }}>
         <div className="rule-rail" style={{ position: 'absolute', left: 78, top: 0, bottom: 0, width: 1, background: 'var(--rule)' }} aria-hidden />
 
-        {rule.map((r, i) => (
+        {processSteps.map((r, i) => (
           <Reveal key={r.num} delay={i * 100}>
-            <div className="rule-row" style={{ display: 'grid', gridTemplateColumns: '80px minmax(0, 1fr) minmax(0, 1.4fr) 240px', gap: 40, alignItems: 'start', padding: '48px 0', borderBottom: i < rule.length - 1 ? '1px solid var(--rule-soft)' : 'none', position: 'relative' }}>
+            <div className="rule-row" style={{ display: 'grid', gridTemplateColumns: '80px minmax(0, 1fr) minmax(0, 1.4fr) 240px', gap: 40, alignItems: 'start', padding: '48px 0', borderBottom: i < processSteps.length - 1 ? '1px solid var(--rule-soft)' : 'none', position: 'relative' }}>
               <div style={{ position: 'relative' }}>
                 <div className="rule-dot" aria-hidden style={{ width: 24, height: 24, borderRadius: '50%', background: 'var(--bg)', border: '2px solid var(--vermillion)', position: 'absolute', left: 67, top: 10, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <div style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--vermillion)' }} />

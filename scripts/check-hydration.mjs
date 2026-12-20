@@ -66,6 +66,7 @@ const ROUTES = [
   ['/terms', 'dist/terms.html'],
   ['/refund', 'dist/refund.html'],
   ['/cosmo-eat-stars/privacy', 'dist/cosmo-eat-stars/privacy.html'],
+  ...['ai-development', 'custom-software-development', 'data-engineering', 'devops-cloud'].map((s) => [`/services/${s}`, `dist/services/${s}.html`]),
 ]
 
 let failures = 0
