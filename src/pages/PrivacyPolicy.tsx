@@ -20,6 +20,16 @@ const sections = [
     ],
   },
   {
+    title: 'Our Apps',
+    content: [
+      'This policy applies to every app published by Bytes Monks, including:',
+      <><P>InkKnow: HSK Chinese Cards</P> — Android app on <a href="https://play.google.com/store/apps/details?id=com.bytesmonks.inkknow" className="link-ink">Google Play</a> (com.bytesmonks.inkknow).</>,
+      <><P>Cosmo Eats Stars</P> — Android game on <a href="https://play.google.com/store/apps/details?id=com.bytesmonks.CosmoEatStar" className="link-ink">Google Play</a> (com.bytesmonks.CosmoEatStar). It also has <a href="/cosmo-eat-stars/privacy" className="link-ink">its own privacy policy</a>.</>,
+      <><P>Genify</P> — genify.bytesmonks.com.</>,
+      <><P>Form Temple</P> — formtemple.bytesmonks.com.</>,
+    ],
+  },
+  {
     title: 'What We Collect',
     content: [
       'What we collect depends on which product you use.',
@@ -154,7 +164,7 @@ export default function PrivacyPolicy() {
     <LegalLayout
       title="Privacy Policy"
       subtitle="Legal"
-      lastUpdated="December 17, 2026"
+      lastUpdated="December 20, 2026"
       sections={sections}
     />
   );
