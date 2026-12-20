@@ -292,6 +292,20 @@ body::after {
 }
 .inkbleed { animation: inkbleed 1.4s cubic-bezier(.2,.8,.2,1) both; }
 
+/* The search phrase inside each page's h1, set small above the brand line */
+.h1-kicker {
+  display: block;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-style: normal;
+  font-weight: 500;
+  font-size: clamp(11px, 1vw, 13px);
+  line-height: 1.5;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 20px;
+}
+
 @keyframes slide-up { from { opacity: 0; transform: translateY(100px); } to { opacity: 1; transform: none; } }
 @keyframes slide-down { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
 

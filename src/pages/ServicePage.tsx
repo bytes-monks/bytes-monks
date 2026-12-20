@@ -34,7 +34,7 @@ export default function ServicePage({ id }: { id: string }) {
             <Link to="/#services" className="mono" style={{ fontSize: 10, letterSpacing: '0.2em', color: 'var(--ink-faint)', textTransform: 'uppercase', textDecoration: 'none' }}>← All services</Link>
           </div>
           <h1 className="serif" style={{ fontSize: 'clamp(40px, 6.5vw, 92px)', lineHeight: 0.95, fontWeight: 500, letterSpacing: '-0.025em', maxWidth: 1000 }}>
-            <span className="mono" style={{ display: 'block', fontSize: 'clamp(11px, 1vw, 13px)', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--ink-soft)', marginBottom: 20, lineHeight: 1.5 }}>{svc.headline}</span>
+            <span className="h1-kicker">{svc.headline}</span>
             <span className="italic" style={{ color: 'var(--vermillion)' }}>{svc.oath}</span>
           </h1>
           <p className="serif" style={{ fontSize: 'clamp(19px, 1.6vw, 22px)', color: 'var(--ink-soft)', maxWidth: 640, lineHeight: 1.55, marginTop: 28 }}>
