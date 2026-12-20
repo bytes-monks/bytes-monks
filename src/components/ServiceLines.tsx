@@ -73,7 +73,7 @@ export default function ServiceLines() {
                 ))}
               </ul>
 
-              <Link to={l.to} className="link-ink serif italic" style={{ marginTop: 'auto', alignSelf: 'flex-start', fontSize: 19 }}>
+              <Link to={l.to} data-cta={`line${l.to.replace("/", "-")}`} className="link-ink serif italic" style={{ marginTop: 'auto', alignSelf: 'flex-start', fontSize: 19 }}>
                 {l.cta} →
               </Link>
             </div>

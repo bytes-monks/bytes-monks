@@ -33,7 +33,7 @@ const sections = [
     title: 'What We Collect',
     content: [
       'What we collect depends on which product you use.',
-      <><P>Contact and account data</P> — your name, email, and whatever you write in a form or when you open an account.</>,
+      <><P>Contact and account data</P> — your name, email, and whatever you write in a form or when you open an account. A website form also sends the page you started on, the site that linked you there, and any campaign tags in the link, so we know how you found us.</>,
       <><P>Content you give us</P> — files you upload and data you submit to a product, used to provide the feature you asked for. When a customer uses our product to collect data from other people, we process it on that customer's behalf.</>,
       <><P>Website analytics</P> — pages visited, time on site, rough location, device type and referrer, through Google Analytics and only after you accept cookies.</>,
       <><P>App activity and diagnostics</P> — session length, progress and crash reports, device model and OS version.</>,

@@ -78,6 +78,10 @@ export default function Portfolio() {
           </Reveal>
         ))}
       </div>
+
+      <a href="#contact" className="link-ink serif italic" data-cta="portfolio" style={{ display: 'inline-block', marginTop: 48, fontSize: 20 }}>
+        Have a similar problem? Tell us about it →
+      </a>
     </section>
   );
 }

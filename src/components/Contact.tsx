@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Ornament } from './monastic';
 import { FORM_ENDPOINT } from './sourcingUi';
-import { track } from '../lib/track';
+import { leadSource, track } from '../lib/track';
 import { services } from '../data/services';
 
 const projectTypes = [
@@ -67,7 +67,7 @@ export default function Contact({ topic = '' }: { topic?: string }) {
       const res = await fetch(FORM_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...formData, plan: plan || undefined, formType: 'contact', page: window.location.pathname }),
+        body: JSON.stringify({ ...formData, plan: plan || undefined, formType: 'contact', page: window.location.pathname, ...leadSource() }),
         signal: controller.signal,
       });
       if (!res.ok) throw new Error('Request failed');
@@ -75,6 +75,7 @@ export default function Contact({ topic = '' }: { topic?: string }) {
       track('generate_lead', { form_type: 'contact', project_type: formData.projectType, plan: plan || undefined });
     } catch {
       setStatus('error');
+      track('form_error', { form_type: 'contact' });
     } finally {
       clearTimeout(timeout);
     }

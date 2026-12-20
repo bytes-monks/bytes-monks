@@ -20,13 +20,14 @@ function App() {
       <Navigation />
       <main id="main" tabIndex={-1}>
         <Hero />
+        {/* Proof straight after the offer: who we have worked with, then what we do */}
+        <Sponsors />
         <About />
         <Services />
         <Process />
         <Portfolio />
-        <WhyChooseUs />
         <Testimonials />
-        <Sponsors />
+        <WhyChooseUs />
         <ServiceLines />
         <CTA />
         <Contact />

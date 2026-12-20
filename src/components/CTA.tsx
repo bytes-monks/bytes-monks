@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { Reveal } from './monastic';
 
 export default function CTA() {
@@ -38,6 +39,9 @@ export default function CTA() {
               <p className="mono" style={{ fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--ink-faint)', textAlign: 'center', marginTop: 4 }}>
                 24-hour reply · no commitment
               </p>
+              <Link to="/pricing" className="link-ink serif italic" data-cta="closing-pricing" style={{ fontSize: 16, textAlign: 'center' }}>
+                See plans &amp; prices →
+              </Link>
             </div>
           </div>
         </div>

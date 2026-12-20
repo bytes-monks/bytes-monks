@@ -5,7 +5,7 @@ import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
 import Seo from '../components/Seo';
 import { Reveal, Ornament } from '../components/monastic';
-import { Field, FaqRow, SectionHead, SuccessPanel, useFormSubmit, FORM_ENDPOINT } from '../components/sourcingUi';
+import { Field, FaqRow, SectionHead, SuccessPanel, useFormSubmit, FORM_ENDPOINT, MoreDetails } from '../components/sourcingUi';
 import {
   bench, disciplines, engagements, faqs, proof, rite, vetting,
 } from '../data/talentSourcing';
@@ -132,11 +132,13 @@ function SourcingForms({ side, setSide }: { side: Side; setSide: (s: Side) => vo
             <Field id="company" label="Company" placeholder="Company or project" disabled={disabled} />
             <Field id="role" label="Role you are hiring for" placeholder="Senior backend engineer" required disabled={disabled} />
             <Field id="discipline" label="Discipline" disabled={disabled} options={[...disciplines.map((d) => `${d.name} — ${d.subtitle}`), 'Not sure yet']} />
+            <MoreDetails>
             <Field id="seniority" label="Seniority" disabled={disabled} options={['Mid', 'Senior', 'Staff or Lead', 'Head or Director', 'Not sure yet']} />
             <Field id="engagement" label="Engagement type" disabled={disabled} options={['Direct placement', 'Contract hands', 'Embedded squad', 'Undecided']} />
             <Field id="count" label="How many people" placeholder="1" disabled={disabled} />
             <Field id="start" label="Start date" placeholder="Immediately, or a date" disabled={disabled} />
             <Field id="band" label="Salary or rate band" placeholder="Band, or “tell us the market”" disabled={disabled} />
+            </MoreDetails>
             <div style={{ gridColumn: '1 / -1' }}>
               <Field id="message" label="Anything else" placeholder="Anything else we should know before we start looking…" textarea disabled={disabled} />
             </div>
@@ -227,8 +229,8 @@ export default function TalentSourcing() {
               </p>
 
               <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
-                <a href="#brief" className="btn" onClick={() => setSide('brief')}>Send a Sourcing Brief →</a>
-                <a href="#join" className="btn btn-ghost" onClick={() => setSide('bench')}>Join the Bench</a>
+                <a href="#brief" data-cta="talent-hero-brief" className="btn" onClick={() => setSide('brief')}>Send a Sourcing Brief →</a>
+                <a href="#join" data-cta="talent-hero-join" className="btn btn-ghost" onClick={() => setSide('bench')}>Join the Bench</a>
               </div>
               <p className="mono" style={{ fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginTop: 18 }}>
                 Reply within 24 hours · no fee to candidates
@@ -397,7 +399,7 @@ export default function TalentSourcing() {
                   <p className="hand" style={{ fontSize: 25, color: 'var(--ink-faint)', marginTop: 20, maxWidth: 340 }}>
                     Anyone we wouldn't hire ourselves never reaches your inbox.
                   </p>
-                  <a href="#brief" className="btn" style={{ marginTop: 28 }}>Send a Sourcing Brief →</a>
+                  <a href="#brief" data-cta="talent-brief" className="btn" style={{ marginTop: 28 }}>Send a Sourcing Brief →</a>
                 </div>
               </Reveal>
               <Reveal delay={120}>

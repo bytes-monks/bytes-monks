@@ -4,6 +4,7 @@ import { Check, Minus, ExternalLink } from 'lucide-react';
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
 import Seo from '../components/Seo';
+import Contact from '../components/Contact';
 import { FaqRow } from '../components/sourcingUi';
 
 import { platformPlans, retainerPlans, saasProducts } from '../data/pricing';
@@ -13,9 +14,10 @@ import { faqs } from '../data/pricingFaqs';
 // fr/de browsers against the prerendered '1,999' and broke hydration (#418).
 const fmt = new Intl.NumberFormat('en-US');
 
-/** Plan CTAs carry the plan into the home form, which preselects the topic. */
-function planHref(name: string): string {
-  return `/?plan=${encodeURIComponent(name.toLowerCase())}#contact`;
+/** Plan CTAs carry the plan into the form at the foot of this page, which
+ *  preselects the topic, so choosing a plan never leaves the page. */
+function planHref(name: string) {
+  return { search: `?plan=${encodeURIComponent(name.toLowerCase())}`, hash: '#contact' };
 }
 
 // ─── Sub-components ───────────────────────────────────────────────────────────
@@ -134,7 +136,7 @@ export default function Pricing() {
                   ))}
                 </ul>
 
-                <Link to={planHref(plan.name)} className={plan.highlight ? 'btn' : 'btn btn-ghost'} style={{ justifyContent: 'center' }}>{plan.cta}</Link>
+                <Link to={planHref(plan.name)} data-cta={`plan-${plan.name.toLowerCase()}`} className={plan.highlight ? 'btn' : 'btn btn-ghost'} style={{ justifyContent: 'center' }}>{plan.cta}</Link>
               </div>
             </div>
           ))}
@@ -191,14 +193,14 @@ export default function Pricing() {
                     <span className="mono" style={{ fontSize: 11, color: 'var(--ink-soft)', letterSpacing: '0.04em' }}>Response SLA: <span style={{ color: 'var(--ink)', fontWeight: 600 }}>{plan.sla}</span></span>
                   </div>
 
-                  <Link to={planHref(plan.name)} className={plan.highlight ? 'btn' : 'btn btn-ghost'} style={{ justifyContent: 'center' }}>Get Started</Link>
+                  <Link to={planHref(plan.name)} data-cta={`retainer-${plan.name.toLowerCase()}`} className={plan.highlight ? 'btn' : 'btn btn-ghost'} style={{ justifyContent: 'center' }}>Get Started</Link>
                 </div>
               </div>
             ))}
           </div>
 
           <p className="serif italic" style={{ marginTop: 28, fontSize: 17, color: 'var(--ink-soft)' }}>
-            Odd scope, or a one-off project? <Link to="/?plan=project#contact" className="link-ink">Talk to us</Link> and we'll write you a proposal.
+            Odd scope, or a one-off project? <Link to={planHref('project')} data-cta="pricing-project" className="link-ink">Talk to us</Link> and we'll write you a proposal.
           </p>
         </div>
       </section>
@@ -301,13 +303,14 @@ export default function Pricing() {
               </p>
             </div>
             <div className="cta-side" style={{ borderLeft: '1px solid var(--rule)', background: 'color-mix(in oklch, var(--bg-deep) 50%, var(--bg))', padding: '48px', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 14, minWidth: 280 }}>
-              <Link to="/?plan=unsure#contact" className="btn" style={{ justifyContent: 'center' }}>Ask Which Plan Fits →</Link>
+              <Link to={planHref('unsure')} data-cta="pricing-unsure" className="btn" style={{ justifyContent: 'center' }}>Ask Which Plan Fits →</Link>
               <p className="mono" style={{ fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--ink-faint)', textAlign: 'center' }}>24-hour reply · no obligation</p>
             </div>
           </div>
         </div>
       </section>
 
+      <Contact />
       </main>
 
       <Footer />
