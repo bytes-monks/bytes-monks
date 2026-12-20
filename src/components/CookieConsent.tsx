@@ -1,5 +1,4 @@
 import { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { X } from 'lucide-react';
 import { CONSENT_OPEN_EVENT, installClickTracking } from '../lib/track';
@@ -93,17 +92,12 @@ export default function CookieConsent() {
   }
 
   return (
-    <AnimatePresence>
-      {visible && (
-        <motion.section
+    visible && (
+        <section
           ref={panelRef}
           aria-label="Cookie notice"
           className="cookie-notice"
-          initial={{ y: 100, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          exit={{ y: 100, opacity: 0 }}
-          transition={{ type: 'spring', stiffness: 260, damping: 28 }}
-          style={{ position: 'fixed', bottom: 20, left: 16, right: 16, zIndex: 100, maxWidth: 420, marginLeft: 'auto' }}
+          style={{ animation: 'slide-up 0.35s cubic-bezier(.2,.8,.2,1) both',  position: 'fixed', bottom: 20, left: 16, right: 16, zIndex: 100, maxWidth: 420, marginLeft: 'auto' }}
         >
           <div className="cookie-body" style={{ background: 'var(--bg)', border: '1px solid var(--ink)', boxShadow: '4px 4px 0 var(--ink)', padding: '20px 22px' }}>
             <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12, marginBottom: 16 }}>
@@ -124,8 +118,7 @@ export default function CookieConsent() {
               <button onClick={accept} className="btn" style={{ flex: 1, justifyContent: 'center', padding: '10px 14px' }}>Accept</button>
             </div>
           </div>
-        </motion.section>
-      )}
-    </AnimatePresence>
+        </section>
+    )
   );
 }

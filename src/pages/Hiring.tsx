@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { MapPin, Clock, Briefcase, Users, Globe } from 'lucide-react';
 import Navigation from '../components/Navigation';
@@ -27,13 +26,10 @@ function MetaPill({ icon: Icon, label }: { icon: React.ElementType; label: strin
   );
 }
 
-function JobCard({ job, index, open, onToggle }: { job: JobOffer; index: number; open: boolean; onToggle: (id: string) => void }) {
+function JobCard({ job, open, onToggle }: { job: JobOffer; open: boolean; onToggle: (id: string) => void }) {
   const detailId = `job-detail-${job.id}`;
   return (
-    <motion.div
-      initial={false}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.55, delay: index * 0.1 }}
+    <div
       className="folio"
       style={{ border: '1px solid var(--ink)', background: 'var(--bg)', boxShadow: '6px 6px 0 var(--rule)' }}
       onMouseEnter={(e) => (e.currentTarget.style.boxShadow = '10px 10px 0 var(--vermillion)')}
@@ -82,7 +78,7 @@ function JobCard({ job, index, open, onToggle }: { job: JobOffer; index: number;
 
         <JobDetails job={job} open={open} id={detailId} />
       </div>
-    </motion.div>
+    </div>
   );
 }
 
@@ -231,7 +227,7 @@ export default function Hiring() {
         </div>
 
         <div className="jobs-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 32 }}>
-          {jobs.map((job, i) => <JobCard key={job.id} job={job} index={i} open={openJobId === job.id} onToggle={toggle} />)}
+          {jobs.map((job) => <JobCard key={job.id} job={job} open={openJobId === job.id} onToggle={toggle} />)}
         </div>
       </section>
 

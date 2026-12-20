@@ -139,7 +139,7 @@ export default function Hero() {
           {/* Left */}
           <div>
             <Reveal delay={80}>
-              <h1 className="serif inkbleed" style={{ fontSize: 'clamp(46px, 6.7vw, 96px)', lineHeight: 0.92, fontWeight: 500, letterSpacing: '-0.02em', marginBottom: 24 }}>
+              <h1 className="serif" style={{ fontSize: 'clamp(46px, 6.7vw, 96px)', lineHeight: 0.92, fontWeight: 500, letterSpacing: '-0.02em', marginBottom: 24 }}>
                 We build your software, then <span className="italic" style={{ color: 'var(--vermillion)', fontWeight: 500 }}>keep it running</span>.
               </h1>
             </Reveal>

@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { Users, Layers, Globe, ShieldCheck } from 'lucide-react';
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
@@ -32,14 +31,10 @@ function romanToArabic(text: string): number {
  * the grid says these are not live individuals, and a green "available now" dot
  * would contradict it.
  */
-function HandCard({ hand, index }: { hand: Hand; index: number }) {
+function HandCard({ hand }: { hand: Hand }) {
   const disc = disciplines.find((d) => d.id === hand.discipline);
   return (
-    <motion.article
-      layout
-      initial={false}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, delay: Math.min(index, 6) * 0.05 }}
+    <article
       className="folio"
       style={{ border: '1px solid var(--ink)', background: 'var(--bg)', boxShadow: '5px 5px 0 var(--rule)', display: 'flex', flexDirection: 'column' }}
       onMouseEnter={(e) => (e.currentTarget.style.boxShadow = '9px 9px 0 var(--vermillion)')}
@@ -80,7 +75,7 @@ function HandCard({ hand, index }: { hand: Hand; index: number }) {
           </a>
         </div>
       </div>
-    </motion.article>
+    </article>
   );
 }
 
@@ -344,7 +339,7 @@ export default function TalentSourcing() {
 
           {visible.length ? (
             <div className="bench-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 24 }}>
-              {visible.map((h, i) => <HandCard key={h.ref} hand={h} index={i} />)}
+              {visible.map((h) => <HandCard key={h.ref} hand={h} />)}
             </div>
           ) : (
             <p className="serif italic" style={{ fontSize: 20, color: 'var(--ink-soft)', padding: '40px 0' }}>
