@@ -24,7 +24,6 @@ export default defineConfig(({ isSsrBuild }) => ({
             manualChunks: {
               vendor: ['react', 'react-dom', 'react-dom/client', 'scheduler'],
               router: ['react-router', 'react-router-dom'],
-              motion: ['framer-motion'],
             },
           },
         },

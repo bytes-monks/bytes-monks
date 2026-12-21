@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { Reveal } from './monastic';
-import { track } from '../lib/track';
+import { leadSource, track } from '../lib/track';
 
 /** Section header used by both sourcing pages: numbered eyebrow, a handwritten
  *  display line with one accented phrase, and an optional single-line sub. */
@@ -109,6 +109,23 @@ export function Field({
   );
 }
 
+/**
+ * Optional fields, folded away so a first-time buyer sees a short form. The
+ * fields stay inside the <form>, so they submit whether or not it is open.
+ */
+export function MoreDetails({ children }: { children: React.ReactNode }) {
+  return (
+    <details style={{ gridColumn: '1 / -1' }}>
+      <summary className="mono" style={{ cursor: 'pointer', fontSize: 12, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--vermillion)', padding: '6px 0' }}>
+        Add details (optional)
+      </summary>
+      <div className="form-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24, marginTop: 24 }}>
+        {children}
+      </div>
+    </details>
+  );
+}
+
 /** Shared collector for every form on the site; `formType` separates the inboxes. */
 export const FORM_ENDPOINT = 'https://formgrid.dev/api/f/jjl2cap8';
 
@@ -139,7 +156,7 @@ export function useFormSubmit(formType: string) {
       const res = await fetch(FORM_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...payload, formType, page: window.location.pathname }),
+        body: JSON.stringify({ ...payload, formType, page: window.location.pathname, ...leadSource() }),
         signal: controller.signal,
       });
       if (!res.ok) throw new Error('Request failed');
@@ -147,6 +164,7 @@ export function useFormSubmit(formType: string) {
       track('generate_lead', { form_type: formType });
     } catch {
       setStatus('error');
+      track('form_error', { form_type: formType });
     } finally {
       clearTimeout(timeout);
     }

@@ -1,9 +1,9 @@
 import { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Mark, Wordmark } from './Logo';
 import { prefetchRoute } from '../routes';
+import { services } from '../data/services';
 
 // Plain labels for wayfinding; the monastic name stays as a caption in the
 // mobile menu, and in every section eyebrow.
@@ -21,6 +21,7 @@ const CTAS: Record<string, { label: string; short: string; to: string }> = {
   '/talent-sourcing': { label: 'Send a Brief', short: 'Brief', to: '/talent-sourcing#brief' },
   '/product-sourcing': { label: 'Get a Quote', short: 'Quote', to: '/product-sourcing#brief' },
   '/hiring': { label: 'See Open Roles', short: 'Roles', to: '/hiring#positions' },
+  ...Object.fromEntries(services.map((s) => [s.path, { label: 'Start a Project', short: 'Contact', to: `${s.path}#contact` }])),
 };
 const DEFAULT_CTA = { label: 'Commission Work', short: 'Contact', to: '/#contact' };
 
@@ -136,16 +137,11 @@ export default function Navigation() {
         </button>
 
         {/* Mobile menu */}
-        <AnimatePresence>
-          {isMobileMenuOpen && (
-              <motion.div
+        {isMobileMenuOpen && (
+              <div
                 id="mobile-menu"
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: 'auto' }}
-                exit={{ opacity: 0, height: 0 }}
-                transition={{ duration: 0.25 }}
                 className="min-[1180px]:hidden"
-                style={{ position: 'absolute', top: '100%', left: 0, right: 0, overflow: 'hidden', background: 'var(--bg)', borderBottom: '1px solid var(--rule)' }}
+                style={{ animation: 'slide-down 0.25s ease-out both',  position: 'absolute', top: '100%', left: 0, right: 0, overflow: 'hidden', background: 'var(--bg)', borderBottom: '1px solid var(--rule)' }}
               >
                 <div style={{ padding: '8px 24px 20px', display: 'flex', flexDirection: 'column', maxHeight: 'calc(100dvh - 70px)', overflowY: 'auto', overscrollBehavior: 'contain' }}>
                   {navLinks.map((link) => (
@@ -168,9 +164,8 @@ export default function Navigation() {
                     {cta.label}
                   </Link>
                 </div>
-              </motion.div>
-          )}
-        </AnimatePresence>
+              </div>
+        )}
       </div>
     </nav>
   );

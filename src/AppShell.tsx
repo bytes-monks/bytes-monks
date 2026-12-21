@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react';
-import { MotionConfig } from 'framer-motion';
 import { useLocation } from 'react-router-dom';
 import AppRoutes from './routes';
 import CookieConsent from './components/CookieConsent';
@@ -49,12 +48,10 @@ function RouteChange() {
  */
 export default function AppShell() {
   return (
-    // reducedMotion="user" makes every framer-motion component on the site
-    // honour the OS setting; the CSS side is already handled in index.css.
-    <MotionConfig reducedMotion="user">
+    <>
       <RouteChange />
       <AppRoutes />
       <CookieConsent />
-    </MotionConfig>
+    </>
   );
 }

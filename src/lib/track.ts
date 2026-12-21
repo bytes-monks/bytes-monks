@@ -10,6 +10,35 @@ export function track(name: string, params: Record<string, unknown> = {}): void 
   window.gtag('event', name, params);
 }
 
+const SOURCE_KEY = 'bm:lead-source';
+const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+
+/**
+ * Remember how this visit started: referrer, landing page and any UTM tags.
+ * Sent with every lead form, because GA only sees consenting visitors and the
+ * lead email is the one record of where a client came from.
+ */
+export function captureLeadSource(): void {
+  try {
+    if (sessionStorage.getItem(SOURCE_KEY)) return;
+    const params = new URLSearchParams(window.location.search);
+    const source: Record<string, string> = { landing: window.location.pathname };
+    if (document.referrer && !document.referrer.startsWith(window.location.origin)) source.referrer = document.referrer;
+    UTM_KEYS.forEach((k) => { const v = params.get(k); if (v) source[k] = v.slice(0, 200); });
+    sessionStorage.setItem(SOURCE_KEY, JSON.stringify(source));
+  } catch {
+    /* storage blocked: the lead still goes through, just without its source */
+  }
+}
+
+export function leadSource(): Record<string, string> {
+  try {
+    return JSON.parse(sessionStorage.getItem(SOURCE_KEY) ?? '{}');
+  } catch {
+    return {};
+  }
+}
+
 let clickTrackingInstalled = false;
 
 /**

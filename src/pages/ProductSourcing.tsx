@@ -5,7 +5,7 @@ import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
 import Seo from '../components/Seo';
 import { Ornament, Reveal } from '../components/monastic';
-import { Field, FaqRow, SectionHead, SuccessPanel, useFormSubmit, FORM_ENDPOINT } from '../components/sourcingUi';
+import { Field, FaqRow, SectionHead, SuccessPanel, useFormSubmit, FORM_ENDPOINT, MoreDetails } from '../components/sourcingUi';
 import {
   assay, categories, faqs, handled, passage, proof, refusals, theBalance, tradeModels,
 } from '../data/productSourcing';
@@ -89,14 +89,16 @@ function BriefForms({ door, setDoor }: { door: Door; setDoor: (d: Door) => void 
         {door === 'quote' ? (
           <>
             <Field id="product" label="Product you want sourced" placeholder="A link or a description. Email us photos after." required disabled={disabled} />
-            <Field id="family" label="Product category" disabled={disabled} options={[...categories.map((c) => `${c.name} — ${c.subtitle}`), 'Not sure yet']} />
             <Field id="quantity" label="Quantity" placeholder="500 pieces, or your best guess" disabled={disabled} />
+            <MoreDetails>
+            <Field id="family" label="Product category" disabled={disabled} options={[...categories.map((c) => `${c.name} — ${c.subtitle}`), 'Not sure yet']} />
             <Field id="targetPrice" label="Target price per piece, delivered" placeholder="Per piece, or “tell us the market”" disabled={disabled} />
             <Field id="branding" label="Branding" disabled={disabled} options={['Plain, unbranded', 'Our logo on the product', 'Our own packaging', 'Full private label']} />
             <Field id="destination" label="Delivery city and country" placeholder="City and country" disabled={disabled} />
             <Field id="incoterm" label="Shipping terms (Incoterm)" disabled={disabled} options={['EXW', 'FOB', 'CIF', 'DDP', 'Tell me which to use']} />
             <Field id="timing" label="When you need it" placeholder="A date, or “as soon as it’s right”" disabled={disabled} />
             <Field id="spec" label="Spec or drawings" placeholder="Link to a file, if you have one" disabled={disabled} />
+            </MoreDetails>
           </>
         ) : (
           <>
@@ -155,6 +157,7 @@ export default function ProductSourcing() {
           <div className="sourcing-hero-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 340px', gap: 56, alignItems: 'center' }}>
             <div>
               <h1 className="hand" style={{ fontSize: 'clamp(46px, 7.4vw, 108px)', lineHeight: 1.06, fontWeight: 600, letterSpacing: '-0.01em' }}>
+                <span className="h1-kicker">China product sourcing &amp; import agent</span>
                 We go and see the <span style={{ color: 'var(--vermillion)' }}>factory floor</span>.
               </h1>
               <p className="serif italic" style={{ fontSize: 23, color: 'var(--ink-soft)', maxWidth: 620, lineHeight: 1.5, margin: '26px 0 10px' }}>
@@ -165,8 +168,8 @@ export default function ProductSourcing() {
               </p>
 
               <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
-                <a href="#brief" className="btn" onClick={() => setDoor('quote')}>Request a Sourcing Quote →</a>
-                <a href="#brief" className="btn btn-ghost" onClick={() => setDoor('inspection')}>Inspect a supplier I found</a>
+                <a href="#brief" data-cta="product-hero-quote" className="btn" onClick={() => setDoor('quote')}>Request a Sourcing Quote →</a>
+                <a href="#brief" data-cta="product-hero-inspection" className="btn btn-ghost" onClick={() => setDoor('inspection')}>Inspect a supplier I found</a>
               </div>
               <p className="mono" style={{ fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginTop: 18 }}>
                 Reply within 24 hours · no obligation
@@ -281,7 +284,7 @@ export default function ProductSourcing() {
                   <p className="hand" style={{ fontSize: 25, color: 'var(--ink-faint)', marginTop: 20, maxWidth: 340 }}>
                     If we wouldn’t accept the carton, it doesn’t leave China.
                   </p>
-                  <a href="#brief" className="btn" style={{ marginTop: 28 }}>Request a Sourcing Quote →</a>
+                  <a href="#brief" data-cta="product-quote" className="btn" style={{ marginTop: 28 }}>Request a Sourcing Quote →</a>
                 </div>
               </Reveal>
               <Reveal delay={120}><NumberedRows items={assay} /></Reveal>

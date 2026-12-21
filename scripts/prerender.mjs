@@ -180,4 +180,13 @@ writeFileSync(
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`
 );
 
+// llms.txt: a plain index of the site for AI search tools (llmstxt.org).
+const pages = ROUTES.filter((r) => !r.noindex && r.priority >= 0.5)
+  .map((r) => `- [${r.title.replace(/ [|·] Bytes Monks$/, '')}](${SITE_URL}${r.path === '/' ? '/' : r.path}): ${r.description}`)
+  .join('\n');
+writeFileSync(
+  join(DIST, 'llms.txt'),
+  `# Bytes Monks\n\n> ${ROUTES[0].description}\n\nContact: contact@bytesmonks.com\n\n## Pages\n\n${pages}\n`
+);
+
 console.log(`[prerender] ${rendered} routes, ${WITH_BODY ? 'with body' : 'head-only shells'}, sitemap written`);

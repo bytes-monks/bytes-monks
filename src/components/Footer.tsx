@@ -21,10 +21,10 @@ const columns: Col[] = [
   {
     h: 'Disciplines',
     l: [
-      { t: 'AI & Machine Learning', to: '/#services' },
-      { t: 'Custom Software', to: '/#services' },
-      { t: 'Data Engineering', to: '/#services' },
-      { t: 'DevOps & Scaling', to: '/#services' },
+      { t: 'AI development', to: '/services/ai-development' },
+      { t: 'Custom software', to: '/services/custom-software-development' },
+      { t: 'Data engineering', to: '/services/data-engineering' },
+      { t: 'DevOps & cloud', to: '/services/devops-cloud' },
       { t: 'Pricing', to: '/pricing' },
     ],
   },

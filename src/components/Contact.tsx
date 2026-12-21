@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Ornament } from './monastic';
 import { FORM_ENDPOINT } from './sourcingUi';
-import { track } from '../lib/track';
+import { leadSource, track } from '../lib/track';
+import { services } from '../data/services';
 
 const projectTypes = [
   'AI / Machine Learning',
@@ -25,6 +26,7 @@ const PLAN_TOPIC: Record<string, string> = {
   essential: 'Ongoing support (retainer)',
   professional: 'Ongoing support (retainer)',
   dedicated: 'Ongoing support (retainer)',
+  ...Object.fromEntries(services.map((s) => [s.id, s.topic])),
 };
 
 const labelClass = 'mono';
@@ -32,9 +34,10 @@ const labelStyle: React.CSSProperties = {
   fontSize: 12, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--ink-soft)', display: 'block', marginBottom: 8,
 };
 
-export default function Contact() {
+/** `topic` preselects the subject on pages about one service. */
+export default function Contact({ topic = '' }: { topic?: string }) {
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
-  const [formData, setFormData] = useState({ name: '', email: '', projectType: '', message: '' });
+  const [formData, setFormData] = useState({ name: '', email: '', projectType: topic, message: '' });
   const [plan, setPlan] = useState('');
   const { search } = useLocation();
   const successRef = useRef<HTMLDivElement>(null);
@@ -45,8 +48,8 @@ export default function Contact() {
     const p = new URLSearchParams(search).get('plan')?.toLowerCase() ?? '';
     if (!p) return;
     setPlan(p);
-    const topic = PLAN_TOPIC[p];
-    if (topic) setFormData((prev) => (prev.projectType ? prev : { ...prev, projectType: topic }));
+    const planTopic = PLAN_TOPIC[p];
+    if (planTopic) setFormData((prev) => (prev.projectType ? prev : { ...prev, projectType: planTopic }));
   }, [search]);
 
   useEffect(() => {
@@ -64,7 +67,7 @@ export default function Contact() {
       const res = await fetch(FORM_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...formData, plan: plan || undefined, formType: 'contact', page: window.location.pathname }),
+        body: JSON.stringify({ ...formData, plan: plan || undefined, formType: 'contact', page: window.location.pathname, ...leadSource() }),
         signal: controller.signal,
       });
       if (!res.ok) throw new Error('Request failed');
@@ -72,6 +75,7 @@ export default function Contact() {
       track('generate_lead', { form_type: 'contact', project_type: formData.projectType, plan: plan || undefined });
     } catch {
       setStatus('error');
+      track('form_error', { form_type: 'contact' });
     } finally {
       clearTimeout(timeout);
     }

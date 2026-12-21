@@ -1,12 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { Users, Layers, Globe, ShieldCheck } from 'lucide-react';
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
 import Seo from '../components/Seo';
 import { Reveal, Ornament } from '../components/monastic';
-import { Field, FaqRow, SectionHead, SuccessPanel, useFormSubmit, FORM_ENDPOINT } from '../components/sourcingUi';
+import { Field, FaqRow, SectionHead, SuccessPanel, useFormSubmit, FORM_ENDPOINT, MoreDetails } from '../components/sourcingUi';
 import {
   bench, disciplines, engagements, faqs, proof, rite, vetting,
 } from '../data/talentSourcing';
@@ -32,14 +31,10 @@ function romanToArabic(text: string): number {
  * the grid says these are not live individuals, and a green "available now" dot
  * would contradict it.
  */
-function HandCard({ hand, index }: { hand: Hand; index: number }) {
+function HandCard({ hand }: { hand: Hand }) {
   const disc = disciplines.find((d) => d.id === hand.discipline);
   return (
-    <motion.article
-      layout
-      initial={false}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, delay: Math.min(index, 6) * 0.05 }}
+    <article
       className="folio"
       style={{ border: '1px solid var(--ink)', background: 'var(--bg)', boxShadow: '5px 5px 0 var(--rule)', display: 'flex', flexDirection: 'column' }}
       onMouseEnter={(e) => (e.currentTarget.style.boxShadow = '9px 9px 0 var(--vermillion)')}
@@ -80,7 +75,7 @@ function HandCard({ hand, index }: { hand: Hand; index: number }) {
           </a>
         </div>
       </div>
-    </motion.article>
+    </article>
   );
 }
 
@@ -137,11 +132,13 @@ function SourcingForms({ side, setSide }: { side: Side; setSide: (s: Side) => vo
             <Field id="company" label="Company" placeholder="Company or project" disabled={disabled} />
             <Field id="role" label="Role you are hiring for" placeholder="Senior backend engineer" required disabled={disabled} />
             <Field id="discipline" label="Discipline" disabled={disabled} options={[...disciplines.map((d) => `${d.name} — ${d.subtitle}`), 'Not sure yet']} />
+            <MoreDetails>
             <Field id="seniority" label="Seniority" disabled={disabled} options={['Mid', 'Senior', 'Staff or Lead', 'Head or Director', 'Not sure yet']} />
             <Field id="engagement" label="Engagement type" disabled={disabled} options={['Direct placement', 'Contract hands', 'Embedded squad', 'Undecided']} />
             <Field id="count" label="How many people" placeholder="1" disabled={disabled} />
             <Field id="start" label="Start date" placeholder="Immediately, or a date" disabled={disabled} />
             <Field id="band" label="Salary or rate band" placeholder="Band, or “tell us the market”" disabled={disabled} />
+            </MoreDetails>
             <div style={{ gridColumn: '1 / -1' }}>
               <Field id="message" label="Anything else" placeholder="Anything else we should know before we start looking…" textarea disabled={disabled} />
             </div>
@@ -221,6 +218,7 @@ export default function TalentSourcing() {
           <div className="sourcing-hero-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 340px', gap: 56, alignItems: 'center' }}>
             <div>
               <h1 className="hand" style={{ fontSize: 'clamp(46px, 7.4vw, 108px)', lineHeight: 1.06, fontWeight: 600, letterSpacing: '-0.01em' }}>
+                <span className="h1-kicker">Tech talent sourcing · hire vetted engineers</span>
                 We know where the <span style={{ color: 'var(--vermillion)' }}>good hands</span> are.
               </h1>
               <p className="serif italic" style={{ fontSize: 23, color: 'var(--ink-soft)', maxWidth: 620, lineHeight: 1.5, margin: '26px 0 10px' }}>
@@ -231,8 +229,8 @@ export default function TalentSourcing() {
               </p>
 
               <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
-                <a href="#brief" className="btn" onClick={() => setSide('brief')}>Send a Sourcing Brief →</a>
-                <a href="#join" className="btn btn-ghost" onClick={() => setSide('bench')}>Join the Bench</a>
+                <a href="#brief" data-cta="talent-hero-brief" className="btn" onClick={() => setSide('brief')}>Send a Sourcing Brief →</a>
+                <a href="#join" data-cta="talent-hero-join" className="btn btn-ghost" onClick={() => setSide('bench')}>Join the Bench</a>
               </div>
               <p className="mono" style={{ fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginTop: 18 }}>
                 Reply within 24 hours · no fee to candidates
@@ -344,7 +342,7 @@ export default function TalentSourcing() {
 
           {visible.length ? (
             <div className="bench-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 24 }}>
-              {visible.map((h, i) => <HandCard key={h.ref} hand={h} index={i} />)}
+              {visible.map((h) => <HandCard key={h.ref} hand={h} />)}
             </div>
           ) : (
             <p className="serif italic" style={{ fontSize: 20, color: 'var(--ink-soft)', padding: '40px 0' }}>
@@ -401,7 +399,7 @@ export default function TalentSourcing() {
                   <p className="hand" style={{ fontSize: 25, color: 'var(--ink-faint)', marginTop: 20, maxWidth: 340 }}>
                     Anyone we wouldn't hire ourselves never reaches your inbox.
                   </p>
-                  <a href="#brief" className="btn" style={{ marginTop: 28 }}>Send a Sourcing Brief →</a>
+                  <a href="#brief" data-cta="talent-brief" className="btn" style={{ marginTop: 28 }}>Send a Sourcing Brief →</a>
                 </div>
               </Reveal>
               <Reveal delay={120}>

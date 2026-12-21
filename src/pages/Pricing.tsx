@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Check, Minus, ExternalLink } from 'lucide-react';
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
 import Seo from '../components/Seo';
+import Contact from '../components/Contact';
 import { FaqRow } from '../components/sourcingUi';
 
 import { platformPlans, retainerPlans, saasProducts } from '../data/pricing';
@@ -14,19 +14,17 @@ import { faqs } from '../data/pricingFaqs';
 // fr/de browsers against the prerendered '1,999' and broke hydration (#418).
 const fmt = new Intl.NumberFormat('en-US');
 
-/** Plan CTAs carry the plan into the home form, which preselects the topic. */
-function planHref(name: string): string {
-  return `/?plan=${encodeURIComponent(name.toLowerCase())}#contact`;
+/** Plan CTAs carry the plan into the form at the foot of this page, which
+ *  preselects the topic, so choosing a plan never leaves the page. */
+function planHref(name: string) {
+  return { search: `?plan=${encodeURIComponent(name.toLowerCase())}`, hash: '#contact' };
 }
 
 // ─── Sub-components ───────────────────────────────────────────────────────────
 
 function SectionHeader({ eyebrow, title, subtitle }: { eyebrow: string; title: React.ReactNode; subtitle?: string }) {
   return (
-    <motion.div
-      initial={false}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.7 }}
+    <div
       style={{ marginBottom: 48, display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 24, flexWrap: 'wrap' }}
     >
       <div>
@@ -34,7 +32,7 @@ function SectionHeader({ eyebrow, title, subtitle }: { eyebrow: string; title: R
         <h2 className="serif" style={{ fontSize: 'clamp(34px, 4.5vw, 64px)', lineHeight: 0.98, marginTop: 16, fontWeight: 500, letterSpacing: '-0.02em' }}>{title}</h2>
       </div>
       {subtitle && <p className="serif italic" style={{ fontSize: 17, color: 'var(--ink-soft)', maxWidth: 360 }}>{subtitle}</p>}
-    </motion.div>
+    </div>
   );
 }
 
@@ -105,8 +103,8 @@ export default function Pricing() {
         />
 
         <div className="pricing-3" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 24, marginBottom: 32 }}>
-          {platformPlans.map((plan, i) => (
-            <motion.div key={plan.name} initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: i * 0.1 }} style={{ position: 'relative' }}>
+          {platformPlans.map((plan) => (
+            <div key={plan.name} style={{ position: 'relative' }}>
               <div style={planCardStyle(plan.highlight)}>
                 {plan.badge && (
                   <span className="mono" style={{ position: 'absolute', top: -11, left: 24, background: 'var(--vermillion)', color: 'var(--bg)', fontSize: 9, letterSpacing: '0.16em', textTransform: 'uppercase', padding: '4px 12px' }}>{plan.badge}</span>
@@ -138,9 +136,9 @@ export default function Pricing() {
                   ))}
                 </ul>
 
-                <Link to={planHref(plan.name)} className={plan.highlight ? 'btn' : 'btn btn-ghost'} style={{ justifyContent: 'center' }}>{plan.cta}</Link>
+                <Link to={planHref(plan.name)} data-cta={`plan-${plan.name.toLowerCase()}`} className={plan.highlight ? 'btn' : 'btn btn-ghost'} style={{ justifyContent: 'center' }}>{plan.cta}</Link>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
 
@@ -161,8 +159,8 @@ export default function Pricing() {
           />
 
           <div className="pricing-3" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 24 }}>
-            {retainerPlans.map((plan, i) => (
-              <motion.div key={plan.name} initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: i * 0.1 }}>
+            {retainerPlans.map((plan) => (
+              <div key={plan.name}>
                 <div style={planCardStyle(plan.highlight)}>
                   <div style={{ display: 'flex', alignItems: 'baseline', gap: 14, marginBottom: 6 }}>
                     <span className="serif italic" style={{ fontSize: 30, color: 'var(--vermillion)', lineHeight: 1 }}>{plan.numeral}</span>
@@ -195,14 +193,14 @@ export default function Pricing() {
                     <span className="mono" style={{ fontSize: 11, color: 'var(--ink-soft)', letterSpacing: '0.04em' }}>Response SLA: <span style={{ color: 'var(--ink)', fontWeight: 600 }}>{plan.sla}</span></span>
                   </div>
 
-                  <Link to={planHref(plan.name)} className={plan.highlight ? 'btn' : 'btn btn-ghost'} style={{ justifyContent: 'center' }}>Get Started</Link>
+                  <Link to={planHref(plan.name)} data-cta={`retainer-${plan.name.toLowerCase()}`} className={plan.highlight ? 'btn' : 'btn btn-ghost'} style={{ justifyContent: 'center' }}>Get Started</Link>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
 
           <p className="serif italic" style={{ marginTop: 28, fontSize: 17, color: 'var(--ink-soft)' }}>
-            Odd scope, or a one-off project? <Link to="/?plan=project#contact" className="link-ink">Talk to us</Link> and we'll write you a proposal.
+            Odd scope, or a one-off project? <Link to={planHref('project')} data-cta="pricing-project" className="link-ink">Talk to us</Link> and we'll write you a proposal.
           </p>
         </div>
       </section>
@@ -216,8 +214,8 @@ export default function Pricing() {
         />
 
         <div className="pricing-2" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 24 }}>
-          {saasProducts.map((product, i) => (
-            <motion.div key={product.name} initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: i * 0.1 }}>
+          {saasProducts.map((product) => (
+            <div key={product.name}>
               <div style={{ border: '1px solid var(--rule)', background: 'var(--bg)', padding: '30px', height: '100%', display: 'flex', flexDirection: 'column' }}>
                 <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 16, marginBottom: 16 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
@@ -256,7 +254,7 @@ export default function Pricing() {
                 </div>
                 </>)}
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
       </section>
@@ -305,13 +303,14 @@ export default function Pricing() {
               </p>
             </div>
             <div className="cta-side" style={{ borderLeft: '1px solid var(--rule)', background: 'color-mix(in oklch, var(--bg-deep) 50%, var(--bg))', padding: '48px', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 14, minWidth: 280 }}>
-              <Link to="/?plan=unsure#contact" className="btn" style={{ justifyContent: 'center' }}>Ask Which Plan Fits →</Link>
+              <Link to={planHref('unsure')} data-cta="pricing-unsure" className="btn" style={{ justifyContent: 'center' }}>Ask Which Plan Fits →</Link>
               <p className="mono" style={{ fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--ink-faint)', textAlign: 'center' }}>24-hour reply · no obligation</p>
             </div>
           </div>
         </div>
       </section>
 
+      <Contact />
       </main>
 
       <Footer />

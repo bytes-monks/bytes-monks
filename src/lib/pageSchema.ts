@@ -10,6 +10,7 @@ import { faqs as productFaqs, tradeModels } from '../data/productSourcing';
 import { faqs as pricingFaqs } from '../data/pricingFaqs';
 import { platformPlans, retainerPlans } from '../data/pricing';
 import { jobs } from '../data/jobs';
+import { services, serviceFaqs } from '../data/services';
 
 /** Strip a job posting down to the plain-text description Google expects. */
 function jobDescription(job: (typeof jobs)[number]): string {
@@ -131,7 +132,20 @@ export function pageJsonLd(path: string): JsonLd[] {
         })
       );
 
-    default:
-      return [];
+    default: {
+      const svc = services.find((s) => s.path === path);
+      if (!svc) return [];
+      return [
+        service({
+          id: svc.id,
+          name: svc.subtitle,
+          description: svc.description,
+          serviceType: svc.subtitle,
+          path: svc.path,
+          offers: svc.works.map((w) => ({ name: w, description: `${w}, built and run by Bytes Monks.` })),
+        }),
+        faqPage(svc.path, serviceFaqs),
+      ];
+    }
   }
 }

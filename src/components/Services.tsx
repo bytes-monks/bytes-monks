@@ -1,37 +1,9 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Reveal } from './monastic';
-import { coreDisciplines } from '../data/disciplines';
+import { services } from '../data/services';
 
-const detail = [
-  {
-    oath: 'To make machines think, and keep them honest.',
-    gloss:
-      'We build LLM agents, CV-matching pipelines, and automation that runs without a babysitter.',
-    works: ['Custom AI systems', 'LLM integrations', 'Chatbots & agents', 'CV-to-role matching', 'Workflow automation'],
-  },
-  {
-    oath: 'To make things that work, and keep working.',
-    gloss:
-      'Web apps, SaaS platforms, APIs, and mobile apps. We start with the smallest version that\'s actually useful.',
-    works: ['Web applications', 'SaaS platforms', 'Backend architecture', 'API development', 'Mobile apps'],
-  },
-  {
-    oath: 'To render the unseen legible.',
-    gloss:
-      'Pipelines, warehouses, and vector stores. Raw data goes in, numbers your team can actually read come out.',
-    works: ['Data pipelines', 'Vector search', 'Analytics systems', 'AI-driven insights', 'Data warehousing'],
-  },
-  {
-    oath: 'To keep the vigil, and keep it well.',
-    gloss:
-      'Deploys that need no maintenance window, and CI/CD that actually runs. Production doesn\'t care what time it is.',
-    works: ['Cloud deployment', 'Docker & Kubernetes', 'CI/CD pipelines', 'Performance tuning', 'Monitoring & logging'],
-  },
-];
-
-// Latin name, numeral and sigil come from the shared list; only the oath,
-// gloss and works are specific to the services section.
-const disciplines = coreDisciplines.map((d, i) => ({ ...d, ...detail[i] }));
+const disciplines = services;
 
 export default function Services() {
   // Every panel is rendered on every render; only `hidden` toggles. The old
@@ -111,9 +83,14 @@ export default function Services() {
                 </ul>
               </div>
 
-              <a href="#contact" className="link-ink serif italic" data-cta={`service-${disc.id}`} style={{ display: 'inline-block', marginTop: 40, fontSize: 18 }}>
-                Ask us about {disc.subtitle} →
-              </a>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px 32px', marginTop: 40 }}>
+                <Link to={{ search: `?plan=${disc.id}`, hash: '#contact' }} className="link-ink serif italic" data-cta={`service-${disc.id}`} style={{ fontSize: 18 }}>
+                  Ask us about {disc.subtitle} →
+                </Link>
+                <Link to={disc.path} className="link-ink serif italic" style={{ fontSize: 18 }}>
+                  More on {disc.subtitle.toLowerCase()}
+                </Link>
+              </div>
             </div>
           </div>,
         ])}

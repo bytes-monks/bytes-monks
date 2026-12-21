@@ -37,7 +37,7 @@ export const jobs: JobOffer[] = [
   {
     id: 'social-media-manager-intern',
     datePosted: '2026-08-18',
-    validThrough: '2026-12-31',
+    validThrough: '2027-02-28',
     applicantCountries: ['Tunisia'],
     title: 'Social Media Manager',
     type: 'Internship',
@@ -82,7 +82,7 @@ export const jobs: JobOffer[] = [
   {
     id: 'business-developer-intern',
     datePosted: '2026-08-18',
-    validThrough: '2026-12-31',
+    validThrough: '2027-02-28',
     applicantCountries: ['Tunisia'],
     title: 'Business Developer',
     type: 'Internship',

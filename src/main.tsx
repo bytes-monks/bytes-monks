@@ -3,6 +3,9 @@ import { createRoot, hydrateRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import AppShell from './AppShell'
 import './index.css'
+import { captureLeadSource } from './lib/track'
+
+captureLeadSource()
 
 const tree = (
   <React.StrictMode>
