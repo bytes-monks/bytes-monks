@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Users, Layers, Globe, ShieldCheck } from 'lucide-react';
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
 import Seo from '../components/Seo';
 import { Reveal, Ornament } from '../components/monastic';
-import { Field, FaqRow, SectionHead, SuccessPanel, useFormSubmit, FORM_ENDPOINT, MoreDetails } from '../components/sourcingUi';
+import { Field, FaqRow, SectionHead, SuccessPanel, useFormSubmit, FormError, FORM_ENDPOINT, MoreDetails } from '../components/sourcingUi';
 import {
   ALSO_SOURCED, bench, disciplines, engagements, faqs, proof, rite, vetting,
 } from '../data/talentSourcing';
@@ -68,11 +68,11 @@ function HandCard({ hand }: { hand: Hand }) {
           “{hand.note}”
         </p>
 
-        <div style={{ borderTop: '1px solid var(--rule-soft)', paddingTop: 14, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
-          <span className="mono" style={{ fontSize: 9, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--ink-faint)' }}>{disc?.name}</span>
-          <a href="#brief" className="mono" style={{ fontSize: 9, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--vermillion)', textDecoration: 'none', whiteSpace: 'nowrap' }}>
+        <div style={{ borderTop: '1px solid var(--rule-soft)', paddingTop: 14, display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
+          <span className="mono" style={{ fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink-faint)' }}>{disc?.subtitle}</span>
+          <Link to="#brief" className="mono" style={{ fontSize: 12, padding: '10px 0', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--vermillion)', textDecoration: 'none', whiteSpace: 'nowrap' }}>
             Ask for hands like this →
-          </a>
+          </Link>
         </div>
       </div>
     </article>
@@ -82,14 +82,14 @@ function HandCard({ hand }: { hand: Hand }) {
 type Side = 'brief' | 'bench';
 
 function SourcingForms({ side, setSide }: { side: Side; setSide: (s: Side) => void }) {
-  const { status, setStatus, submit, successRef, disabled } = useFormSubmit(
+  const { status, submit, reset, successRef, disabled } = useFormSubmit(
     side === 'brief' ? 'sourcing-brief' : 'bench-folio'
   );
 
   const tab = (key: Side, label: string) => (
     <button
       key={key}
-      onClick={() => { setSide(key); setStatus('idle'); }}
+      onClick={() => setSide(key)}
       aria-pressed={side === key}
       className="mono"
       style={{
@@ -107,6 +107,7 @@ function SourcingForms({ side, setSide }: { side: Side; setSide: (s: Side) => vo
     return (
       <SuccessPanel
         panelRef={successRef}
+        onReset={reset}
         heading={side === 'brief' ? 'Your brief is sealed.' : 'Your folio is entered.'}
         body={
           side === 'brief'
@@ -166,13 +167,8 @@ function SourcingForms({ side, setSide }: { side: Side; setSide: (s: Side) => vo
           <button type="submit" disabled={disabled} className="btn" style={{ justifyContent: 'center' }}>
             {disabled ? 'Sealing…' : side === 'brief' ? 'Seal & Send →' : 'Enter my name in the book →'}
           </button>
-          {status === 'error' && (
-            <p role="alert" className="mono" style={{ fontSize: 11, letterSpacing: '0.08em', color: 'var(--vermillion)' }}>
-              Something went wrong. Please try again or{' '}
-              <a href="mailto:contact@bytesmonks.com" className="link-ink">email us directly</a>.
-            </p>
-          )}
-          <p className="mono" style={{ fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--ink-faint)', textAlign: 'center' }}>
+          {status === 'error' && <FormError />}
+          <p className="mono" style={{ fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink-faint)', textAlign: 'center' }}>
             {side === 'brief' ? 'No spam. No obligation.' : 'No fee, ever · ask us to delete it any time'}
           </p>
         </div>
@@ -186,12 +182,14 @@ function SourcingForms({ side, setSide }: { side: Side; setSide: (s: Side) => vo
 export default function TalentSourcing() {
   const [side, setSide] = useState<Side>('brief');
 
-  // /talent-sourcing#join is the candidate entrance — the footer and the dual CTA
-  // both point at it, so it must open on the candidate tab, not the client one.
-  useEffect(() => {
-    if (window.location.hash === '#join') setSide('bench');
-  }, []);
+  const { hash, key } = useLocation();
 
+  // The hash picks the form: #join is the candidate entrance, #brief the client
+  // one. `key` re-applies it when the same link is clicked again.
+  useEffect(() => {
+    if (hash === '#join') setSide('bench');
+    if (hash === '#brief') setSide('brief');
+  }, [hash, key]);
 
   return (
     <div style={{ minHeight: '100vh' }}>
@@ -223,8 +221,8 @@ export default function TalentSourcing() {
               </p>
 
               <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
-                <a href="#brief" data-cta="talent-hero-brief" className="btn" onClick={() => setSide('brief')}>Send a Sourcing Brief →</a>
-                <a href="#join" data-cta="talent-hero-join" className="btn btn-ghost" onClick={() => setSide('bench')}>Join the Bench</a>
+                <Link to="#brief" data-cta="talent-hero-brief" className="btn">Send a Sourcing Brief →</Link>
+                <Link to="#join" data-cta="talent-hero-join" className="btn btn-ghost">Join the Bench</Link>
               </div>
               <p className="mono" style={{ fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginTop: 18 }}>
                 Reply within 24 hours · no fee to candidates
@@ -361,7 +359,7 @@ export default function TalentSourcing() {
                   <p className="hand" style={{ fontSize: 25, color: 'var(--ink-faint)', marginTop: 20, maxWidth: 340 }}>
                     Anyone we wouldn't hire ourselves never reaches your inbox.
                   </p>
-                  <a href="#brief" data-cta="talent-brief" className="btn" style={{ marginTop: 28 }}>Send a Sourcing Brief →</a>
+                  <Link to="#brief" data-cta="talent-brief" className="btn" style={{ marginTop: 28 }}>Send a Sourcing Brief →</Link>
                 </div>
               </Reveal>
               <Reveal delay={120}>
@@ -478,8 +476,7 @@ export default function TalentSourcing() {
         </section>
 
         {/* ── VII. Dual CTA + forms ────────────────────────────────────────── */}
-        <section id="brief" className="section" style={{ paddingTop: 120, paddingBottom: 40 }}>
-          <span id="join" aria-hidden style={{ position: 'absolute', top: 80 }} />
+        <section className="section" style={{ paddingTop: 120, paddingBottom: 40 }}>
           <SectionHead
             eyebrow="VII. Benediction"
             plain="Two doors,"
@@ -494,8 +491,8 @@ export default function TalentSourcing() {
               <p className="serif italic" style={{ fontSize: 18, color: 'var(--ink-soft)', marginTop: 14, lineHeight: 1.5 }}>
                 One page is enough. Role, stack, band, and when.
               </p>
-              <button className="btn" style={{ marginTop: 24 }} onClick={() => setSide('brief')}>Send a Sourcing Brief →</button>
-              <p className="mono" style={{ fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginTop: 14 }}>Reply within 24 hours · no obligation</p>
+              <Link to="#brief" className="btn" style={{ marginTop: 24 }}>Send a Sourcing Brief →</Link>
+              <p className="mono" style={{ fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginTop: 14 }}>Reply within 24 hours · no obligation</p>
             </div>
             <div className="dual-side" style={{ padding: 'clamp(28px, 4vw, 48px)', borderLeft: '1px solid var(--rule)', background: 'color-mix(in oklch, var(--bg-deep) 40%, var(--bg))' }}>
               <span className="mono" style={{ fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--ink-faint)' }}>For those seeking work</span>
@@ -505,12 +502,17 @@ export default function TalentSourcing() {
               <p className="serif italic" style={{ fontSize: 18, color: 'var(--ink-soft)', marginTop: 14, lineHeight: 1.5 }}>
                 No fees, no spam, and no CV sent anywhere without your word.
               </p>
-              <button className="btn btn-ghost" style={{ marginTop: 24 }} onClick={() => setSide('bench')}>Join the Bench →</button>
-              <p className="mono" style={{ fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginTop: 14 }}>We keep your folio only while you want us to</p>
+              <Link to="#join" className="btn btn-ghost" style={{ marginTop: 24 }}>Join the Bench →</Link>
+              <p className="mono" style={{ fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginTop: 14 }}>Kept for 2 years at most · deleted sooner if you ask</p>
             </div>
           </div>
 
-          <SourcingForms side={side} setSide={setSide} />
+          {/* The anchors sit on the form itself, so a CTA lands on its fields. */}
+          <div id="brief">
+            <div id="join">
+              <SourcingForms side={side} setSide={setSide} />
+            </div>
+          </div>
 
           <div style={{ marginTop: 72 }}>
             <Ornament />

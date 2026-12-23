@@ -1,11 +1,11 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { Boxes, ClipboardCheck, Factory, Ship } from 'lucide-react';
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
 import Seo from '../components/Seo';
 import { Ornament, Reveal } from '../components/monastic';
-import { Field, FaqRow, SectionHead, SuccessPanel, useFormSubmit, FORM_ENDPOINT, MoreDetails } from '../components/sourcingUi';
+import { Field, FaqRow, SectionHead, SuccessPanel, useFormSubmit, FormError, FORM_ENDPOINT, MoreDetails } from '../components/sourcingUi';
 import {
   assay, categories, faqs, handled, passage, proof, refusals, theBalance, tradeModels,
 } from '../data/productSourcing';
@@ -39,14 +39,14 @@ function NumberedRows({ items }: { items: { t: string; d: string }[] }) {
 // ─── The two doors ────────────────────────────────────────────────────────────
 
 function BriefForms({ door, setDoor }: { door: Door; setDoor: (d: Door) => void }) {
-  const { status, setStatus, submit, successRef, disabled } = useFormSubmit(
+  const { status, submit, reset, successRef, disabled } = useFormSubmit(
     door === 'quote' ? 'sourcing-quote' : 'inspection-request'
   );
 
   const tab = (key: Door, label: string) => (
     <button
       key={key}
-      onClick={() => { setDoor(key); setStatus('idle'); }}
+      onClick={() => setDoor(key)}
       aria-pressed={door === key}
       className="mono"
       style={{
@@ -64,6 +64,7 @@ function BriefForms({ door, setDoor }: { door: Door; setDoor: (d: Door) => void 
     return (
       <SuccessPanel
         panelRef={successRef}
+        onReset={reset}
         heading={door === 'quote' ? 'Your brief is sealed.' : 'Your supplier is entered.'}
         body={
           door === 'quote'
@@ -118,14 +119,9 @@ function BriefForms({ door, setDoor }: { door: Door; setDoor: (d: Door) => void 
           <button type="submit" disabled={disabled} className="btn" style={{ justifyContent: 'center' }}>
             {disabled ? 'Sealing…' : door === 'quote' ? 'Seal & Send →' : 'Send the supplier to us →'}
           </button>
-          {status === 'error' && (
-            <p role="alert" className="mono" style={{ fontSize: 11, letterSpacing: '0.08em', color: 'var(--vermillion)' }}>
-              Something went wrong. Please try again or{' '}
-              <a href="mailto:contact@bytesmonks.com" className="link-ink">email us directly</a>.
-            </p>
-          )}
-          <p className="mono" style={{ fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--ink-faint)', textAlign: 'center' }}>
-            {door === 'quote' ? 'No spam. No obligation.' : 'Inspection only · no sourcing fee'}
+          {status === 'error' && <FormError />}
+          <p className="mono" style={{ fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink-faint)', textAlign: 'center' }}>
+            {door === 'quote' ? 'Photos? Email them after · no obligation' : 'Inspection only · no sourcing fee'}
           </p>
         </div>
       </form>
@@ -137,6 +133,13 @@ function BriefForms({ door, setDoor }: { door: Door; setDoor: (d: Door) => void 
 
 export default function ProductSourcing() {
   const [door, setDoor] = useState<Door>('quote');
+  const { hash, key } = useLocation();
+
+  // The hash picks the form. `key` re-applies it when the same link is clicked again.
+  useEffect(() => {
+    if (hash === '#inspect') setDoor('inspection');
+    if (hash === '#brief') setDoor('quote');
+  }, [hash, key]);
 
   return (
     <div style={{ minHeight: '100vh' }}>
@@ -168,8 +171,8 @@ export default function ProductSourcing() {
               </p>
 
               <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
-                <a href="#brief" data-cta="product-hero-quote" className="btn" onClick={() => setDoor('quote')}>Request a Sourcing Quote →</a>
-                <a href="#brief" data-cta="product-hero-inspection" className="btn btn-ghost" onClick={() => setDoor('inspection')}>Inspect a supplier I found</a>
+                <Link to="#brief" data-cta="product-hero-quote" className="btn">Request a Sourcing Quote →</Link>
+                <Link to="#inspect" data-cta="product-hero-inspection" className="btn btn-ghost">Inspect a supplier I found</Link>
               </div>
               <p className="mono" style={{ fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginTop: 18 }}>
                 Reply within 24 hours · no obligation
@@ -284,7 +287,7 @@ export default function ProductSourcing() {
                   <p className="hand" style={{ fontSize: 25, color: 'var(--ink-faint)', marginTop: 20, maxWidth: 340 }}>
                     If we wouldn’t accept the carton, it doesn’t leave China.
                   </p>
-                  <a href="#brief" data-cta="product-quote" className="btn" style={{ marginTop: 28 }}>Request a Sourcing Quote →</a>
+                  <Link to="#brief" data-cta="product-quote" className="btn" style={{ marginTop: 28 }}>Request a Sourcing Quote →</Link>
                 </div>
               </Reveal>
               <Reveal delay={120}><NumberedRows items={assay} /></Reveal>
@@ -413,14 +416,19 @@ export default function ProductSourcing() {
         </section>
 
         {/* ── VIII. Benediction ────────────────────────────────────────────── */}
-        <section id="brief" className="section" style={{ paddingTop: 120, paddingBottom: 40 }}>
+        <section className="section" style={{ paddingTop: 120, paddingBottom: 40 }}>
           <SectionHead
             eyebrow="VIII. Benediction"
             plain="Tell us what you want"
             accent="made."
             sub="One page is enough. Product, quantity, and where it ships."
           />
-          <BriefForms door={door} setDoor={setDoor} />
+          {/* The anchors sit on the form itself, so a CTA lands on its fields. */}
+          <div id="brief">
+            <div id="inspect">
+              <BriefForms door={door} setDoor={setDoor} />
+            </div>
+          </div>
 
           <div style={{ marginTop: 72 }}>
             <Ornament />
