@@ -137,11 +137,20 @@ export type FormStatus = 'idle' | 'loading' | 'success' | 'error';
  * anyone using a screen reader.
  */
 export function useFormSubmit(formType: string) {
-  const [status, setStatus] = useState<FormStatus>('idle');
+  // The two forms on a page share this hook. The result is stored with the form
+  // it belongs to, so neither form can show the other's confirmation, even when
+  // the visitor switches while a request is in flight.
+  const [result, setResult] = useState<{ type: string; status: FormStatus }>({ type: formType, status: 'idle' });
+  const status = result.type === formType ? result.status : 'idle';
+  const setStatus = (next: FormStatus) => setResult({ type: formType, status: next });
   const successRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (status === 'success') successRef.current?.focus({ preventScroll: true });
+    if (status !== 'success') return;
+    // The panel is far shorter than the form it replaces, so on a phone it ends
+    // up above the viewport.
+    successRef.current?.scrollIntoView({ block: 'center' });
+    successRef.current?.focus({ preventScroll: true });
   }, [status]);
 
   const submit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -170,12 +179,25 @@ export function useFormSubmit(formType: string) {
     }
   };
 
-  return { status, setStatus, submit, successRef, disabled: status === 'loading' };
+  return { status, submit, reset: () => setStatus('idle'), successRef, disabled: status === 'loading' };
+}
+
+/** Takes focus on mount: the submit button was disabled while sending, which
+ *  drops keyboard focus back to the top of the page. */
+export function FormError() {
+  const ref = useRef<HTMLParagraphElement>(null);
+  useEffect(() => ref.current?.focus(), []);
+  return (
+    <p ref={ref} role="alert" tabIndex={-1} className="mono" style={{ fontSize: 12, letterSpacing: '0.06em', color: 'var(--vermillion)' }}>
+      Something went wrong. Please try again or{' '}
+      <a href="mailto:contact@bytesmonks.com" className="link-ink">email us directly</a>.
+    </p>
+  );
 }
 
 export function SuccessPanel({
-  panelRef, heading, body,
-}: { panelRef: React.RefObject<HTMLDivElement | null>; heading: string; body: string }) {
+  panelRef, heading, body, onReset,
+}: { panelRef: React.RefObject<HTMLDivElement | null>; heading: string; body: string; onReset: () => void }) {
   return (
     <div
       ref={panelRef}
@@ -186,6 +208,7 @@ export function SuccessPanel({
       <div className="seal" aria-hidden style={{ margin: '0 auto 24px' }}>✓</div>
       <h3 className="hand" style={{ fontSize: 34, color: 'var(--ink)', marginBottom: 12 }}>{heading}</h3>
       <p className="serif" style={{ fontSize: 18, color: 'var(--ink-soft)', lineHeight: 1.5, maxWidth: 460, margin: '0 auto' }}>{body}</p>
+      <button type="button" className="btn btn-ghost" style={{ marginTop: 28 }} onClick={onReset}>Send another</button>
     </div>
   );
 }

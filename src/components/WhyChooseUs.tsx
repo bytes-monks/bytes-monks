@@ -14,7 +14,7 @@ const vows = [
 export default function WhyChooseUs() {
   return (
     <section className="section" style={{ paddingTop: 140, paddingBottom: 100, background: 'color-mix(in oklch, var(--bg-deep) 50%, var(--bg))', maxWidth: 'unset' }}>
-      <div style={{ maxWidth: 1320, margin: '0 auto' }}>
+      <div style={{ maxWidth: 1224, margin: '0 auto' }}>
         <div className="vows-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1.5fr', gap: 80, alignItems: 'start' }}>
           {/* The sticky sits on the grid item itself, so it has the whole row to travel. */}
           <Reveal style={{ position: 'sticky', top: 120 }}>
@@ -40,7 +40,7 @@ export default function WhyChooseUs() {
                   onMouseEnter={(e) => (e.currentTarget.style.paddingLeft = '56px')}
                   onMouseLeave={(e) => (e.currentTarget.style.paddingLeft = '40px')}
                 >
-                  <div className="mono" style={{ fontSize: 11, letterSpacing: '0.16em', color: 'var(--vermillion)', paddingTop: 8 }}>{String(i + 1).padStart(2, '0')}</div>
+                  <div className="mono" style={{ fontSize: 12, letterSpacing: '0.1em', color: 'var(--vermillion)', paddingTop: 8 }}>{String(i + 1).padStart(2, '0')}</div>
                   <div>
                     <h3 className="serif" style={{ fontSize: 26, lineHeight: 1.2, color: 'var(--ink)', marginBottom: 8, fontWeight: 500 }}>{v.t}</h3>
                     <p className="sans" style={{ fontSize: 15, color: 'var(--ink-soft)', lineHeight: 1.6 }}>{v.d}</p>

@@ -1,13 +1,13 @@
-import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { Users, Layers, Globe, ShieldCheck } from 'lucide-react';
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
 import Seo from '../components/Seo';
 import { Reveal, Ornament } from '../components/monastic';
-import { Field, FaqRow, SectionHead, SuccessPanel, useFormSubmit, FORM_ENDPOINT, MoreDetails } from '../components/sourcingUi';
+import { Field, FaqRow, SectionHead, SuccessPanel, useFormSubmit, FormError, FORM_ENDPOINT, MoreDetails } from '../components/sourcingUi';
 import {
-  bench, disciplines, engagements, faqs, proof, rite, vetting,
+  ALSO_SOURCED, bench, disciplines, engagements, faqs, proof, rite, vetting,
 } from '../data/talentSourcing';
 import type { Hand } from '../data/talentSourcing';
 
@@ -42,7 +42,7 @@ function HandCard({ hand }: { hand: Hand }) {
     >
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, padding: '12px 20px', borderBottom: '1px solid var(--ink)', background: 'color-mix(in oklch, var(--ink) 5%, var(--bg))' }}>
         <span className="serif italic" style={{ fontSize: 17, color: 'var(--vermillion)', fontWeight: 600 }}>{hand.ref}</span>
-        <span className="mono" style={{ fontSize: 9, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--ink-faint)' }}>
+        <span className="mono" style={{ fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink-faint)' }}>
           Role shape
         </span>
       </div>
@@ -50,7 +50,7 @@ function HandCard({ hand }: { hand: Hand }) {
       <div style={{ padding: '24px 20px 20px', display: 'flex', flexDirection: 'column', gap: 16, flex: 1 }}>
         <div>
           <h3 className="serif" style={{ fontSize: 25, lineHeight: 1.15, fontWeight: 500, color: 'var(--ink)' }}>{hand.role}</h3>
-          <div className="mono" style={{ fontSize: 9.5, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginTop: 7 }}>
+          <div className="mono" style={{ fontSize: 12.5, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginTop: 7 }}>
             {hand.seniority} · <span aria-hidden>{hand.years}</span>
             <span className="sr-only">{romanToArabic(hand.years)} years of experience</span>
           </div>
@@ -58,7 +58,7 @@ function HandCard({ hand }: { hand: Hand }) {
 
         <ul style={{ display: 'flex', flexWrap: 'wrap', gap: 6, listStyle: 'none', padding: 0, margin: 0 }}>
           {hand.stack.map((t) => (
-            <li key={t} className="mono" style={{ fontSize: 9.5, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--ink-soft)', border: '1px solid var(--rule)', padding: '4px 8px' }}>
+            <li key={t} className="mono" style={{ fontSize: 12.5, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--ink-soft)', border: '1px solid var(--rule)', padding: '4px 8px' }}>
               {t}
             </li>
           ))}
@@ -68,11 +68,11 @@ function HandCard({ hand }: { hand: Hand }) {
           “{hand.note}”
         </p>
 
-        <div style={{ borderTop: '1px solid var(--rule-soft)', paddingTop: 14, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
-          <span className="mono" style={{ fontSize: 9, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--ink-faint)' }}>{disc?.name}</span>
-          <a href="#brief" className="mono" style={{ fontSize: 9, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--vermillion)', textDecoration: 'none', whiteSpace: 'nowrap' }}>
+        <div style={{ borderTop: '1px solid var(--rule-soft)', paddingTop: 14, display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
+          <span className="mono" style={{ fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink-faint)' }}>{disc?.subtitle}</span>
+          <Link to="#brief" className="mono" style={{ fontSize: 12, padding: '10px 0', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--vermillion)', textDecoration: 'none', whiteSpace: 'nowrap' }}>
             Ask for hands like this →
-          </a>
+          </Link>
         </div>
       </div>
     </article>
@@ -82,18 +82,18 @@ function HandCard({ hand }: { hand: Hand }) {
 type Side = 'brief' | 'bench';
 
 function SourcingForms({ side, setSide }: { side: Side; setSide: (s: Side) => void }) {
-  const { status, setStatus, submit, successRef, disabled } = useFormSubmit(
+  const { status, submit, reset, successRef, disabled } = useFormSubmit(
     side === 'brief' ? 'sourcing-brief' : 'bench-folio'
   );
 
   const tab = (key: Side, label: string) => (
     <button
       key={key}
-      onClick={() => { setSide(key); setStatus('idle'); }}
+      onClick={() => setSide(key)}
       aria-pressed={side === key}
       className="mono"
       style={{
-        flex: 1, padding: '14px 18px', fontSize: 10, letterSpacing: '0.18em', textTransform: 'uppercase',
+        flex: 1, padding: '14px 18px', fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase',
         cursor: 'pointer', border: '1px solid var(--ink)', borderWidth: '0 0 0 1px',
         background: side === key ? 'var(--ink)' : 'transparent',
         color: side === key ? 'var(--bg)' : 'var(--ink-soft)', transition: 'all 0.25s ease',
@@ -107,10 +107,11 @@ function SourcingForms({ side, setSide }: { side: Side; setSide: (s: Side) => vo
     return (
       <SuccessPanel
         panelRef={successRef}
+        onReset={reset}
         heading={side === 'brief' ? 'Your brief is sealed.' : 'Your folio is entered.'}
         body={
           side === 'brief'
-            ? 'We read every brief and reply within a day, with hands or an honest no.'
+            ? 'We read every brief and reply within a day, with a plan or an honest no.'
             : 'We will write when a seat fits. Nothing leaves our hands without your word.'
         }
       />
@@ -166,13 +167,8 @@ function SourcingForms({ side, setSide }: { side: Side; setSide: (s: Side) => vo
           <button type="submit" disabled={disabled} className="btn" style={{ justifyContent: 'center' }}>
             {disabled ? 'Sealing…' : side === 'brief' ? 'Seal & Send →' : 'Enter my name in the book →'}
           </button>
-          {status === 'error' && (
-            <p role="alert" className="mono" style={{ fontSize: 11, letterSpacing: '0.08em', color: 'var(--vermillion)' }}>
-              Something went wrong. Please try again or{' '}
-              <a href="mailto:contact@bytesmonks.com" className="link-ink">email us directly</a>.
-            </p>
-          )}
-          <p className="mono" style={{ fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--ink-faint)', textAlign: 'center' }}>
+          {status === 'error' && <FormError />}
+          <p className="mono" style={{ fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink-faint)', textAlign: 'center' }}>
             {side === 'brief' ? 'No spam. No obligation.' : 'No fee, ever · ask us to delete it any time'}
           </p>
         </div>
@@ -184,20 +180,16 @@ function SourcingForms({ side, setSide }: { side: Side; setSide: (s: Side) => vo
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
 export default function TalentSourcing() {
-  const [filter, setFilter] = useState<string>('all');
   const [side, setSide] = useState<Side>('brief');
 
-  // /talent-sourcing#join is the candidate entrance — the footer and the dual CTA
-  // both point at it, so it must open on the candidate tab, not the client one.
+  const { hash, key } = useLocation();
+
+  // The hash picks the form: #join is the candidate entrance, #brief the client
+  // one. `key` re-applies it when the same link is clicked again.
   useEffect(() => {
-    if (window.location.hash === '#join') setSide('bench');
-  }, []);
-
-  const visible = useMemo(
-    () => (filter === 'all' ? bench : bench.filter((h) => h.discipline === filter)),
-    [filter]
-  );
-
+    if (hash === '#join') setSide('bench');
+    if (hash === '#brief') setSide('brief');
+  }, [hash, key]);
 
   return (
     <div style={{ minHeight: '100vh' }}>
@@ -210,7 +202,7 @@ export default function TalentSourcing() {
           <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 40, flexWrap: 'wrap' }}>
             <span className="eyebrow">Ars Vocandi · Tech Talent Sourcing</span>
             <span style={{ flex: 1, minWidth: 40, height: 1, background: 'var(--rule-soft)' }} />
-            <Link to="/" className="mono" style={{ fontSize: 10, letterSpacing: '0.2em', color: 'var(--ink-faint)', textTransform: 'uppercase', textDecoration: 'none' }}>
+            <Link to="/" className="mono" style={{ fontSize: 12, letterSpacing: '0.2em', color: 'var(--ink-faint)', textTransform: 'uppercase', textDecoration: 'none' }}>
               ← Return to the scriptorium
             </Link>
           </div>
@@ -218,7 +210,7 @@ export default function TalentSourcing() {
           <div className="sourcing-hero-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 340px', gap: 56, alignItems: 'center' }}>
             <div>
               <h1 className="hand" style={{ fontSize: 'clamp(46px, 7.4vw, 108px)', lineHeight: 1.06, fontWeight: 600, letterSpacing: '-0.01em' }}>
-                <span className="h1-kicker">Tech talent sourcing · hire vetted engineers</span>
+                <span className="h1-kicker">Tech talent sourcing · hire vetted engineers</span>{' '}
                 We know where the <span style={{ color: 'var(--vermillion)' }}>good hands</span> are.
               </h1>
               <p className="serif italic" style={{ fontSize: 23, color: 'var(--ink-soft)', maxWidth: 620, lineHeight: 1.5, margin: '26px 0 10px' }}>
@@ -229,10 +221,10 @@ export default function TalentSourcing() {
               </p>
 
               <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
-                <a href="#brief" data-cta="talent-hero-brief" className="btn" onClick={() => setSide('brief')}>Send a Sourcing Brief →</a>
-                <a href="#join" data-cta="talent-hero-join" className="btn btn-ghost" onClick={() => setSide('bench')}>Join the Bench</a>
+                <Link to="#brief" data-cta="talent-hero-brief" className="btn">Send a Sourcing Brief →</Link>
+                <Link to="#join" data-cta="talent-hero-join" className="btn btn-ghost">Join the Bench</Link>
               </div>
-              <p className="mono" style={{ fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginTop: 18 }}>
+              <p className="mono" style={{ fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginTop: 18 }}>
                 Reply within 24 hours · no fee to candidates
               </p>
             </div>
@@ -249,7 +241,7 @@ export default function TalentSourcing() {
                     <Icon className="w-4 h-4" aria-hidden style={{ color: 'var(--vermillion)' }} />
                   </div>
                   <div>
-                    <div className="mono" style={{ fontSize: 9, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--ink-faint)' }}>{label}</div>
+                    <div className="mono" style={{ fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink-faint)' }}>{label}</div>
                     <div className="serif italic" style={{ fontSize: 18, color: 'var(--ink)' }}>{value}</div>
                   </div>
                 </div>
@@ -287,7 +279,7 @@ export default function TalentSourcing() {
                   <span className="serif" aria-hidden style={{ fontSize: 22, color: 'var(--ink-trace)' }}>{d.sigil}</span>
                 </div>
                 <h3 className="serif" style={{ fontSize: 25, fontWeight: 500, color: 'var(--ink)', marginTop: 14, lineHeight: 1.15 }}>{d.name}</h3>
-                <div className="mono" style={{ fontSize: 9.5, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginTop: 8 }}>{d.subtitle}</div>
+                <div className="mono" style={{ fontSize: 12.5, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginTop: 8 }}>{d.subtitle}</div>
                 <p className="sans" style={{ fontSize: 14, color: 'var(--ink-soft)', lineHeight: 1.6, marginTop: 14 }}>{d.gloss}</p>
               </div>
             ))}
@@ -306,49 +298,17 @@ export default function TalentSourcing() {
             sub="The role shapes we source — seniority, stack, and what good looks like."
           />
 
-          <p className="mono" style={{ fontSize: 11, lineHeight: 1.7, letterSpacing: '0.04em', color: 'var(--ink-faint)', border: '1px solid var(--rule)', borderLeft: '3px solid var(--vermillion)', padding: '14px 18px', maxWidth: 900, marginBottom: 36 }}>
+          <p className="mono" style={{ fontSize: 12, lineHeight: 1.7, letterSpacing: '0.04em', color: 'var(--ink-faint)', border: '1px solid var(--rule)', borderLeft: '3px solid var(--vermillion)', padding: '14px 18px', maxWidth: 900, marginBottom: 36 }}>
             These are role shapes, not a live roster and not individual people. Once a brief is open,
             we share real folios under NDA: anonymised CVs, availability, and rates.
           </p>
 
-          <div role="group" aria-label="Filter the bench by discipline" style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 32 }}>
-            {[{ id: 'all', name: 'All hands' }, ...disciplines].map((d) => {
-              const on = filter === d.id;
-              return (
-                <button
-                  key={d.id}
-                  onClick={() => setFilter(d.id)}
-                  aria-pressed={on}
-                  className="mono"
-                  style={{
-                    fontSize: 10, letterSpacing: '0.14em', textTransform: 'uppercase', padding: '9px 14px',
-                    border: `1px solid ${on ? 'var(--ink)' : 'var(--rule)'}`,
-                    background: on ? 'var(--ink)' : 'transparent',
-                    color: on ? 'var(--bg)' : 'var(--ink-soft)',
-                    cursor: 'pointer', transition: 'all 0.2s ease',
-                  }}
-                >
-                  {d.name}
-                </button>
-              );
-            })}
+          <div className="bench-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 24 }}>
+            {bench.map((h) => <HandCard key={h.ref} hand={h} />)}
           </div>
-
-          <p aria-live="polite" className="sr-only">
-            {`Showing ${visible.length} of ${bench.length} role shapes${
-              filter === 'all' ? '' : ` in ${disciplines.find((d) => d.id === filter)?.name ?? ''}`
-            }.`}
+          <p className="serif italic" style={{ fontSize: 20, color: 'var(--ink-soft)', marginTop: 28 }}>
+            We also source {ALSO_SOURCED}.
           </p>
-
-          {visible.length ? (
-            <div className="bench-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 24 }}>
-              {visible.map((h) => <HandCard key={h.ref} hand={h} />)}
-            </div>
-          ) : (
-            <p className="serif italic" style={{ fontSize: 20, color: 'var(--ink-soft)', padding: '40px 0' }}>
-              No hands under this discipline yet. Send the brief and we'll go and find them.
-            </p>
-          )}
         </section>
 
         {/* ── III. The Rite ────────────────────────────────────────────────── */}
@@ -360,23 +320,23 @@ export default function TalentSourcing() {
             sub="The same rite for one hand or for ten."
           />
           <div style={{ position: 'relative' }}>
-            <div aria-hidden style={{ position: 'absolute', left: 78, top: 0, bottom: 0, width: 1, background: 'var(--rule)' }} />
+            <div className="rule-rail" aria-hidden style={{ position: 'absolute', left: 78, top: 0, bottom: 0, width: 1, background: 'var(--rule)' }} />
             {rite.map((r, i) => (
               <Reveal key={r.num} delay={i * 90}>
                 <div className="rule-row" style={{ display: 'grid', gridTemplateColumns: '80px minmax(0, 1fr) minmax(0, 1.4fr) 240px', gap: 40, alignItems: 'start', padding: '44px 0', borderBottom: i < rite.length - 1 ? '1px solid var(--rule-soft)' : 'none', position: 'relative' }}>
                   <div style={{ position: 'relative' }}>
-                    <div aria-hidden style={{ width: 24, height: 24, borderRadius: '50%', background: 'var(--bg)', border: '2px solid var(--vermillion)', position: 'absolute', left: 67, top: 10, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <div className="rule-dot" aria-hidden style={{ width: 24, height: 24, borderRadius: '50%', background: 'var(--bg)', border: '2px solid var(--vermillion)', position: 'absolute', left: 67, top: 10, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                       <div style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--vermillion)' }} />
                     </div>
-                    <div className="serif italic" style={{ fontSize: 52, color: 'var(--vermillion)', lineHeight: 1, fontWeight: 500 }}>{r.num}</div>
+                    <div className="serif italic" style={{ fontSize: 44, color: 'var(--vermillion)', lineHeight: 1, fontWeight: 500 }}>{r.num}</div>
                   </div>
                   <div>
                     <h3 className="serif" style={{ fontSize: 36, lineHeight: 1, fontWeight: 500, color: 'var(--ink)', marginBottom: 8 }}>{r.title}</h3>
-                    <div className="mono" style={{ fontSize: 11, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--ink-faint)' }}>— {r.en}</div>
+                    <div className="mono" style={{ fontSize: 12, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--ink-faint)' }}>— {r.en}</div>
                   </div>
                   <p className="serif" style={{ fontSize: 19, lineHeight: 1.55, color: 'var(--ink-soft)' }}>{r.body}</p>
                   <div style={{ padding: '14px 18px', borderLeft: '2px solid var(--vermillion)', background: 'color-mix(in oklch, var(--bg-deep) 30%, transparent)' }}>
-                    <div className="mono" style={{ fontSize: 9, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginBottom: 8 }}>In practice</div>
+                    <div className="mono" style={{ fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginBottom: 8 }}>In practice</div>
                     <div className="sans" style={{ fontSize: 13, color: 'var(--ink)', lineHeight: 1.5 }}>{r.practice}</div>
                   </div>
                 </div>
@@ -387,7 +347,7 @@ export default function TalentSourcing() {
 
         {/* ── IV. The Vetting ──────────────────────────────────────────────── */}
         <section id="vetting" className="section" style={{ paddingTop: 130, paddingBottom: 100, background: 'color-mix(in oklch, var(--bg-deep) 50%, var(--bg))', maxWidth: 'unset' }}>
-          <div style={{ maxWidth: 1320, margin: '0 auto' }}>
+          <div style={{ maxWidth: 1224, margin: '0 auto' }}>
             <div className="vows-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1.5fr', gap: 80, alignItems: 'start' }}>
               {/* Sticky on the grid item itself, so it has the whole row to travel. */}
               <Reveal style={{ position: 'sticky', top: 120 }}>
@@ -399,7 +359,7 @@ export default function TalentSourcing() {
                   <p className="hand" style={{ fontSize: 25, color: 'var(--ink-faint)', marginTop: 20, maxWidth: 340 }}>
                     Anyone we wouldn't hire ourselves never reaches your inbox.
                   </p>
-                  <a href="#brief" data-cta="talent-brief" className="btn" style={{ marginTop: 28 }}>Send a Sourcing Brief →</a>
+                  <Link to="#brief" data-cta="talent-brief" className="btn" style={{ marginTop: 28 }}>Send a Sourcing Brief →</Link>
                 </div>
               </Reveal>
               <Reveal delay={120}>
@@ -412,7 +372,7 @@ export default function TalentSourcing() {
                       onMouseEnter={(e) => (e.currentTarget.style.paddingLeft = '56px')}
                       onMouseLeave={(e) => (e.currentTarget.style.paddingLeft = '40px')}
                     >
-                      <div className="mono" style={{ fontSize: 11, letterSpacing: '0.16em', color: 'var(--vermillion)', paddingTop: 8 }}>{String(i + 1).padStart(2, '0')}</div>
+                      <div className="mono" style={{ fontSize: 12, letterSpacing: '0.1em', color: 'var(--vermillion)', paddingTop: 8 }}>{String(i + 1).padStart(2, '0')}</div>
                       <div>
                         <h3 className="serif" style={{ fontSize: 26, lineHeight: 1.2, color: 'var(--ink)', marginBottom: 8, fontWeight: 500 }}>{v.t}</h3>
                         <p className="sans" style={{ fontSize: 15, color: 'var(--ink-soft)', lineHeight: 1.6 }}>{v.d}</p>
@@ -447,7 +407,7 @@ export default function TalentSourcing() {
                   <span className="serif italic" style={{ fontSize: 32, color: 'var(--vermillion)', lineHeight: 1 }}>{m.num}</span>
                   <div>
                     <h3 className="serif" style={{ fontSize: 28, fontWeight: 500, color: 'var(--ink)', lineHeight: 1.1 }}>{m.name}</h3>
-                    <div className="mono" style={{ fontSize: 9.5, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginTop: 7 }}>{m.subtitle}</div>
+                    <div className="mono" style={{ fontSize: 12.5, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginTop: 7 }}>{m.subtitle}</div>
                   </div>
                 </div>
 
@@ -462,9 +422,9 @@ export default function TalentSourcing() {
                 </ul>
 
                 <div style={{ marginTop: 'auto', borderTop: '1px solid var(--rule-soft)', paddingTop: 18 }}>
-                  <div className="mono" style={{ fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginBottom: 6 }}>How it is priced</div>
+                  <div className="mono" style={{ fontSize: 12, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginBottom: 6 }}>How it is priced</div>
                   <div className="serif italic" style={{ fontSize: 17, color: 'var(--ink)' }}>{m.price}</div>
-                  <div className="mono" style={{ fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--ink-faint)', margin: '16px 0 6px' }}>Best for</div>
+                  <div className="mono" style={{ fontSize: 12, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--ink-faint)', margin: '16px 0 6px' }}>Best for</div>
                   <div className="sans" style={{ fontSize: 14, color: 'var(--ink-soft)', lineHeight: 1.5 }}>{m.bestFor}</div>
                 </div>
               </div>
@@ -496,7 +456,7 @@ export default function TalentSourcing() {
                 Every direct placement carries a replacement guarantee. If they leave, or you let them go
                 inside the agreed window, we search again at no further fee.
               </p>
-              <p className="mono" style={{ fontSize: 10, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginTop: 22 }}>
+              <p className="mono" style={{ fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginTop: 22 }}>
                 Written into the engagement letter. Not a handshake.
               </p>
             </div>
@@ -516,8 +476,7 @@ export default function TalentSourcing() {
         </section>
 
         {/* ── VII. Dual CTA + forms ────────────────────────────────────────── */}
-        <section id="brief" className="section" style={{ paddingTop: 120, paddingBottom: 40 }}>
-          <span id="join" aria-hidden style={{ position: 'absolute', top: 80 }} />
+        <section className="section" style={{ paddingTop: 120, paddingBottom: 40 }}>
           <SectionHead
             eyebrow="VII. Benediction"
             plain="Two doors,"
@@ -525,30 +484,35 @@ export default function TalentSourcing() {
           />
           <div className="dual-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 0, border: '1px solid var(--ink)', marginBottom: 48 }}>
             <div style={{ padding: 'clamp(28px, 4vw, 48px)' }}>
-              <span className="mono" style={{ fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--ink-faint)' }}>For those hiring</span>
+              <span className="mono" style={{ fontSize: 12, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--ink-faint)' }}>For those hiring</span>
               <h3 className="hand" style={{ fontSize: 'clamp(28px, 3vw, 44px)', lineHeight: 1.18, marginTop: 12, fontWeight: 600 }}>
                 Tell us <span style={{ color: 'var(--vermillion)' }}>which hand</span> you need.
               </h3>
               <p className="serif italic" style={{ fontSize: 18, color: 'var(--ink-soft)', marginTop: 14, lineHeight: 1.5 }}>
                 One page is enough. Role, stack, band, and when.
               </p>
-              <button className="btn" style={{ marginTop: 24 }} onClick={() => setSide('brief')}>Send a Sourcing Brief →</button>
-              <p className="mono" style={{ fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginTop: 14 }}>Reply within 24 hours · no obligation</p>
+              <Link to="#brief" className="btn" style={{ marginTop: 24 }}>Send a Sourcing Brief →</Link>
+              <p className="mono" style={{ fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginTop: 14 }}>Reply within 24 hours · no obligation</p>
             </div>
             <div className="dual-side" style={{ padding: 'clamp(28px, 4vw, 48px)', borderLeft: '1px solid var(--rule)', background: 'color-mix(in oklch, var(--bg-deep) 40%, var(--bg))' }}>
-              <span className="mono" style={{ fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--ink-faint)' }}>For those seeking work</span>
+              <span className="mono" style={{ fontSize: 12, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--ink-faint)' }}>For those seeking work</span>
               <h3 className="hand" style={{ fontSize: 'clamp(28px, 3vw, 44px)', lineHeight: 1.18, marginTop: 12, fontWeight: 600 }}>
                 Enter your name <span style={{ color: 'var(--vermillion)' }}>in the book</span>.
               </h3>
               <p className="serif italic" style={{ fontSize: 18, color: 'var(--ink-soft)', marginTop: 14, lineHeight: 1.5 }}>
                 No fees, no spam, and no CV sent anywhere without your word.
               </p>
-              <button className="btn btn-ghost" style={{ marginTop: 24 }} onClick={() => setSide('bench')}>Join the Bench →</button>
-              <p className="mono" style={{ fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginTop: 14 }}>We keep your folio only while you want us to</p>
+              <Link to="#join" className="btn btn-ghost" style={{ marginTop: 24 }}>Join the Bench →</Link>
+              <p className="mono" style={{ fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginTop: 14 }}>Kept for 2 years at most · deleted sooner if you ask</p>
             </div>
           </div>
 
-          <SourcingForms side={side} setSide={setSide} />
+          {/* The anchors sit on the form itself, so a CTA lands on its fields. */}
+          <div id="brief">
+            <div id="join">
+              <SourcingForms side={side} setSide={setSide} />
+            </div>
+          </div>
 
           <div style={{ marginTop: 72 }}>
             <Ornament />

@@ -8,7 +8,8 @@
 //
 // But four of those processes need a capability you must confirm you have:
 //
-//   1. Inspection on the ground in China. `assay`, the proof band, the hero
+//   1. CONFIRMED by the owner, 2026-12-23.
+//      Inspection on the ground in China. `assay`, the proof band, the hero
 //      panel and `theBalance` all depend on an inspector you can appoint —
 //      your own person, or a contracted QC firm. If you cannot appoint one,
 //      cut items 02-04 of `assay`, cut `theBalance`, and drop the inspection
@@ -267,7 +268,7 @@ export const faqs: Faq[] = [
 // ─── Proof band — qualitative, no figures ────────────────────────────────────
 
 export const proof = [
-  { k: 'I', t: 'Inspected before you pay', d: 'Goods are checked while the supplier still wants the balance.' },
+  { k: 'I', t: 'Inspected before you pay the balance', d: 'Goods are checked while the supplier still wants the balance.' },
   { k: 'II', t: 'Photos we took ourselves', d: 'Dated pictures from the line, not the seller’s catalogue.' },
   { k: 'III', t: 'One landed cost, not three', d: 'Unit price, freight and duty quoted as one number.' },
   { k: 'IV', t: 'The supplier is yours', d: 'We hand over the contact whenever you ask for it.' },

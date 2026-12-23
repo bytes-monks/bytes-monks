@@ -10,7 +10,7 @@ import { faqs as productFaqs, tradeModels } from '../data/productSourcing';
 import { faqs as pricingFaqs } from '../data/pricingFaqs';
 import { platformPlans, retainerPlans } from '../data/pricing';
 import { jobs } from '../data/jobs';
-import { services, serviceFaqs } from '../data/services';
+import { services } from '../data/services';
 
 /** Strip a job posting down to the plain-text description Google expects. */
 function jobDescription(job: (typeof jobs)[number]): string {
@@ -28,26 +28,32 @@ function jobDescription(job: (typeof jobs)[number]): string {
 const HOME_SERVICES = [
   {
     name: 'AI & Machine Learning',
+    path: '/services/ai-development',
     description: 'LLM agents, chatbots, matching pipelines and ML models, run in production.',
   },
   {
     name: 'Custom Software Development',
+    path: '/services/custom-software-development',
     description: 'Web apps, SaaS platforms, APIs and mobile apps.',
   },
   {
     name: 'Data Engineering',
+    path: '/services/data-engineering',
     description: 'Data pipelines, warehousing, vector search, and analytics infrastructure.',
   },
   {
     name: 'DevOps & Cloud',
+    path: '/services/devops-cloud',
     description: 'CI/CD pipelines, cloud infrastructure, observability, and DevOps automation.',
   },
   {
     name: 'Tech Talent Sourcing',
+    path: '/talent-sourcing',
     description: 'Finding, vetting and placing engineers. Permanent, contract, or an embedded squad.',
   },
   {
     name: 'Product Sourcing & Trade',
+    path: '/product-sourcing',
     description: 'Finding and vetting factories in China, checking the goods, and handling freight to your door.',
   },
 ];
@@ -103,7 +109,7 @@ export function pageJsonLd(path: string): JsonLd[] {
           description: 'Managed cloud infrastructure, CI/CD, monitoring, and support for deployed products.',
           path: '/pricing',
           currency: 'USD',
-          unitText: 'MON',
+          unitCode: 'MON',
           tiers: platformPlans.map((p) => ({ name: p.name, price: p.monthlyPrice, description: p.description })),
         }),
         servicePriceBand({
@@ -112,7 +118,7 @@ export function pageJsonLd(path: string): JsonLd[] {
           description: 'Monthly engineering hours with a response SLA.',
           path: '/pricing',
           currency: 'USD',
-          unitText: 'MON',
+          unitCode: 'MON',
           tiers: retainerPlans.map((p) => ({ name: p.name, price: p.price, description: p.description })),
         }),
         faqPage('/pricing', pricingFaqs),
@@ -124,7 +130,10 @@ export function pageJsonLd(path: string): JsonLd[] {
           id: job.id,
           title: job.title,
           description: jobDescription(job),
-          employmentType: job.type.toLowerCase() === 'internship' ? 'INTERN' : 'FULL_TIME',
+          employmentType: [
+            ...(job.type === 'Internship' ? ['INTERN'] : []),
+            job.commitment.startsWith('Part-time') ? 'PART_TIME' : 'FULL_TIME',
+          ],
           datePosted: job.datePosted,
           validThrough: job.validThrough,
           remote: job.location.toLowerCase().includes('remote'),
@@ -142,9 +151,9 @@ export function pageJsonLd(path: string): JsonLd[] {
           description: svc.description,
           serviceType: svc.subtitle,
           path: svc.path,
-          offers: svc.works.map((w) => ({ name: w, description: `${w}, built and run by Bytes Monks.` })),
+          offers: svc.works.map((w) => ({ name: w })),
         }),
-        faqPage(svc.path, serviceFaqs),
+        faqPage(svc.path, svc.faqs),
       ];
     }
   }

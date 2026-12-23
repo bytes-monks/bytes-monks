@@ -12,7 +12,7 @@ import type { JobOffer } from '../data/jobs';
 
 const cultureItems = [
   { glyph: 'i.', title: 'Ship weekly', body: 'You own your work and decide how it gets done.' },
-  { glyph: 'ii.', title: 'Remote-first', body: 'Work from anywhere. Async by default, plus a weekly check-in.' },
+  { glyph: 'ii.', title: 'Remote-first', body: 'Work from home. Async by default, plus a weekly check-in.' },
   { glyph: 'iii.', title: 'Your work shows', body: "We're small. What you make here, people use." },
 ];
 
@@ -20,7 +20,7 @@ const cultureItems = [
 
 function MetaPill({ icon: Icon, label }: { icon: React.ElementType; label: string }) {
   return (
-    <span className="mono" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 10, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--ink-soft)', border: '1px solid var(--rule)', padding: '6px 12px' }}>
+    <span className="mono" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--ink-soft)', border: '1px solid var(--rule)', padding: '6px 12px' }}>
       <Icon className="w-3.5 h-3.5" style={{ color: 'var(--vermillion)' }} /> {label}
     </span>
   );
@@ -42,12 +42,12 @@ function JobCard({ job, open, onToggle }: { job: JobOffer; open: boolean; onTogg
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
                 <h3 className="serif" style={{ fontSize: 28, fontWeight: 500, color: 'var(--ink)' }}>{job.title}</h3>
-                {job.badge && <span className="mono" style={{ fontSize: 9, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--sage)', border: '1px solid var(--sage)', padding: '3px 8px' }}>{job.badge}</span>}
+                {job.badge && <span className="mono" style={{ fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--sage)', border: '1px solid var(--sage)', padding: '3px 8px' }}>{job.badge}</span>}
               </div>
-              <p className="mono" style={{ fontSize: 10, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginTop: 6 }}>{job.department}</p>
+              <p className="mono" style={{ fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginTop: 6 }}>{job.department}</p>
             </div>
           </div>
-          <span className="mono" style={{ fontSize: 10, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--bg)', background: 'var(--ink)', padding: '5px 10px', flexShrink: 0 }}>{job.type}</span>
+          <span className="mono" style={{ fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--bg)', background: 'var(--ink)', padding: '5px 10px', flexShrink: 0 }}>{job.type}</span>
         </div>
 
         <p className="serif italic" style={{ fontSize: 19, color: 'var(--ink-soft)', lineHeight: 1.4, marginBottom: 20 }}>“{job.tagline}”</p>
@@ -85,7 +85,7 @@ function JobCard({ job, open, onToggle }: { job: JobOffer; open: boolean; onTogg
 function DetailSection({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section style={{ marginBottom: 24 }}>
-      <div className="mono" style={{ fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--vermillion)', marginBottom: 12 }}>{title}</div>
+      <div className="mono" style={{ fontSize: 12, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--vermillion)', marginBottom: 12 }}>{title}</div>
       {children}
     </section>
   );
@@ -150,7 +150,7 @@ function JobDetails({ job, open, id }: { job: JobOffer; open: boolean; id: strin
           >
             Apply by Email →
           </a>
-          <p className="mono" style={{ textAlign: 'center', fontSize: 10, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginTop: 14 }}>
+          <p className="mono" style={{ textAlign: 'center', fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginTop: 14 }}>
             Send your CV and a short intro to contact@bytesmonks.com
           </p>
         </div>
@@ -179,7 +179,7 @@ export default function Hiring() {
             Take Vows · We're Hiring
           </span>
           <span style={{ flex: 1, minWidth: 40, height: 1, background: 'var(--rule-soft)' }} />
-          <Link to="/" className="mono" style={{ fontSize: 10, letterSpacing: '0.2em', color: 'var(--ink-faint)', textTransform: 'uppercase', textDecoration: 'none' }}>← Return to the scriptorium</Link>
+          <Link to="/" className="mono" style={{ fontSize: 12, letterSpacing: '0.2em', color: 'var(--ink-faint)', textTransform: 'uppercase', textDecoration: 'none' }}>← Return to the scriptorium</Link>
         </div>
 
         <div className="hiring-hero-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 340px', gap: 48, alignItems: 'center' }}>
@@ -205,7 +205,7 @@ export default function Hiring() {
                   <Icon className="w-4 h-4" style={{ color: 'var(--vermillion)' }} />
                 </div>
                 <div>
-                  <div className="mono" style={{ fontSize: 9, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--ink-faint)' }}>{label}</div>
+                  <div className="mono" style={{ fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink-faint)' }}>{label}</div>
                   <div className="serif italic" style={{ fontSize: 18, color: 'var(--ink)' }}>{value}</div>
                 </div>
               </div>
@@ -235,7 +235,7 @@ export default function Hiring() {
       <section className="section" style={{ paddingTop: 0, paddingBottom: 80 }}>
         <div className="pricing-3" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 0, borderTop: '1px solid var(--ink)', borderBottom: '1px solid var(--ink)' }}>
           {cultureItems.map((item, i) => (
-            <div key={i} style={{ padding: '32px', borderRight: i < 2 ? '1px solid var(--rule)' : 'none' }}>
+            <div key={i} className="strip-cell" style={{ padding: '32px', borderRight: i < 2 ? '1px solid var(--rule)' : 'none' }}>
               <div className="serif italic" style={{ fontSize: 22, color: 'var(--vermillion)', marginBottom: 10 }}>{item.glyph}</div>
               <p className="serif" style={{ fontSize: 22, fontWeight: 500, color: 'var(--ink)', marginBottom: 8 }}>{item.title}</p>
               <p className="sans" style={{ fontSize: 14, color: 'var(--ink-soft)', lineHeight: 1.6 }}>{item.body}</p>
@@ -265,7 +265,7 @@ export default function Hiring() {
               >
                 Get in Touch →
               </a>
-              <p className="mono" style={{ fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--ink-faint)', textAlign: 'center' }}>We reply to every letter</p>
+              <p className="mono" style={{ fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink-faint)', textAlign: 'center' }}>We reply to every letter</p>
             </div>
           </div>
         </div>

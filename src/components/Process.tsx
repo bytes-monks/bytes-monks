@@ -36,7 +36,7 @@ export default function Process() {
     <section id="process" className="section" style={{ paddingTop: 140 }}>
       <Reveal>
         <div style={{ marginBottom: 64 }}>
-          <span className="eyebrow">III. How We Work · The Rule</span>
+          <span className="eyebrow">IV. How We Work · The Rule</span>
           <h2 className="serif" style={{ fontSize: 'clamp(44px, 6vw, 92px)', lineHeight: 0.95, marginTop: 18, fontWeight: 500, letterSpacing: '-0.02em' }}>
             Four precepts, <span className="italic" style={{ color: 'var(--vermillion)' }}>kept in order</span>.
           </h2>
@@ -57,18 +57,18 @@ export default function Process() {
                 <div className="rule-dot" aria-hidden style={{ width: 24, height: 24, borderRadius: '50%', background: 'var(--bg)', border: '2px solid var(--vermillion)', position: 'absolute', left: 67, top: 10, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <div style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--vermillion)' }} />
                 </div>
-                <div className="serif italic" style={{ fontSize: 56, color: 'var(--vermillion)', lineHeight: 1, fontWeight: 500 }}>{r.num}</div>
+                <div className="serif italic" style={{ fontSize: 44, color: 'var(--vermillion)', lineHeight: 1, fontWeight: 500 }}>{r.num}</div>
               </div>
 
               <div>
                 <h3 lang="la" className="serif" style={{ fontSize: 40, lineHeight: 1, fontWeight: 500, color: 'var(--ink)', marginBottom: 8 }}>{r.title}</h3>
-                <div className="mono" style={{ fontSize: 11, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--ink-faint)' }}>— {r.en}</div>
+                <div className="mono" style={{ fontSize: 12, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--ink-faint)' }}>— {r.en}</div>
               </div>
 
               <p className="serif" style={{ fontSize: 19, lineHeight: 1.55, color: 'var(--ink-soft)' }}>{r.body}</p>
 
               <div style={{ padding: '14px 18px', borderLeft: '2px solid var(--vermillion)', background: 'color-mix(in oklch, var(--bg-deep) 30%, transparent)' }}>
-                <div className="mono" style={{ fontSize: 9, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginBottom: 8 }}>In practice</div>
+                <div className="mono" style={{ fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginBottom: 8 }}>In practice</div>
                 <div className="sans" style={{ fontSize: 13, color: 'var(--ink)', lineHeight: 1.5 }}>{r.practice}</div>
               </div>
             </div>

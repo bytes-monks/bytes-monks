@@ -1,5 +1,5 @@
 import { useLayoutEffect } from 'react';
-import { HAND_FONT_HREF, getRouteMeta } from '../lib/site';
+import { getRouteMeta } from '../lib/site';
 import { headGraph, headTags } from '../lib/head';
 import type { HeadTag } from '../lib/head';
 import type { JsonLd } from '../lib/schema';
@@ -50,17 +50,6 @@ export default function Seo({ path, jsonLd }: SeoProps) {
     document.title = route.title;
     tags.forEach(apply);
 
-    // The handwriting face is a separate request loaded only where .hand is
-    // rendered. It is never removed once fetched — a later route dropping it
-    // would only cause a reflow for no saving.
-    if (route.hand && !document.head.querySelector('link[data-font-hand]')) {
-      const font = document.createElement('link');
-      font.rel = 'stylesheet';
-      font.href = HAND_FONT_HREF;
-      font.setAttribute('data-font-hand', '');
-      document.head.appendChild(font);
-    }
-
     // Client-side navigation reuses the head the previous route left behind.
     // Anything managed (data-seo) that this route does not declare has to go,
     // or a page inherits the last one's og:image, keywords, and so on.
@@ -91,7 +80,7 @@ export default function Seo({ path, jsonLd }: SeoProps) {
     return () => script.remove();
     // `tags` is derived from route + ldJson; both are covered by the deps below.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [route.title, route.hand, ldJson]);
+  }, [route.title, ldJson]);
 
   return null;
 }

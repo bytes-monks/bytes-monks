@@ -10,11 +10,6 @@ export const SITE_LOCALE = 'en_US';
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.png`;
 export const CONTACT_EMAIL = 'contact@bytesmonks.com';
 
-/** Loaded only on routes with `hand: true`. Kept as its own request so the
- *  other seven routes do not pay for a face they never render. */
-export const HAND_FONT_HREF =
-  'https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap';
-
 /** Fallback so every route emits the tag — otherwise <Seo> would leave the
  *  previous route's keywords in the head on client-side navigation. */
 export const DEFAULT_KEYWORDS =
@@ -42,12 +37,11 @@ export interface RouteMeta {
   ogType?: 'website' | 'article' | 'profile';
   /** Omit the crumb for the home page; every other route lists its full trail. */
   breadcrumb?: Crumb[];
-  /** Whether this route uses the .hand (Caveat) face. The stylesheet is
-   *  ~73 KB and is loaded per route rather than site-wide. */
-  hand?: boolean;
   /** Source module of this route's lazy chunk, used by scripts/prerender.mjs
    *  to emit a modulepreload so hydration does not wait on a second round trip. */
   entry?: string;
+  /** Other files holding this route's copy; with `entry`, they date its sitemap <lastmod>. */
+  sources?: string[];
   noindex?: boolean;
   changefreq?: 'always' | 'hourly' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'never';
   priority?: number;
@@ -56,6 +50,7 @@ export interface RouteMeta {
 export const ROUTES: RouteMeta[] = [
   {
     path: '/',
+    sources: ['src/App.tsx', 'src/components/Hero.tsx', 'src/components/Portfolio.tsx', 'src/data/caseStudies.ts', 'src/data/services.ts'],
     title: 'Software & AI Development Company in Tunis | Bytes Monks',
     description:
       'Software and AI development from Tunis: web apps, AI agents, data pipelines and managed cloud. We also source engineers, and goods from China.',
@@ -68,6 +63,7 @@ export const ROUTES: RouteMeta[] = [
   ...services.map((s): RouteMeta => ({
     path: s.path,
     entry: 'src/pages/ServicePage.tsx',
+    sources: ['src/data/services.ts', 'src/data/caseStudies.ts'],
     title: s.title,
     description: s.description,
     keywords: s.keywords,
@@ -82,7 +78,7 @@ export const ROUTES: RouteMeta[] = [
   {
     path: '/talent-sourcing',
     entry: 'src/pages/TalentSourcing.tsx',
-    hand: true,
+    sources: ['src/data/talentSourcing.ts'],
     title: 'Tech Talent Sourcing | Hire Vetted Engineers · Bytes Monks',
     description:
       'AI, software, data and DevOps engineers, found and vetted by engineers who do the work. Hire permanent, on contract, or as a squad.',
@@ -113,16 +109,17 @@ export const ROUTES: RouteMeta[] = [
       { name: 'Product Sourcing', path: '/product-sourcing' },
     ],
     entry: 'src/pages/ProductSourcing.tsx',
-    hand: true,
+    sources: ['src/data/productSourcing.ts'],
     changefreq: 'weekly',
     priority: 0.9,
   },
   {
     path: '/pricing',
     entry: 'src/pages/Pricing.tsx',
+    sources: ['src/data/pricing.ts', 'src/data/pricingFaqs.ts'],
     title: 'Managed Hosting & Engineering Retainer Pricing | Bytes Monks',
     description:
-      'Prices for managed hosting plans and monthly engineering retainers, plus our own products. Talent and product sourcing are quoted per brief.',
+      'Prices for managed hosting plans and monthly engineering retainers. Talent and product sourcing are quoted per brief.',
     keywords:
       'software development pricing, engineering retainer, managed platform plans, SaaS pricing, development agency rates',
     ogType: 'website',
@@ -136,6 +133,7 @@ export const ROUTES: RouteMeta[] = [
   {
     path: '/hiring',
     entry: 'src/pages/Hiring.tsx',
+    sources: ['src/data/jobs.ts'],
     title: 'Remote Marketing & Business Internships | Bytes Monks',
     description:
       'Remote internships at a small software company in Tunis. Marketing and business development roles, working directly with the founders.',
@@ -194,13 +192,13 @@ export const ROUTES: RouteMeta[] = [
   {
     path: '/cosmo-eat-stars/privacy',
     entry: 'src/pages/CosmoEatStarsPrivacy.tsx',
-    title: 'Cosmo Eat Stars — Privacy Policy | Bytes Monks',
+    title: 'Cosmo Eats Stars — Privacy Policy | Bytes Monks',
     description:
       'What the Cosmo Eats Stars game collects, how ads work for children, and how to reach us about your data.',
     ogType: 'website',
     breadcrumb: [
       { name: 'Home', path: '/' },
-      { name: 'Cosmo Eat Stars', path: '/cosmo-eat-stars/privacy' },
+      { name: 'Cosmo Eats Stars', path: '/cosmo-eat-stars/privacy' },
     ],
     changefreq: 'yearly',
     priority: 0.2,

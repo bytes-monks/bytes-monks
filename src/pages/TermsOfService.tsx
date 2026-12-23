@@ -61,7 +61,7 @@ export default function TermsOfService() {
     <LegalLayout
       title="Terms of Service"
       subtitle="Legal"
-      lastUpdated="March 15, 2026"
+      lastUpdated="September 15, 2026"
       sections={sections}
     />
   );

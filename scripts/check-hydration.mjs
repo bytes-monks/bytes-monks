@@ -4,15 +4,13 @@
  *
  * A hydration mismatch makes React throw the prerendered DOM away and
  * re-render everything on the client — the whole SSG benefit disappears
- * silently, with nothing failing in CI. This loads every generated page into
+ * silently. This loads every generated page into
  * jsdom, hydrates it with React in DEVELOPMENT mode (the only mode that
  * reports mismatches), and fails on any recoverable error.
  *
- * Requires a build first, and jsdom, which is deliberately not a project
- * dependency:
+ * Requires a build first:
  *
- *     npm run build
- *     npm i --no-save jsdom && node scripts/check-hydration.mjs
+ *     npm run build && npm run check
  *
  * Verified to actually catch a mismatch: corrupt a text node inside
  * <div id="root"> in any dist/*.html and this reports it.
@@ -20,11 +18,12 @@
 
 import { readFileSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
+import { dirname, resolve } from 'node:path'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import { build } from 'esbuild'
 import { JSDOM, VirtualConsole } from 'jsdom'
 
-const ROOT = '/home/somebodyawesome/bytes-monks'
-const SP = process.env.SP
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 
 // LAZY_DELAY_MS simulates a route chunk arriving over the network. Without it
 // the bundled dynamic imports settle on a microtask, which never exercises the
@@ -37,7 +36,7 @@ const delayLazyChunks = {
     if (!LAZY_DELAY_MS) return
     b.onLoad({ filter: /src[\\/]routes\.tsx$/ }, async (args) => ({
       contents: (await readFile(args.path, 'utf8')).replace(
-        /lazy\(\(\) => import\((['"][^'"]+['"])\)\)/g,
+        /lazy\(\(\) => import\((['"][^'"]+['"])\)\.catch\(reloadOnce\)\)/g,
         (_m, spec) =>
           `lazy(() => new Promise((r) => setTimeout(() => r(import(${spec})), ${LAZY_DELAY_MS})))`
       ),
@@ -56,18 +55,9 @@ const out = await build({
 })
 const bundle = out.outputFiles[0].text
 
-const ROUTES = [
-  ['/', 'dist/index.html'],
-  ['/talent-sourcing', 'dist/talent-sourcing.html'],
-  ['/product-sourcing', 'dist/product-sourcing.html'],
-  ['/pricing', 'dist/pricing.html'],
-  ['/hiring', 'dist/hiring.html'],
-  ['/privacy', 'dist/privacy.html'],
-  ['/terms', 'dist/terms.html'],
-  ['/refund', 'dist/refund.html'],
-  ['/cosmo-eat-stars/privacy', 'dist/cosmo-eat-stars/privacy.html'],
-  ...['ai-development', 'custom-software-development', 'data-engineering', 'devops-cloud'].map((s) => [`/services/${s}`, `dist/services/${s}.html`]),
-]
+// The build's own route list, so a new page cannot be left unchecked.
+const { ROUTE_PATHS } = await import(pathToFileURL(`${ROOT}/.ssr/entry-server.js`).href)
+const ROUTES = ROUTE_PATHS.map((p) => [p, p === '/' ? 'dist/index.html' : `dist${p}.html`])
 
 let failures = 0
 for (const [path, file] of ROUTES) {

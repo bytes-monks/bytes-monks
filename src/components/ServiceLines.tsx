@@ -15,12 +15,7 @@ interface Line {
 /**
  * Home-page bridge into the two sourcing lines.
  *
- * Deliberately not the bordered box + right-hand CTA rail that CTA.tsx uses —
- * it sits a couple of sections above that, and repeating the shell made the
- * page read as three stacked calls to action.
- *
- * The eyebrow is un-numbered on purpose: numbering it would force renumbering
- * Epistles (VI) and Benediction (VII) across three other components.
+ * The eyebrow is un-numbered on purpose: sourcing is not one of the disciplines.
  */
 export default function ServiceLines() {
   const lines: Line[] = [
@@ -35,7 +30,7 @@ export default function ServiceLines() {
     {
       latin: 'Ars Mercatoria',
       title: 'Product sourcing',
-      line: 'We find factories in China, and inspect the goods before you pay.',
+      line: 'We find factories in China, and inspect the goods before you pay the balance.',
       tags: categories.map((c) => c.subtitle),
       to: '/product-sourcing',
       cta: 'Product sourcing',
@@ -61,13 +56,13 @@ export default function ServiceLines() {
               className="lines-cell"
               style={{ padding: 'clamp(28px, 3.4vw, 44px)', borderRight: i === 0 ? '1px solid var(--rule)' : 'none', display: 'flex', flexDirection: 'column' }}
             >
-              <div lang="la" className="mono" style={{ fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--vermillion)' }}>{l.latin}</div>
+              <div lang="la" className="mono" style={{ fontSize: 12, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--vermillion)' }}>{l.latin}</div>
               <h3 className="serif" style={{ fontSize: 32, fontWeight: 500, color: 'var(--ink)', marginTop: 10, lineHeight: 1.1 }}>{l.title}</h3>
               <p className="serif italic" style={{ fontSize: 19, color: 'var(--ink-soft)', marginTop: 14, lineHeight: 1.5, maxWidth: 440 }}>{l.line}</p>
 
               <ul style={{ display: 'flex', flexWrap: 'wrap', gap: 6, listStyle: 'none', padding: 0, margin: '22px 0 26px' }}>
                 {l.tags.map((t) => (
-                  <li key={t} className="mono" style={{ fontSize: 9, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink-soft)', border: '1px solid var(--rule)', padding: '5px 9px' }}>
+                  <li key={t} className="mono" style={{ fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink-soft)', border: '1px solid var(--rule)', padding: '5px 9px' }}>
                     {t}
                   </li>
                 ))}

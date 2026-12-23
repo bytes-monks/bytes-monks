@@ -7,15 +7,31 @@ import { services } from './data/services';
 // eagerly importing it keeps its hydration on the critical path. Everything
 // else is a separate chunk, so a visitor to / no longer downloads the pricing
 // tables, the job modal and four legal pages they will never open.
-const TalentSourcing = lazy(() => import('./pages/TalentSourcing'));
-const ProductSourcing = lazy(() => import('./pages/ProductSourcing'));
-const Pricing = lazy(() => import('./pages/Pricing'));
-const Hiring = lazy(() => import('./pages/Hiring'));
-const TermsOfService = lazy(() => import('./pages/TermsOfService'));
-const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
-const RefundPolicy = lazy(() => import('./pages/RefundPolicy'));
-const CosmoEatStarsPrivacy = lazy(() => import('./pages/CosmoEatStarsPrivacy'));
-const ServicePage = lazy(() => import('./pages/ServicePage'));
+/**
+ * Asset names are content-hashed, so a tab left open across a deploy asks for a
+ * chunk that no longer exists, and the page went blank. Load the page afresh
+ * instead; the timestamp stops a reload loop when the chunk is really gone.
+ */
+function reloadOnce(error: unknown): Promise<never> {
+  try {
+    if (Date.now() - Number(sessionStorage.getItem('bm:reload')) < 10_000) throw error;
+    sessionStorage.setItem('bm:reload', String(Date.now()));
+  } catch {
+    throw error;
+  }
+  window.location.reload();
+  return new Promise(() => {});
+}
+
+const TalentSourcing = lazy(() => import('./pages/TalentSourcing').catch(reloadOnce));
+const ProductSourcing = lazy(() => import('./pages/ProductSourcing').catch(reloadOnce));
+const Pricing = lazy(() => import('./pages/Pricing').catch(reloadOnce));
+const Hiring = lazy(() => import('./pages/Hiring').catch(reloadOnce));
+const TermsOfService = lazy(() => import('./pages/TermsOfService').catch(reloadOnce));
+const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy').catch(reloadOnce));
+const RefundPolicy = lazy(() => import('./pages/RefundPolicy').catch(reloadOnce));
+const CosmoEatStarsPrivacy = lazy(() => import('./pages/CosmoEatStarsPrivacy').catch(reloadOnce));
+const ServicePage = lazy(() => import('./pages/ServicePage').catch(reloadOnce));
 
 /**
  * Every path the router serves. scripts/prerender.mjs asserts this matches
@@ -77,7 +93,7 @@ export default function AppRoutes() {
         <Route path="/refund" element={<RefundPolicy />} />
         <Route path="/cosmo-eat-stars/privacy" element={<CosmoEatStarsPrivacy />} />
         {services.map((s) => (
-          <Route key={s.id} path={s.path} element={<ServicePage id={s.id} />} />
+          <Route key={s.id} path={s.path} element={<ServicePage key={s.id} id={s.id} />} />
         ))}
       </Routes>
     </Suspense>

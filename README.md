@@ -76,14 +76,15 @@ add the evidence with it.
 
 ```bash
 npm run build
-npm i --no-save jsdom && node scripts/check-hydration.mjs
-LAZY_DELAY_MS=300 node scripts/check-hydration.mjs   # simulate slow route chunks
+npm run check
+LAZY_DELAY_MS=300 npm run check   # simulate slow route chunks
 ```
 
 A hydration mismatch makes React throw the prerendered DOM away and re-render on
-the client — the whole benefit disappears with nothing failing in CI. This script
+the client — the whole benefit disappears silently. This script
 hydrates every generated page in jsdom with React in development mode and fails
-on any recoverable error or blank flash.
+on any recoverable error or blank flash. CI runs it on every pull request and
+before every deploy.
 
 ## Regenerating assets
 
@@ -96,8 +97,7 @@ python3 scripts/optimize-images.py         # re-encode rasters to their render s
 
 ## Design system
 
-`src/index.css` holds the whole palette as CSS custom properties, with three themes
-(`:root` parchment, `[data-theme="candlelight"]`, `[data-theme="ink"]`). Components
+`src/index.css` holds the whole palette as CSS custom properties on `:root`. Components
 style themselves inline from those variables; Tailwind is present but barely used.
 
 Copy voice: the monastic frame stays (Latin discipline names, roman numerals,
@@ -106,9 +106,8 @@ two sentences, no sentence much over 18 words, no self-praise adjectives. If a
 new string reads like a brochure, it is wrong.
 
 Typography: EB Garamond (`.serif`), Inter (`.sans`), JetBrains Mono (`.mono`), and
-Caveat (`.hand`). `.hand` is a **marginalia layer** — display lines and asides only,
-and it is loaded per route (`hand: true` in the manifest), not site-wide.
+Caveat (`.hand`). `.hand` is a **marginalia layer** — display lines and asides only.
 Its guardrails are in the comment above the rule: minimum 18px, weight 600 below
 24px, ~90 characters per run, and never for body copy, form labels, prices, or
-legal text. Vermillion set in `.hand` must stay ≥24px, because `--vermillion` on the
-candlelight theme is 3.27:1 — AA-large only.
+legal text. All four faces are self-hosted latin subsets in
+`public/fonts/`; do not add a Google Fonts link.

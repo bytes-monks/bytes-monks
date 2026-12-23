@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigationType } from 'react-router-dom';
 import AppRoutes from './routes';
 import CookieConsent from './components/CookieConsent';
 
@@ -9,34 +9,63 @@ function prefersReducedMotion(): boolean {
 }
 
 function RouteChange() {
-  const { pathname, hash } = useLocation();
+  const location = useLocation();
+  const { pathname, hash } = location;
+  const navigation = useNavigationType();
   const firstRun = useRef(true);
+  const lastPath = useRef(pathname);
+  const positions = useRef(new Map<string, number>());
+  // Runs on every navigation, including a click on the link already in the URL,
+  // so a CTA works the second time too.
   useEffect(() => {
     // A full page load already starts at the top with focus on the document,
     // so the skip link is the first Tab stop. Moving focus into <main> here
     // made keyboard users skip the skip link and the whole nav.
     const initial = firstRun.current;
     firstRun.current = false;
-    const behavior: ScrollBehavior = prefersReducedMotion() ? 'auto' : 'smooth';
+    const samePage = lastPath.current === pathname;
+    lastPath.current = pathname;
 
-    if (hash) {
+    const entry = pathname + location.key;
+    const goBackTo = navigation === 'POP' && !initial ? positions.current.get(entry) : undefined;
+
+    // Remember where the reader is on this history entry. Stop at popstate: the
+    // browser moves the old page before React swaps it.
+    const save = () => positions.current.set(entry, window.scrollY);
+    const stop = () => window.removeEventListener('scroll', save);
+    window.addEventListener('scroll', save, { passive: true });
+    window.addEventListener('popstate', stop);
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const cleanup = () => {
+      stop();
+      window.removeEventListener('popstate', stop);
+      clearTimeout(timer);
+    };
+
+    // Within one page the browser handles Back, Forward and plain #anchors.
+    if (navigation === 'POP' && !initial && samePage) return cleanup;
+
+    if (hash && goBackTo === undefined) {
       const id = hash.slice(1);
-      const t = setTimeout(() => {
+      timer = setTimeout(() => {
         const el = document.getElementById(id);
-        if (el) el.scrollIntoView({ behavior });
+        if (el) el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
         else window.scrollTo(0, 0);
       }, 60);
-      return () => clearTimeout(t);
+      return cleanup;
     }
 
-    if (initial) return;
-    window.scrollTo(0, 0);
+    if (initial) return cleanup;
+    // `instant`: the stylesheet's smooth scrolling is for jumps within a page.
+    window.scrollTo({ top: goBackTo ?? 0, behavior: 'instant' });
     // A client-side route change replaces the whole page with no announcement
     // and leaves focus where it was. Moving it to <main> restores the reading
     // position a full page load would have given.
-    const main = document.getElementById('main');
-    main?.focus({ preventScroll: true });
-  }, [pathname, hash]);
+    document.getElementById('main')?.focus({ preventScroll: true });
+    return cleanup;
+    // `location` is a new object on every navigation; the rest derives from it.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location]);
   return null;
 }
 
