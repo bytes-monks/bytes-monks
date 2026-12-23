@@ -111,7 +111,7 @@ function SourcingForms({ side, setSide }: { side: Side; setSide: (s: Side) => vo
         heading={side === 'brief' ? 'Your brief is sealed.' : 'Your folio is entered.'}
         body={
           side === 'brief'
-            ? 'We read every brief and reply within a day, with hands or an honest no.'
+            ? 'We read every brief and reply within a day, with a plan or an honest no.'
             : 'We will write when a seat fits. Nothing leaves our hands without your word.'
         }
       />

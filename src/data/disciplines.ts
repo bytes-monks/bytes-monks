@@ -16,7 +16,7 @@ export const coreDisciplines: Discipline[] = [
   { id: 'intelligentia', num: 'I', sigil: '✚', name: 'Ars Intelligentia', subtitle: 'AI & Machine Learning' },
   { id: 'fabricandi', num: 'II', sigil: '⚜', name: 'Ars Fabricandi', subtitle: 'Custom Software Development' },
   { id: 'datarum', num: 'III', sigil: '❖', name: 'Ars Datarum', subtitle: 'Data Engineering' },
-  { id: 'sustinendi', num: 'IV', sigil: '⁕', name: 'Ars Sustinendi', subtitle: 'DevOps & Scaling' },
+  { id: 'sustinendi', num: 'IV', sigil: '⁕', name: 'Ars Sustinendi', subtitle: 'DevOps & Cloud' },
 ];
 
 /** Sourced but not practised in-house — the two crafts that steer the other four. */

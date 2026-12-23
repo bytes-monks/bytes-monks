@@ -76,7 +76,7 @@ const lines: TermLine[] = [
 const doors = [
   { latin: 'Ars Fabricandi', title: 'Software & AI', line: 'We build it, then run it.', to: '/#services' },
   { latin: 'Ars Vocandi', title: 'Talent sourcing', line: 'Engineers, vetted by engineers.', to: '/talent-sourcing' },
-  { latin: 'Ars Mercatoria', title: 'China sourcing', line: 'Goods inspected before you pay.', to: '/product-sourcing' },
+  { latin: 'Ars Mercatoria', title: 'China sourcing', line: 'Goods inspected before you pay the balance.', to: '/product-sourcing' },
 ];
 
 const marginalia = [
@@ -109,7 +109,7 @@ export default function Hero() {
 
   return (
     <section ref={sectionRef} id="top" style={{ minHeight: '100vh', position: 'relative', paddingTop: 110, zIndex: 3 }}>
-      {/* Floating manuscript year */}
+      {/* Founding year, so it never goes stale */}
       <div
         className="serif italic"
         style={{
@@ -119,7 +119,7 @@ export default function Hero() {
         }}
         aria-hidden
       >
-        MMXXVI
+        MMXXI
       </div>
 
       <div className="section" style={{ paddingTop: 40, paddingBottom: 40, position: 'relative', zIndex: 2 }}>

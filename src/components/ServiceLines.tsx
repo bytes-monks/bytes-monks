@@ -30,7 +30,7 @@ export default function ServiceLines() {
     {
       latin: 'Ars Mercatoria',
       title: 'Product sourcing',
-      line: 'We find factories in China, and inspect the goods before you pay.',
+      line: 'We find factories in China, and inspect the goods before you pay the balance.',
       tags: categories.map((c) => c.subtitle),
       to: '/product-sourcing',
       cta: 'Product sourcing',

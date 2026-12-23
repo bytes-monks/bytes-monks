@@ -89,7 +89,7 @@ function BriefForms({ door, setDoor }: { door: Door; setDoor: (d: Door) => void 
 
         {door === 'quote' ? (
           <>
-            <Field id="product" label="Product you want sourced" placeholder="A link or a description. Email us photos after." required disabled={disabled} />
+            <Field id="product" label="Product you want sourced" placeholder="A link or a description" required disabled={disabled} />
             <Field id="quantity" label="Quantity" placeholder="500 pieces, or your best guess" disabled={disabled} />
             <MoreDetails>
             <Field id="family" label="Product category" disabled={disabled} options={[...categories.map((c) => `${c.name} — ${c.subtitle}`), 'Not sure yet']} />
@@ -183,7 +183,7 @@ export default function ProductSourcing() {
               {[
                 { icon: Boxes, label: 'Goods we source', value: 'Six families' },
                 { icon: Factory, label: 'Who we buy from', value: 'Factories, not phone numbers' },
-                { icon: ClipboardCheck, label: 'Before you pay', value: 'Inspection, with photos' },
+                { icon: ClipboardCheck, label: 'Before you pay the balance', value: 'Inspection, with photos' },
                 { icon: Ship, label: 'Getting it to you', value: 'Freight and customs handled' },
               ].map(({ icon: Icon, label, value }, i) => (
                 <div key={label} style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '14px 0', borderBottom: i < 3 ? '1px solid var(--rule-soft)' : 'none' }}>

@@ -12,7 +12,7 @@ import type { JobOffer } from '../data/jobs';
 
 const cultureItems = [
   { glyph: 'i.', title: 'Ship weekly', body: 'You own your work and decide how it gets done.' },
-  { glyph: 'ii.', title: 'Remote-first', body: 'Work from anywhere. Async by default, plus a weekly check-in.' },
+  { glyph: 'ii.', title: 'Remote-first', body: 'Work from home. Async by default, plus a weekly check-in.' },
   { glyph: 'iii.', title: 'Your work shows', body: "We're small. What you make here, people use." },
 ];
 

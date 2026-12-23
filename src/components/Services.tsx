@@ -88,7 +88,7 @@ export default function Services() {
                   Ask us about {disc.subtitle} →
                 </Link>
                 <Link to={disc.path} className="link-ink serif italic" style={{ fontSize: 18 }}>
-                  More on {disc.subtitle.toLowerCase()}
+                  More on {disc.subtitle}
                 </Link>
               </div>
             </div>

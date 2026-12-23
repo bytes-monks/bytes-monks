@@ -39,6 +39,7 @@ const sections = [
       <><P>App activity and diagnostics</P> — session length, progress and crash reports, device model and OS version.</>,
       <><P>Device and advertising data</P> — in apps that show ads, the ad provider reads your IP address, country, device model and OS version, and may read the Android Advertising ID. It does not use the Advertising ID for children or users of unknown age (see "Children's Privacy").</>,
       <><P>Payment data</P> — we never see your card number. A PCI-DSS Level 1 payment provider handles it and sends us a confirmation and invoice details.</>,
+      <><P>Candidate data</P> — if you join our talent bench: your role, experience, stack, location, availability and links, and any CV or references you give us while we vet you.</>,
       <><P>Project data</P> — emails and documents exchanged during a client project.</>,
     ],
   },
@@ -72,7 +73,7 @@ const sections = [
   {
     title: 'Cookies',
     content:
-      'Our sites use Google Analytics, which sets cookies to measure anonymised usage. They are only set after you click accept on the cookie banner. To withdraw, clear your browser\'s site data for bytesmonks.com. We set no advertising cookies on our sites.',
+      'Our sites use Google Analytics, which sets cookies to measure anonymised usage. They are only set after you click accept on the cookie banner. To withdraw, open Cookie settings in the footer and choose Decline. We set no advertising cookies on our sites. We also store your cookie choice in your browser, and how you reached us, which clears when you close the tab.',
   },
   {
     title: 'Who We Share It With',
@@ -81,6 +82,7 @@ const sections = [
       'Google Analytics — aggregated site usage, only with your consent.',
       "Google AdMob — device data needed to serve ads in apps that carry them, under Google's privacy policy.",
       'Crash reporting providers — crash logs and device details from our apps.',
+      'Hiring companies — a candidate\'s profile, only with that candidate\'s agreement.',
       'Payment processors — only what is needed to take the payment.',
       'Form delivery provider — receives what you send through our website forms and passes it to us.',
       'Cloud hosting providers — under data-processing agreements.',
@@ -164,7 +166,7 @@ export default function PrivacyPolicy() {
     <LegalLayout
       title="Privacy Policy"
       subtitle="Legal"
-      lastUpdated="December 20, 2026"
+      lastUpdated="December 23, 2026"
       sections={sections}
     />
   );

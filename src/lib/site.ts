@@ -192,13 +192,13 @@ export const ROUTES: RouteMeta[] = [
   {
     path: '/cosmo-eat-stars/privacy',
     entry: 'src/pages/CosmoEatStarsPrivacy.tsx',
-    title: 'Cosmo Eat Stars — Privacy Policy | Bytes Monks',
+    title: 'Cosmo Eats Stars — Privacy Policy | Bytes Monks',
     description:
       'What the Cosmo Eats Stars game collects, how ads work for children, and how to reach us about your data.',
     ogType: 'website',
     breadcrumb: [
       { name: 'Home', path: '/' },
-      { name: 'Cosmo Eat Stars', path: '/cosmo-eat-stars/privacy' },
+      { name: 'Cosmo Eats Stars', path: '/cosmo-eat-stars/privacy' },
     ],
     changefreq: 'yearly',
     priority: 0.2,
