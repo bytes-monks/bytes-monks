@@ -1,7 +1,8 @@
+import { Link } from 'react-router-dom';
 import { Reveal } from './monastic';
 import { Mark } from './Logo';
 import { caseStudies as chronicles } from '../data/caseStudies';
-
+import { services } from '../data/services';
 
 export default function Portfolio() {
   return (
@@ -21,7 +22,9 @@ export default function Portfolio() {
       </Reveal>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 36 }}>
-        {chronicles.map((c, i) => (
+        {chronicles.map((c, i) => {
+          const svc = services.find((s) => s.id === c.disciplines[0])!;
+          return (
           <Reveal key={c.title} delay={i * 120}>
             <article
               className="folio"
@@ -43,13 +46,15 @@ export default function Portfolio() {
                 <div style={{ padding: '36px', borderRight: '1px solid var(--rule)', position: 'relative', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', minHeight: 300, background: 'color-mix(in oklch, var(--vermillion) 4%, var(--bg))' }}>
                   <div>
                     <h3 className="serif" style={{ fontSize: 34, lineHeight: 1.05, fontWeight: 500, color: 'var(--ink)', letterSpacing: '-0.01em' }}>{c.title}</h3>
+                    {c.client && <p className="mono" style={{ fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink-soft)', marginTop: 10 }}>For {c.client}</p>}
                     <p className="serif italic" style={{ fontSize: 16, color: 'var(--ink-soft)', marginTop: 14, lineHeight: 1.5 }}>{c.verse}</p>
+                    <Link to={svc.path} className="link-ink serif italic" style={{ display: 'inline-block', fontSize: 16, marginTop: 14 }}>{svc.subtitle} →</Link>
                   </div>
 
                   <div style={{ marginTop: 36, display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between' }}>
                     <div>
-                      <div className="serif italic" style={{ fontSize: 72, color: 'var(--vermillion)', lineHeight: 0.9, fontWeight: 500 }}>{c.measure}</div>
-                      <div className="mono" style={{ fontSize: 10, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginTop: 4 }}>{c.measureUnit}</div>
+                      <div className="serif italic" style={{ fontSize: c.measure.length > 4 ? 36 : 72, color: 'var(--vermillion)', lineHeight: 0.9, fontWeight: 500 }}>{c.measure}</div>
+                      <div className="mono" style={{ fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginTop: 4 }}>{c.measureUnit}</div>
                     </div>
                     <div aria-hidden style={{ width: 54, height: 54, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--vermillion)', border: '1px solid var(--vermillion)', borderRadius: '50%' }}>
                       <Mark size={38} variant="mark" />
@@ -76,7 +81,8 @@ export default function Portfolio() {
               </div>
             </article>
           </Reveal>
-        ))}
+          );
+        })}
       </div>
 
       <a href="#contact" className="link-ink serif italic" data-cta="portfolio" style={{ display: 'inline-block', marginTop: 48, fontSize: 20 }}>

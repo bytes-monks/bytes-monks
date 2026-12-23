@@ -10,7 +10,7 @@ import { faqs as productFaqs, tradeModels } from '../data/productSourcing';
 import { faqs as pricingFaqs } from '../data/pricingFaqs';
 import { platformPlans, retainerPlans } from '../data/pricing';
 import { jobs } from '../data/jobs';
-import { services, serviceFaqs } from '../data/services';
+import { services } from '../data/services';
 
 /** Strip a job posting down to the plain-text description Google expects. */
 function jobDescription(job: (typeof jobs)[number]): string {
@@ -153,7 +153,7 @@ export function pageJsonLd(path: string): JsonLd[] {
           path: svc.path,
           offers: svc.works.map((w) => ({ name: w })),
         }),
-        faqPage(svc.path, serviceFaqs),
+        faqPage(svc.path, svc.faqs),
       ];
     }
   }

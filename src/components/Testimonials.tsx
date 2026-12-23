@@ -1,31 +1,5 @@
 import { Reveal } from './monastic';
-
-const epistles = [
-  {
-    quote:
-      'Bytes Monks handles all of our infrastructure. The technical depth and business understanding they bring is exceptional.',
-    author: 'Iheb Lourimi',
-    role: 'Chief Executive',
-    house: 'DM Nova',
-    photo: '/clients/iheb_lourimi.webp',
-  },
-  {
-    quote:
-      'Working with them felt like having a true technical partner. They delivered our platform on time and exceeded every expectation.',
-    author: 'Seif Esslam Bensib',
-    role: 'Lead Game Developer',
-    house: 'Khotoua',
-    photo: null,
-  },
-  {
-    quote:
-      'The quality of code and architecture they produced set a new standard for our engineering team. Highly recommended.',
-    author: 'Mootaz Zemmel',
-    role: 'Software Engineer',
-    house: 'elBaladiya.tn',
-    photo: '/clients/mootaz_zemmel.webp',
-  },
-];
+import { testimonials as epistles } from '../data/testimonials';
 
 export default function Testimonials() {
   return (
