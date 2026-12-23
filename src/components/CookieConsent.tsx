@@ -54,21 +54,24 @@ export default function CookieConsent() {
 
   useEffect(() => {
     const stored = readConsent();
-    if (!stored) {
-      setVisible(true);
-    } else if (stored === 'granted') {
-      loadGtag();
-    }
-    const reopen = () => setVisible(true);
-    window.addEventListener(CONSENT_OPEN_EVENT, reopen);
-    return () => window.removeEventListener(CONSENT_OPEN_EVENT, reopen);
+    const open = () => setVisible(true);
+    if (stored === 'granted') loadGtag();
+    // Ask on the first scroll, not on arrival: on a phone the notice covered the
+    // hero's call to action. Nothing is measured until the visitor accepts.
+    if (!stored) window.addEventListener('scroll', open, { passive: true, once: true });
+    window.addEventListener(CONSENT_OPEN_EVENT, open);
+    return () => {
+      window.removeEventListener('scroll', open);
+      window.removeEventListener(CONSENT_OPEN_EVENT, open);
+    };
   }, []);
 
-  // While the notice is up: Escape declines, and focused controls near the
+  // While the notice is up: Escape inside it declines (elsewhere it belongs to
+  // the mobile menu), and focused controls near the
   // bottom of the page scroll clear of it instead of hiding behind it.
   useEffect(() => {
     if (!visible) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') decline(); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && panelRef.current?.contains(document.activeElement)) decline(); };
     document.addEventListener('keydown', onKey);
     const h = panelRef.current?.offsetHeight ?? 0;
     document.documentElement.style.scrollPaddingBottom = `${h + 24}px`;
@@ -106,7 +109,7 @@ export default function CookieConsent() {
                 <p className="serif italic cookie-title" style={{ fontSize: 18, color: 'var(--vermillion)', marginBottom: 6 }}>A note on cookies</p>
                 <p className="sans" style={{ fontSize: 13, color: 'var(--ink-soft)', lineHeight: 1.55 }}>
                   Analytics cookies only, to see which pages get read. We don't sell your data.{' '}
-                  <Link to="/privacy" className="link-ink">Privacy policy</Link>
+                  <Link to="/privacy" target="_blank" rel="noopener" className="link-ink">Privacy policy<span className="sr-only"> (opens in a new tab)</span></Link>
                 </p>
               </div>
               <button onClick={decline} aria-label="Decline and close" style={{ background: 'transparent', border: 'none', color: 'var(--ink-faint)', cursor: 'pointer', flexShrink: 0, padding: 6, margin: -6 }}>
