@@ -140,7 +140,7 @@ export default function Hero() {
           <div>
             <Reveal delay={80}>
               <h1 className="serif" style={{ fontSize: 'clamp(46px, 6.7vw, 96px)', lineHeight: 0.92, fontWeight: 500, letterSpacing: '-0.02em', marginBottom: 24 }}>
-                <span className="h1-kicker">Software &amp; AI development company in Tunis</span>
+                <span className="h1-kicker">Software &amp; AI development company in Tunis</span>{' '}
                 We build your software, then <span className="italic" style={{ color: 'var(--vermillion)', fontWeight: 500 }}>keep it running</span>.
               </h1>
             </Reveal>
@@ -160,10 +160,10 @@ export default function Hero() {
             </Reveal>
 
             <Reveal delay={420}>
-              <nav aria-label="What we do" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(160px, 100%), 1fr))', gap: 0, paddingTop: 24, borderTop: '1px solid var(--rule-soft)' }}>
+              <nav aria-label="What we do" className="hero-doors" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(160px, 100%), 1fr))', gap: 0, paddingTop: 24, borderTop: '1px solid var(--rule-soft)' }}>
                 {doors.map((d, i) => (
                   <Link key={d.to} to={d.to} data-cta={`hero-door-${i + 1}`} style={{ padding: '4px 20px 12px', paddingLeft: i === 0 ? 0 : 20, borderRight: i < doors.length - 1 ? '1px solid var(--rule-soft)' : 'none', textDecoration: 'none', color: 'inherit' }}>
-                    <span lang="la" className="mono" style={{ display: 'block', fontSize: 10, letterSpacing: '0.18em', color: 'var(--vermillion)', textTransform: 'uppercase' }}>{d.latin}</span>
+                    <span lang="la" className="mono" style={{ display: 'block', fontSize: 12, letterSpacing: '0.1em', color: 'var(--vermillion)', textTransform: 'uppercase' }}>{d.latin}</span>
                     <span className="serif" style={{ display: 'block', fontSize: 22, color: 'var(--ink)', marginTop: 6 }}>{d.title} →</span>
                     <span className="sans" style={{ display: 'block', fontSize: 13, color: 'var(--ink-soft)', marginTop: 4 }}>{d.line}</span>
                   </Link>
@@ -181,7 +181,7 @@ export default function Hero() {
                   <Mark size={72} variant="mark" />
                 </div>
                 <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, calc(-50% + 68px))', pointerEvents: 'none', whiteSpace: 'nowrap' }}>
-                  <div className="mono" style={{ fontSize: 9, letterSpacing: '0.3em', color: 'var(--ink-faint)' }}>ORDO · BYTORVM</div>
+                  <div className="mono" style={{ fontSize: 12, letterSpacing: '0.1em', color: 'var(--ink-faint)' }}>ORDO · BYTORVM</div>
                 </div>
               </div>
             </Reveal>

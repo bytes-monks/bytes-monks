@@ -97,8 +97,7 @@ python3 scripts/optimize-images.py         # re-encode rasters to their render s
 
 ## Design system
 
-`src/index.css` holds the whole palette as CSS custom properties, with three themes
-(`:root` parchment, `[data-theme="candlelight"]`, `[data-theme="ink"]`). Components
+`src/index.css` holds the whole palette as CSS custom properties on `:root`. Components
 style themselves inline from those variables; Tailwind is present but barely used.
 
 Copy voice: the monastic frame stays (Latin discipline names, roman numerals,

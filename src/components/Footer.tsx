@@ -101,7 +101,7 @@ export default function Footer() {
 
         {columns.map((col) => (
           <div key={col.h}>
-            <div className="mono" style={{ fontSize: 10, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginBottom: 18 }}>{col.h}</div>
+            <div className="mono" style={{ fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginBottom: 18 }}>{col.h}</div>
             {col.l.map((item) => {
               const sty: React.CSSProperties = { display: 'block', fontSize: 15, color: 'var(--ink)', padding: '6px 0', textDecoration: 'none', transition: 'color 0.2s' };
               const onEnter = (e: React.MouseEvent<HTMLAnchorElement>) => (e.currentTarget.style.color = 'var(--vermillion)');
@@ -123,7 +123,7 @@ export default function Footer() {
                   key={item.t}
                   type="button"
                   className="serif"
-                  style={{ ...sty, background: 'transparent', border: 'none', cursor: 'pointer', textAlign: 'left', font: 'inherit', fontSize: 15 }}
+                  style={{ ...sty, background: 'transparent', border: 'none', cursor: 'pointer', textAlign: 'left' }}
                   onClick={() => window.dispatchEvent(new Event(CONSENT_OPEN_EVENT))}
                 >
                   {item.t}
@@ -135,7 +135,7 @@ export default function Footer() {
       </div>
 
       <div style={{ marginTop: 56, paddingTop: 24, borderTop: '1px solid var(--rule-soft)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 16 }}>
-        <div className="mono" style={{ fontSize: 10, letterSpacing: '0.18em', color: 'var(--ink-faint)', textTransform: 'uppercase' }}>
+        <div className="mono" style={{ fontSize: 12, letterSpacing: '0.1em', color: 'var(--ink-faint)', textTransform: 'uppercase' }}>
           © {currentYear} Bytes Monks · Ordo Bytorum
         </div>
         <div className="serif italic" style={{ fontSize: 15, color: 'var(--ink-soft)' }}>Ora et codica.</div>

@@ -65,7 +65,7 @@ export default function LegalLayout({ title, subtitle, lastUpdated, sections }: 
         <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 36, flexWrap: 'wrap' }}>
           <span className="eyebrow">{subtitle} · The Covenants</span>
           <span style={{ flex: 1, minWidth: 40, height: 1, background: 'var(--rule-soft)' }} />
-          <Link to="/" className="mono" style={{ fontSize: 10, letterSpacing: '0.2em', color: 'var(--ink-faint)', textTransform: 'uppercase', textDecoration: 'none' }}>← Return to the scriptorium</Link>
+          <Link to="/" className="mono" style={{ fontSize: 12, letterSpacing: '0.2em', color: 'var(--ink-faint)', textTransform: 'uppercase', textDecoration: 'none' }}>← Return to the scriptorium</Link>
         </div>
         <h1 className="serif" style={{ fontSize: 'clamp(48px, 9vw, 136px)', lineHeight: 0.88, fontWeight: 500, letterSpacing: '-0.025em', marginBottom: 28 }}>
           {title.split(' ').map((w, i) => (
@@ -75,7 +75,7 @@ export default function LegalLayout({ title, subtitle, lastUpdated, sections }: 
         <p className="serif italic" style={{ fontSize: 22, color: 'var(--ink-soft)', maxWidth: 760, lineHeight: 1.5, marginBottom: 24 }}>
           Short, and in plain English.
         </p>
-        <span className="mono" style={{ fontSize: 10, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--ink-faint)' }}>Last revised · {lastUpdated}</span>
+        <span className="mono" style={{ fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink-faint)' }}>Last revised · {lastUpdated}</span>
       </section>
 
       {/* Body */}
@@ -83,7 +83,7 @@ export default function LegalLayout({ title, subtitle, lastUpdated, sections }: 
         <div className="legal-grid" style={{ display: 'grid', gridTemplateColumns: '220px 1fr', gap: 80, alignItems: 'start' }}>
           {/* Marginalia ToC */}
           <aside className="legal-toc hidden lg:block" style={{ position: 'sticky', top: 140, alignSelf: 'start' }}>
-            <div className="mono" style={{ fontSize: 9, letterSpacing: '0.24em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginBottom: 16, borderBottom: '1px solid var(--rule-soft)', paddingBottom: 10 }}>
+            <div className="mono" style={{ fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginBottom: 16, borderBottom: '1px solid var(--rule-soft)', paddingBottom: 10 }}>
               Index of Clauses
             </div>
             <ol style={{ listStyle: 'none', padding: 0, margin: 0 }}>
@@ -139,7 +139,7 @@ export default function LegalLayout({ title, subtitle, lastUpdated, sections }: 
               </div>
               <div style={{ textAlign: 'center' }}>
                 <div style={{ color: 'var(--vermillion)', display: 'flex', justifyContent: 'center' }}><Mark size={72} variant="mark" /></div>
-                <div className="mono" style={{ fontSize: 9, letterSpacing: '0.28em', color: 'var(--ink-faint)', textTransform: 'uppercase', marginTop: 10 }}>Ordo · Bytorum</div>
+                <div className="mono" style={{ fontSize: 12, letterSpacing: '0.1em', color: 'var(--ink-faint)', textTransform: 'uppercase', marginTop: 10 }}>Ordo · Bytorum</div>
               </div>
             </div>
           </div>
@@ -149,7 +149,7 @@ export default function LegalLayout({ title, subtitle, lastUpdated, sections }: 
       {/* Companion covenants */}
       <section className="section" style={{ paddingTop: 0, paddingBottom: 80 }}>
         <div style={{ borderTop: '1px solid var(--rule)', paddingTop: 32 }}>
-          <div className="mono" style={{ fontSize: 10, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginBottom: 24 }}>Companion Covenants</div>
+          <div className="mono" style={{ fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginBottom: 24 }}>Companion Covenants</div>
           <div className="covenant-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 24 }}>
             {covenants.filter((l) => l.to !== pathname).map((l) => (
               <Link
@@ -159,7 +159,7 @@ export default function LegalLayout({ title, subtitle, lastUpdated, sections }: 
                 onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'var(--ink)'; e.currentTarget.style.boxShadow = '4px 4px 0 var(--vermillion)'; e.currentTarget.style.transform = 'translate(-2px,-2px)'; }}
                 onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'var(--rule)'; e.currentTarget.style.boxShadow = 'none'; e.currentTarget.style.transform = 'translate(0,0)'; }}
               >
-                <div className="mono" style={{ fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--vermillion)', marginBottom: 12 }}>{l.book}</div>
+                <div className="mono" style={{ fontSize: 12, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--vermillion)', marginBottom: 12 }}>{l.book}</div>
                 <h3 className="serif" style={{ fontSize: 26, fontWeight: 500, marginBottom: 6 }}>{l.title}</h3>
                 <p className="serif italic" style={{ fontSize: 15, color: 'var(--ink-soft)', lineHeight: 1.5 }}>{l.blurb}</p>
                 <div className="serif italic" style={{ fontSize: 14, color: 'var(--vermillion)', marginTop: 14 }}>Read →</div>

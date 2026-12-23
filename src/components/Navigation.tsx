@@ -154,12 +154,12 @@ export default function Navigation() {
                       style={{ fontSize: 20, color: 'var(--ink)', textDecoration: 'none', padding: '12px 0', borderBottom: '1px solid var(--rule-soft)', display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 12 }}
                     >
                       {link.name}
-                      <span className="mono" aria-hidden style={{ fontSize: 10, letterSpacing: '0.18em', color: 'var(--ink-faint)', textTransform: 'uppercase' }}>{link.latin}</span>
+                      <span className="mono" aria-hidden style={{ fontSize: 12, letterSpacing: '0.1em', color: 'var(--ink-faint)', textTransform: 'uppercase' }}>{link.latin}</span>
                     </Link>
                   ))}
                   <Link to="/#about" className="serif" style={{ fontSize: 20, color: 'var(--ink)', textDecoration: 'none', padding: '12px 0', borderBottom: '1px solid var(--rule-soft)', display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 12 }}>
                     About
-                    <span className="mono" aria-hidden style={{ fontSize: 10, letterSpacing: '0.18em', color: 'var(--ink-faint)', textTransform: 'uppercase' }}>The Order</span>
+                    <span className="mono" aria-hidden style={{ fontSize: 12, letterSpacing: '0.1em', color: 'var(--ink-faint)', textTransform: 'uppercase' }}>The Order</span>
                   </Link>
                   <Link to={cta.to} data-cta="nav-menu" className="btn" style={{ marginTop: 18, justifyContent: 'center' }}>
                     {cta.label}

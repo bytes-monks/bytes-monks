@@ -36,7 +36,7 @@ export default function About() {
             <div className="seal" aria-hidden>BM</div>
             <div>
               <div className="serif italic" style={{ fontSize: 18, color: 'var(--ink)' }}>Sealed by the Scriptorium</div>
-              <div className="mono" style={{ fontSize: 10, color: 'var(--ink-faint)', letterSpacing: '0.16em', textTransform: 'uppercase', marginTop: 4 }}>
+              <div className="mono" style={{ fontSize: 12, color: 'var(--ink-faint)', letterSpacing: '0.1em', textTransform: 'uppercase', marginTop: 4 }}>
                 Tunis · Anno MMXXI
               </div>
             </div>
@@ -47,7 +47,7 @@ export default function About() {
           <div style={{ borderLeft: '1px solid var(--rule)', paddingLeft: 40 }}>
             {ledger.map((r, i) => (
               <div key={i} style={{ display: 'grid', gridTemplateColumns: '160px 1fr', gap: 24, padding: '18px 0', borderBottom: i < ledger.length - 1 ? '1px solid var(--rule-soft)' : 'none' }}>
-                <div className="mono" style={{ fontSize: 10, color: 'var(--ink-faint)', letterSpacing: '0.16em', textTransform: 'uppercase', paddingTop: 4 }}>{r.k}</div>
+                <div className="mono" style={{ fontSize: 12, color: 'var(--ink-faint)', letterSpacing: '0.1em', textTransform: 'uppercase', paddingTop: 4 }}>{r.k}</div>
                 <div className="serif italic" style={{ fontSize: 20, color: 'var(--ink)' }}>{r.v}</div>
               </div>
             ))}

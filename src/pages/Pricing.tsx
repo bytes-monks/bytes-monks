@@ -65,7 +65,7 @@ export default function Pricing() {
         <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 36, flexWrap: 'wrap' }}>
           <span className="eyebrow">The Tariff of the Order</span>
           <span style={{ flex: 1, minWidth: 40, height: 1, background: 'var(--rule-soft)' }} />
-          <Link to="/" className="mono" style={{ fontSize: 10, letterSpacing: '0.2em', color: 'var(--ink-faint)', textTransform: 'uppercase', textDecoration: 'none' }}>← Return to the scriptorium</Link>
+          <Link to="/" className="mono" style={{ fontSize: 12, letterSpacing: '0.2em', color: 'var(--ink-faint)', textTransform: 'uppercase', textDecoration: 'none' }}>← Return to the scriptorium</Link>
         </div>
         <div className="cta-grid" style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: 40, alignItems: 'end' }}>
           <div>
@@ -85,8 +85,8 @@ export default function Pricing() {
           <div style={{ flexShrink: 0 }}>
             <p className="mono" style={{ fontSize: 12, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginBottom: 10 }}>Billing cycle</p>
             <div role="group" aria-label="Billing cycle" style={{ display: 'inline-flex', border: '1px solid var(--ink)' }}>
-              <button type="button" aria-pressed={!annual} onClick={() => setAnnual(false)} className="mono" style={{ padding: '12px 20px', fontSize: 11, letterSpacing: '0.12em', textTransform: 'uppercase', background: !annual ? 'var(--ink)' : 'transparent', color: !annual ? 'var(--bg)' : 'var(--ink-soft)', border: 'none', cursor: 'pointer' }}>Monthly</button>
-              <button type="button" aria-pressed={annual} onClick={() => setAnnual(true)} className="mono" style={{ padding: '12px 20px', fontSize: 11, letterSpacing: '0.12em', textTransform: 'uppercase', background: annual ? 'var(--ink)' : 'transparent', color: annual ? 'var(--bg)' : 'var(--ink-soft)', border: 'none', borderLeft: '1px solid var(--ink)', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 8 }}>
+              <button type="button" aria-pressed={!annual} onClick={() => setAnnual(false)} className="mono" style={{ padding: '12px 20px', fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', background: !annual ? 'var(--ink)' : 'transparent', color: !annual ? 'var(--bg)' : 'var(--ink-soft)', border: 'none', cursor: 'pointer' }}>Monthly</button>
+              <button type="button" aria-pressed={annual} onClick={() => setAnnual(true)} className="mono" style={{ padding: '12px 20px', fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', background: annual ? 'var(--ink)' : 'transparent', color: annual ? 'var(--bg)' : 'var(--ink-soft)', border: 'none', borderLeft: '1px solid var(--ink)', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 8 }}>
                 Annual <span style={{ color: annual ? 'var(--gilt)' : 'var(--sage)' }}>−17%</span>
               </button>
             </div>
@@ -107,7 +107,7 @@ export default function Pricing() {
             <div key={plan.name} style={{ position: 'relative' }}>
               <div style={planCardStyle(plan.highlight)}>
                 {plan.badge && (
-                  <span className="mono" style={{ position: 'absolute', top: -11, left: 24, background: 'var(--vermillion)', color: 'var(--bg)', fontSize: 9, letterSpacing: '0.16em', textTransform: 'uppercase', padding: '4px 12px' }}>{plan.badge}</span>
+                  <span className="mono" style={{ position: 'absolute', top: -11, left: 24, background: 'var(--vermillion)', color: 'var(--bg)', fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', padding: '4px 12px' }}>{plan.badge}</span>
                 )}
                 <div style={{ display: 'flex', alignItems: 'baseline', gap: 14, marginBottom: 6 }}>
                   <span className="serif italic" style={{ fontSize: 30, color: 'var(--vermillion)', lineHeight: 1 }}>{plan.numeral}</span>
@@ -119,9 +119,9 @@ export default function Pricing() {
                   <div style={{ display: 'flex', alignItems: 'flex-end', gap: 4 }}>
                     <span className="serif" style={{ fontSize: 22, color: 'var(--ink-faint)' }}>$</span>
                     <span className="serif italic" style={{ fontSize: 56, fontWeight: 500, lineHeight: 0.9, color: 'var(--ink)' }}>{fmt.format(annual ? plan.annualPrice : plan.monthlyPrice)}</span>
-                    <span className="mono" style={{ fontSize: 11, color: 'var(--ink-faint)', marginBottom: 8 }}>/ mo</span>
+                    <span className="mono" style={{ fontSize: 12, color: 'var(--ink-faint)', marginBottom: 8 }}>/ mo</span>
                   </div>
-                  {annual && <p className="mono" style={{ fontSize: 10, color: 'var(--sage)', marginTop: 6, letterSpacing: '0.06em' }}>Billed annually — ${fmt.format(plan.annualPrice * 12)} / yr</p>}
+                  {annual && <p className="mono" style={{ fontSize: 12, color: 'var(--sage)', marginTop: 6, letterSpacing: '0.06em' }}>Billed annually — ${fmt.format(plan.annualPrice * 12)} / yr</p>}
                 </div>
 
                 <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 28px', display: 'flex', flexDirection: 'column', gap: 12, flex: 1 }}>
@@ -153,7 +153,7 @@ export default function Pricing() {
 
       {/* Retainers */}
       <section className="section" style={{ paddingTop: 0, paddingBottom: 80, background: 'color-mix(in oklch, var(--bg-deep) 40%, var(--bg))', maxWidth: 'unset' }}>
-        <div style={{ maxWidth: 1320, margin: '0 auto', paddingTop: 80 }}>
+        <div style={{ maxWidth: 1224, margin: '0 auto', paddingTop: 80 }}>
           <SectionHeader
             eyebrow="II. IT Services"
             title={<>Engineering <span className="italic" style={{ color: 'var(--vermillion)' }}>retainers</span></>}
@@ -168,7 +168,7 @@ export default function Pricing() {
                     <span className="serif italic" style={{ fontSize: 30, color: 'var(--vermillion)', lineHeight: 1 }}>{plan.numeral}</span>
                     <div>
                       <p className="serif" style={{ fontSize: 26, fontWeight: 500, color: 'var(--ink)' }}>{plan.name}</p>
-                      <p className="mono" style={{ fontSize: 10, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginTop: 4 }}>{plan.hours}</p>
+                      <p className="mono" style={{ fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginTop: 4 }}>{plan.hours}</p>
                     </div>
                   </div>
                   <p className="sans" style={{ fontSize: 14, color: 'var(--ink-soft)', lineHeight: 1.55, margin: '14px 0 20px', minHeight: '3.1em' }}>{plan.description}</p>
@@ -177,9 +177,9 @@ export default function Pricing() {
                     <div style={{ display: 'flex', alignItems: 'flex-end', gap: 4 }}>
                       <span className="serif" style={{ fontSize: 22, color: 'var(--ink-faint)' }}>$</span>
                       <span className="serif italic" style={{ fontSize: 56, fontWeight: 500, lineHeight: 0.9, color: 'var(--ink)' }}>{fmt.format(plan.price)}</span>
-                      <span className="mono" style={{ fontSize: 11, color: 'var(--ink-faint)', marginBottom: 8 }}>/ mo</span>
+                      <span className="mono" style={{ fontSize: 12, color: 'var(--ink-faint)', marginBottom: 8 }}>/ mo</span>
                     </div>
-                    <p className="mono" style={{ fontSize: 10, color: 'var(--ink-faint)', marginTop: 6, letterSpacing: '0.04em' }}>Billed monthly · cancel with 14 days' notice</p>
+                    <p className="mono" style={{ fontSize: 12, color: 'var(--ink-faint)', marginTop: 6, letterSpacing: '0.04em' }}>Billed monthly · cancel with 14 days' notice</p>
                   </div>
 
                   <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 20px', display: 'flex', flexDirection: 'column', gap: 12, flex: 1 }}>
@@ -192,7 +192,7 @@ export default function Pricing() {
                   </ul>
 
                   <div style={{ marginBottom: 24, padding: '12px 16px', borderLeft: '2px solid var(--vermillion)', background: 'color-mix(in oklch, var(--bg-deep) 40%, transparent)' }}>
-                    <span className="mono" style={{ fontSize: 11, color: 'var(--ink-soft)', letterSpacing: '0.04em' }}>Response SLA: <span style={{ color: 'var(--ink)', fontWeight: 600 }}>{plan.sla}</span></span>
+                    <span className="mono" style={{ fontSize: 12, color: 'var(--ink-soft)', letterSpacing: '0.04em' }}>Response SLA: <span style={{ color: 'var(--ink)', fontWeight: 600 }}>{plan.sla}</span></span>
                   </div>
 
                   <Link to={planHref(plan.name)} data-cta={`retainer-${plan.name.toLowerCase()}`} className={plan.highlight ? 'btn' : 'btn btn-ghost'} style={{ justifyContent: 'center' }}>Get Started</Link>
@@ -226,7 +226,7 @@ export default function Pricing() {
                     </div>
                     <div>
                       <p className="serif" style={{ fontSize: 22, fontWeight: 500, color: 'var(--ink)', lineHeight: 1.1 }}>{product.name}</p>
-                      <p className="mono" style={{ fontSize: 10, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginTop: 4 }}>{product.tagline}</p>
+                      <p className="mono" style={{ fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginTop: 4 }}>{product.tagline}</p>
                     </div>
                   </div>
                   <span className="mono" style={{ fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--vermillion)', border: '1px solid var(--vermillion)', padding: '4px 8px', flexShrink: 0 }}>{product.model}</span>
@@ -237,15 +237,15 @@ export default function Pricing() {
                 <div style={{ display: 'grid', gridTemplateColumns: `repeat(${product.tiers.length}, 1fr)`, gap: 10, marginBottom: 20 }}>
                   {product.tiers.map((tier) => (
                     <div key={tier.name} style={{ border: `1px solid ${tier.highlight ? 'var(--vermillion)' : 'var(--rule)'}`, background: tier.highlight ? 'color-mix(in oklch, var(--vermillion) 5%, var(--bg))' : 'var(--bg)', padding: '12px', textAlign: 'center' }}>
-                      <p className="mono" style={{ fontSize: 9, letterSpacing: '0.1em', textTransform: 'uppercase', color: tier.highlight ? 'var(--vermillion)' : 'var(--ink-faint)', marginBottom: 6 }}>{tier.name}</p>
+                      <p className="mono" style={{ fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', color: tier.highlight ? 'var(--vermillion)' : 'var(--ink-faint)', marginBottom: 6 }}>{tier.name}</p>
                       <p className="serif italic" style={{ fontSize: 22, fontWeight: 500, color: 'var(--ink)', lineHeight: 1, marginBottom: 6 }}>{tier.price}</p>
-                      <p className="sans" style={{ fontSize: 10, color: 'var(--ink-faint)', lineHeight: 1.3 }}>{tier.unit}</p>
+                      <p className="sans" style={{ fontSize: 12, color: 'var(--ink-faint)', lineHeight: 1.3 }}>{tier.unit}</p>
                     </div>
                   ))}
                 </div>
 
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginTop: 'auto', paddingTop: 8 }}>
-                  {product.freeTrial ? <span className="mono" style={{ fontSize: 10, letterSpacing: '0.04em', color: 'var(--sage)' }}>⁜ {product.freeTrial}</span> : <span />}
+                  {product.freeTrial ? <span className="mono" style={{ fontSize: 12, letterSpacing: '0.04em', color: 'var(--sage)' }}>⁜ {product.freeTrial}</span> : <span />}
                   <a href={product.url} target="_blank" rel="noopener noreferrer" className="link-ink serif italic" style={{ fontSize: 15, display: 'inline-flex', alignItems: 'center', gap: 6 }}>
                     {product.cta ?? 'Visit'} <ExternalLink className="w-3.5 h-3.5" aria-hidden />
                     <span className="sr-only"> (opens in a new tab)</span>
@@ -265,7 +265,7 @@ export default function Pricing() {
             { title: 'Invoices', body: 'Tax worked out for your country. An invoice after every payment.' },
             { title: 'Cancellation', body: 'Platform plans run to the end of the paid period. Retainers need 14 days written notice.' },
           ].map((item, i) => (
-            <div key={i} style={{ padding: '32px', borderRight: i < 2 ? '1px solid var(--rule)' : 'none' }}>
+            <div key={i} className="strip-cell" style={{ padding: '32px', borderRight: i < 2 ? '1px solid var(--rule)' : 'none' }}>
               <div className="serif italic" aria-hidden style={{ fontSize: 22, color: 'var(--vermillion)', marginBottom: 10 }}>{['i.', 'ii.', 'iii.'][i]}</div>
               <p className="serif" style={{ fontSize: 20, fontWeight: 500, color: 'var(--ink)', marginBottom: 8 }}>{item.title}</p>
               <p className="sans" style={{ fontSize: 13, color: 'var(--ink-soft)', lineHeight: 1.6 }}>{item.body}</p>
@@ -302,7 +302,7 @@ export default function Pricing() {
             </div>
             <div className="cta-side" style={{ borderLeft: '1px solid var(--rule)', background: 'color-mix(in oklch, var(--bg-deep) 50%, var(--bg))', padding: '48px', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 14, minWidth: 280 }}>
               <Link to={planHref('unsure')} data-cta="pricing-unsure" className="btn" style={{ justifyContent: 'center' }}>Ask Which Plan Fits →</Link>
-              <p className="mono" style={{ fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--ink-faint)', textAlign: 'center' }}>24-hour reply · no obligation</p>
+              <p className="mono" style={{ fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink-faint)', textAlign: 'center' }}>24-hour reply · no obligation</p>
             </div>
           </div>
         </div>

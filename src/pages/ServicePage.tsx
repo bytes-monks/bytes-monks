@@ -13,7 +13,7 @@ const h2Style: React.CSSProperties = {
   fontSize: 'clamp(32px, 4.5vw, 60px)', lineHeight: 0.98, marginTop: 16, fontWeight: 500, letterSpacing: '-0.02em',
 };
 const kickerStyle: React.CSSProperties = {
-  fontSize: 10, letterSpacing: '0.24em', textTransform: 'uppercase', color: 'var(--vermillion)', marginBottom: 12,
+  fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--vermillion)', marginBottom: 12,
 };
 
 /** One landing page per in-house service; the router passes the service id. */
@@ -33,7 +33,7 @@ export default function ServicePage({ id }: { id: string }) {
           <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 36, flexWrap: 'wrap' }}>
             <span className="eyebrow">{svc.num}. {svc.name}</span>
             <span style={{ flex: 1, minWidth: 40, height: 1, background: 'var(--rule-soft)' }} />
-            <Link to="/#services" className="mono" style={{ fontSize: 10, letterSpacing: '0.2em', color: 'var(--ink-faint)', textTransform: 'uppercase', textDecoration: 'none' }}>← All services</Link>
+            <Link to="/#services" className="mono" style={{ fontSize: 12, letterSpacing: '0.2em', color: 'var(--ink-faint)', textTransform: 'uppercase', textDecoration: 'none' }}>← All services</Link>
           </div>
           <h1 className="serif" style={{ fontSize: 'clamp(36px, 5.4vw, 76px)', lineHeight: 1, fontWeight: 500, letterSpacing: '-0.025em', maxWidth: 1000 }}>
             {svc.headline}
@@ -55,7 +55,7 @@ export default function ServicePage({ id }: { id: string }) {
           <ul style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(240px, 100%), 1fr))', gap: 0, listStyle: 'none', padding: 0, marginTop: 40, borderTop: '1px solid var(--ink)' }}>
             {svc.works.map((w, j) => (
               <li key={w} className="serif" style={{ fontSize: 22, color: 'var(--ink)', display: 'flex', alignItems: 'baseline', gap: 14, padding: '22px 4px', borderBottom: '1px solid var(--rule-soft)' }}>
-                <span className="mono" aria-hidden style={{ fontSize: 10, color: 'var(--vermillion)' }}>{String(j + 1).padStart(2, '0')}</span>
+                <span className="mono" aria-hidden style={{ fontSize: 12, color: 'var(--vermillion)' }}>{String(j + 1).padStart(2, '0')}</span>
                 {w}
               </li>
             ))}

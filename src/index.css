@@ -5,7 +5,6 @@
 /* ─── Bytes Monks · The Digital Monastery ─────────────────────────────── */
 
 :root {
-  /* Parchment (default) */
   --bg: oklch(0.955 0.018 82);
   --bg-deep: oklch(0.92 0.025 80);
   --ink: oklch(0.20 0.012 60);
@@ -27,36 +26,6 @@
      /pricing and /talent-sourcing). */
   --font-serif: 'EB Garamond', 'EB Garamond Fallback', 'Times New Roman', serif;
   --font-hand: 'Caveat', 'Caveat Metric Fallback', serif;
-}
-
-[data-theme="candlelight"] {
-  --bg: oklch(0.88 0.05 70);
-  --bg-deep: oklch(0.80 0.07 55);
-  --ink: oklch(0.22 0.04 45);
-  --ink-soft: oklch(0.34 0.04 45);
-  --ink-faint: oklch(0.39 0.04 50);
-  --ink-trace: oklch(0.72 0.04 55);
-  --rule: oklch(0.72 0.05 60);
-  --rule-soft: oklch(0.82 0.05 65);
-  --vermillion: oklch(0.58 0.20 32);
-  --vermillion-deep: oklch(0.48 0.19 30);
-  --sage: oklch(0.48 0.06 140);
-  --gilt: oklch(0.72 0.15 75);
-}
-
-[data-theme="ink"] {
-  --bg: oklch(0.14 0.01 60);
-  --bg-deep: oklch(0.09 0.01 60);
-  --ink: oklch(0.94 0.015 80);
-  --ink-soft: oklch(0.78 0.015 75);
-  --ink-faint: oklch(0.58 0.015 70);
-  --ink-trace: oklch(0.35 0.012 70);
-  --rule: oklch(0.30 0.015 70);
-  --rule-soft: oklch(0.22 0.012 65);
-  --vermillion: oklch(0.68 0.17 32);
-  --vermillion-deep: oklch(0.56 0.17 30);
-  --sage: oklch(0.70 0.08 155);
-  --gilt: oklch(0.78 0.13 85);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -92,7 +61,6 @@ body::before {
   mix-blend-mode: multiply;
   opacity: 0.7;
 }
-[data-theme="ink"] body::before { mix-blend-mode: screen; opacity: 0.25; }
 
 /* Grain texture */
 body::after {
@@ -105,7 +73,6 @@ body::after {
   opacity: 0.08;
   mix-blend-mode: multiply;
 }
-[data-theme="ink"] body::after { mix-blend-mode: screen; opacity: 0.06; }
 
 ::-webkit-scrollbar { width: 10px; }
 ::-webkit-scrollbar-track { background: var(--bg-deep); }
@@ -172,13 +139,10 @@ body::after {
   color: var(--ink);
 }
 
-/* Light-on-dark makes thin strokes bloom; ease the weight back. */
-[data-theme="ink"] .hand { font-weight: 500; }
-
 .eyebrow {
   font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 10px;
-  letter-spacing: 0.24em;
+  font-size: 12px;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink-faint);
   display: inline-flex;
@@ -200,9 +164,6 @@ body::after {
   margin: 0 auto;
 }
 @media (max-width: 768px) { .section { padding: 80px 24px; } }
-
-.rule-h { height: 1px; background: var(--rule); }
-.rule-h-soft { height: 1px; background: var(--rule-soft); }
 
 /* Buttons — in the components layer so Tailwind utilities such as `hidden`
    still win over `display: inline-flex`. */
@@ -237,6 +198,7 @@ body::after {
 }
 
 /* Drop cap */
+.dropcap { display: flow-root; }  /* contain the float when the text is short */
 .dropcap::first-letter {
   font-family: var(--font-serif);
   font-weight: 700;
@@ -298,17 +260,15 @@ body::after {
   from { opacity: 0; filter: blur(6px); transform: translateY(6px); }
   to   { opacity: 1; filter: blur(0);   transform: none; }
 }
-.inkbleed { animation: inkbleed 1.4s cubic-bezier(.2,.8,.2,1) both; }
-
 /* The search phrase inside each page's h1, set small above the brand line */
 .h1-kicker {
   display: block;
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-style: normal;
   font-weight: 500;
-  font-size: clamp(11px, 1vw, 13px);
+  font-size: clamp(12px, 1vw, 14px);
   line-height: 1.5;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink-soft);
   margin-bottom: 20px;
@@ -319,10 +279,6 @@ body::after {
 
 /* Astrolabe sigil */
 @keyframes sigil-spin { to { transform: rotate(360deg); } }
-@keyframes sigil-pulse {
-  0%,100% { opacity: 0.3; transform: scale(0.9); }
-  50%     { opacity: 1;   transform: scale(1.15); }
-}
 @keyframes sigil-breathe {
   0%,100% { transform: scale(1);    opacity: 0.7; }
   50%     { transform: scale(1.04); opacity: 1; }
@@ -371,17 +327,6 @@ body::after {
 .folio { transition: transform 0.45s cubic-bezier(.2,.8,.2,1), box-shadow 0.45s ease; }
 @media (hover: hover) { .folio:hover { transform: translateY(-4px) rotate(-0.3deg); } }
 
-/* Numeric accent */
-.roman { font-family: var(--font-serif); font-style: italic; color: var(--vermillion); }
-
-/* Scribe hand list marker */
-.hand-bullet::before {
-  content: '⁜';
-  color: var(--vermillion);
-  margin-right: 10px;
-  font-size: 0.85em;
-}
-
 /* Nav */
 .nav {
   position: fixed; top: 0; left: 0; right: 0;
@@ -392,7 +337,7 @@ body::after {
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--rule-soft);
 }
-.nav-links a { color: var(--ink-soft); text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; padding: 8px 0; border-bottom: 1px solid transparent; }
+.nav-links a { color: var(--ink-soft); text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; padding: 8px 0; border-bottom: 1px solid transparent; }
 .nav-links a:hover { color: var(--vermillion); }
 .nav-links a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--vermillion); }
 .nav-cta { white-space: nowrap; }
@@ -417,7 +362,6 @@ body::after {
   position: relative;
   box-shadow: 6px 6px 0 var(--vermillion);
 }
-[data-theme="ink"] .scriptorium { background: oklch(0.06 0.01 60); box-shadow: 6px 6px 0 var(--vermillion-deep); border-color: var(--rule); }
 .scriptorium-head {
   display: flex; align-items: center; gap: 8px;
   border-bottom: 1px solid color-mix(in oklch, var(--bg) 20%, transparent);
@@ -430,16 +374,8 @@ body::after {
 
 .prompt { color: var(--vermillion); }
 .scriptorium .prompt { color: oklch(0.70 0.16 32); }
-[data-theme="ink"] .prompt { color: oklch(0.75 0.18 32); }
 .term-comment { color: oklch(0.70 0.05 140); }
 .term-key { color: oklch(0.75 0.1 75); }
-
-/* Cross ornament */
-.cross-orn::before, .cross-orn::after {
-  content: ''; display: inline-block; height: 1px;
-  width: 18px; background: var(--rule);
-  vertical-align: middle; margin: 0 10px;
-}
 
 /* Manuscript form field */
 .ms-input {
@@ -500,16 +436,6 @@ main:focus, h1[tabindex="-1"]:focus { outline: none; }
 .skip-link:focus { top: 8px; }
 .skip-link:hover { color: var(--bg); }
 
-/* Small util */
-.u-max-6 { max-width: 640px; }
-.u-max-7 { max-width: 720px; }
-.u-max-8 { max-width: 800px; }
-
-@layer components {
-  .container-custom { @apply max-w-[1320px] mx-auto; }
-  .section-padding { @apply py-[120px] px-6 md:px-12; }
-}
-
 /* Five footer columns get cramped before the 920px collapse. */
 @media (max-width: 1180px) {
   .footer-grid { grid-template-columns: 1fr 1fr 1fr !important; }
@@ -538,6 +464,8 @@ main:focus, h1[tabindex="-1"]:focus { outline: none; }
 }
 
 @media (max-width: 640px) {
+  .hero-doors { grid-template-columns: minmax(0, 1fr) !important; }
+  .hero-doors > a { padding: 14px 0 !important; border-right: none !important; border-bottom: 1px solid var(--rule-soft); }
   .footer-grid { grid-template-columns: 1fr 1fr !important; }
   .epistles-grid { gap: 20px !important; }
 }
@@ -592,6 +520,7 @@ main:focus, h1[tabindex="-1"]:focus { outline: none; }
 
 @media (max-width: 920px) {
   .pricing-3, .pricing-2 { grid-template-columns: minmax(0, 1fr) !important; }
+  .strip-cell { border-right: none !important; }
   .jobs-grid { grid-template-columns: minmax(0, 1fr) !important; }
   .hiring-hero-grid { grid-template-columns: minmax(0, 1fr) !important; }
 }
@@ -602,7 +531,7 @@ main:focus, h1[tabindex="-1"]:focus { outline: none; }
 
 /* Process rail: at one column the line and dots cut through the body text. */
 @media (max-width: 920px) {
-  .rule-rail, .rule-dot { display: none; }
+  .rule-rail, .rule-dot { display: none !important; }
 }
 
 /* Services: every panel stays in the DOM (for crawlers and screen readers);

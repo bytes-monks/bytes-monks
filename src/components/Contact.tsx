@@ -111,7 +111,7 @@ export default function Contact({ topic = '' }: { topic?: string }) {
               <a href="mailto:contact@bytesmonks.com" className="link-ink serif italic" style={{ fontSize: 18, alignSelf: 'flex-start' }}>
                 or write directly → contact@bytesmonks.com
               </a>
-              <div className="mono" style={{ fontSize: 11, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--ink-soft)' }}>
+              <div className="mono" style={{ fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink-soft)' }}>
                 Reply within 24 hours
               </div>
               {pathname !== '/pricing' && (

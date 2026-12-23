@@ -36,7 +36,7 @@ export default function Portfolio() {
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '18px 36px', borderBottom: '1px solid var(--ink)', background: 'color-mix(in oklch, var(--ink) 5%, var(--bg))' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
                   <span className="serif italic" style={{ fontSize: 24, color: 'var(--vermillion)', fontWeight: 700 }}>{String(i + 1).padStart(2, '0')}.</span>
-                  <span className="mono" style={{ fontSize: 10, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--ink-faint)' }}>{c.category}</span>
+                  <span className="mono" style={{ fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink-faint)' }}>{c.category}</span>
                 </div>
                 <span className="serif italic" style={{ fontSize: 16, color: 'var(--ink-soft)' }}>Anno {c.anno}</span>
               </div>
@@ -70,7 +70,7 @@ export default function Portfolio() {
                     { k: 'Impact', v: c.impact, c: 'var(--ink)' },
                   ].map((col, j) => (
                     <div key={col.k}>
-                      <div className="mono" style={{ fontSize: 9, letterSpacing: '0.24em', textTransform: 'uppercase', color: 'var(--vermillion)', marginBottom: 12, display: 'flex', alignItems: 'center', gap: 8 }}>
+                      <div className="mono" style={{ fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--vermillion)', marginBottom: 12, display: 'flex', alignItems: 'center', gap: 8 }}>
                         <span className="serif italic" aria-hidden>{['i.', 'ii.', 'iii.'][j]}</span>
                         {col.k}
                       </div>
