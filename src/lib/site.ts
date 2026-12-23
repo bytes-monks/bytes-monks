@@ -10,11 +10,6 @@ export const SITE_LOCALE = 'en_US';
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.png`;
 export const CONTACT_EMAIL = 'contact@bytesmonks.com';
 
-/** Loaded only on routes with `hand: true`. Kept as its own request so the
- *  other seven routes do not pay for a face they never render. */
-export const HAND_FONT_HREF =
-  'https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap';
-
 /** Fallback so every route emits the tag — otherwise <Seo> would leave the
  *  previous route's keywords in the head on client-side navigation. */
 export const DEFAULT_KEYWORDS =
@@ -42,9 +37,6 @@ export interface RouteMeta {
   ogType?: 'website' | 'article' | 'profile';
   /** Omit the crumb for the home page; every other route lists its full trail. */
   breadcrumb?: Crumb[];
-  /** Whether this route uses the .hand (Caveat) face. The stylesheet is
-   *  ~73 KB and is loaded per route rather than site-wide. */
-  hand?: boolean;
   /** Source module of this route's lazy chunk, used by scripts/prerender.mjs
    *  to emit a modulepreload so hydration does not wait on a second round trip. */
   entry?: string;
@@ -86,7 +78,6 @@ export const ROUTES: RouteMeta[] = [
   {
     path: '/talent-sourcing',
     entry: 'src/pages/TalentSourcing.tsx',
-    hand: true,
     sources: ['src/data/talentSourcing.ts'],
     title: 'Tech Talent Sourcing | Hire Vetted Engineers · Bytes Monks',
     description:
@@ -118,7 +109,6 @@ export const ROUTES: RouteMeta[] = [
       { name: 'Product Sourcing', path: '/product-sourcing' },
     ],
     entry: 'src/pages/ProductSourcing.tsx',
-    hand: true,
     sources: ['src/data/productSourcing.ts'],
     changefreq: 'weekly',
     priority: 0.9,

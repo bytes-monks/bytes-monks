@@ -106,9 +106,8 @@ two sentences, no sentence much over 18 words, no self-praise adjectives. If a
 new string reads like a brochure, it is wrong.
 
 Typography: EB Garamond (`.serif`), Inter (`.sans`), JetBrains Mono (`.mono`), and
-Caveat (`.hand`). `.hand` is a **marginalia layer** — display lines and asides only,
-and it is loaded per route (`hand: true` in the manifest), not site-wide.
+Caveat (`.hand`). `.hand` is a **marginalia layer** — display lines and asides only.
 Its guardrails are in the comment above the rule: minimum 18px, weight 600 below
 24px, ~90 characters per run, and never for body copy, form labels, prices, or
-legal text. Vermillion set in `.hand` must stay ≥24px, because `--vermillion` on the
-candlelight theme is 3.27:1 — AA-large only.
+legal text. All four faces are self-hosted latin subsets in
+`public/fonts/`; do not add a Google Fonts link.

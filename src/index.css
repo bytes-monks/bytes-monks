@@ -117,6 +117,15 @@ body::after {
 .sans   { font-family: 'Inter', system-ui, sans-serif; }
 .italic { font-style: italic; }
 
+/* Self-hosted so no visitor's IP goes to Google and text needs no third-party
+   round trips. Latin subset only: it is all the copy uses. A browser fetches a
+   face only on pages that render it, so Caveat costs nothing elsewhere. */
+@font-face { font-family: 'EB Garamond'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('/fonts/eb-garamond-latin.woff2') format('woff2'); }
+@font-face { font-family: 'EB Garamond'; font-style: italic; font-weight: 400 700; font-display: swap; src: url('/fonts/eb-garamond-italic-latin.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('/fonts/inter-latin.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400 600; font-display: swap; src: url('/fonts/jetbrains-mono-latin.woff2') format('woff2'); }
+@font-face { font-family: 'Caveat'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('/fonts/caveat-latin.woff2') format('woff2'); }
+
 /* Metric-matched stand-ins used while the web fonts are in flight. The
    ratios are measured against Times New Roman / Liberation Serif, the local
    serif on Windows, macOS, iOS and most Linux installs, so the swap no longer
@@ -150,8 +159,7 @@ body::after {
 /* Scribe's hand — a marginalia layer, never a content layer.
    Guardrails: min 18px (20px preferred), weight 600 below 24px, max ~90
    characters per run, and never for body copy, form labels, prices, or legal
-   text. Vermillion hand text must stay >=24px: on the candlelight theme
-   --vermillion is 3.27:1, which is AA-large only. */
+   text. */
 .hand {
   font-family: var(--font-hand);
   font-weight: 600;

@@ -27,7 +27,7 @@ if (!existsSync(SSR_ENTRY)) {
   throw new Error(`[prerender] missing ${SSR_ENTRY} — run \`vite build --ssr src/entry-server.tsx --outDir .ssr\` first`);
 }
 
-const { render, ROUTES, ROUTE_PATHS, headTags, headGraph, HAND_FONT_HREF } = await import(pathToFileURL(SSR_ENTRY).href);
+const { render, ROUTES, ROUTE_PATHS, headTags, headGraph } = await import(pathToFileURL(SSR_ENTRY).href);
 
 // A route in one list but not the other would ship a blank indexable page.
 const inManifest = new Set(ROUTES.map((r) => r.path));
@@ -118,8 +118,6 @@ for (const route of ROUTES) {
   );
   const headExtras = [
     route.__hoisted,
-    // Only routes that render .hand pay for the handwriting face.
-    route.hand ? `<link rel="stylesheet" href="${HAND_FONT_HREF}" data-font-hand />` : '',
     ...preloadsFor(route, templatePreloads),
   ].filter(Boolean);
   if (headExtras.length) {

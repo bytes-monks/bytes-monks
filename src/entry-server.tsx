@@ -6,7 +6,7 @@ import { ROUTE_PATHS } from './routes';
 import './index.css';
 
 // Re-exported so scripts/prerender.mjs loads exactly one bundle.
-export { ROUTES, HAND_FONT_HREF } from './lib/site';
+export { ROUTES } from './lib/site';
 export { headTags, headGraph } from './lib/head';
 export { ROUTE_PATHS };
 
