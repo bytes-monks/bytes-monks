@@ -76,14 +76,15 @@ add the evidence with it.
 
 ```bash
 npm run build
-npm i --no-save jsdom && node scripts/check-hydration.mjs
-LAZY_DELAY_MS=300 node scripts/check-hydration.mjs   # simulate slow route chunks
+npm run check
+LAZY_DELAY_MS=300 npm run check   # simulate slow route chunks
 ```
 
 A hydration mismatch makes React throw the prerendered DOM away and re-render on
-the client — the whole benefit disappears with nothing failing in CI. This script
+the client — the whole benefit disappears silently. This script
 hydrates every generated page in jsdom with React in development mode and fails
-on any recoverable error or blank flash.
+on any recoverable error or blank flash. CI runs it on every pull request and
+before every deploy.
 
 ## Regenerating assets
 
