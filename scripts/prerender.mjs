@@ -148,8 +148,7 @@ const buildDate = new Date().toISOString().slice(0, 10);
 /** Last commit date touching a route's source, so `lastmod` reflects the page
  *  rather than the deploy. Falls back to the build date outside a git checkout. */
 function lastmodFor(route) {
-  const paths = [route.entry, 'src/App.tsx', 'src/lib/site.ts'].filter(Boolean);
-  const target = route.entry ? [route.entry] : paths;
+  const target = [route.entry, ...(route.sources ?? [])].filter(Boolean);
   try {
     const out = execFileSync('git', ['log', '-1', '--format=%cs', '--', ...target], {
       cwd: ROOT,

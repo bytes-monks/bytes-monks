@@ -48,6 +48,8 @@ export interface RouteMeta {
   /** Source module of this route's lazy chunk, used by scripts/prerender.mjs
    *  to emit a modulepreload so hydration does not wait on a second round trip. */
   entry?: string;
+  /** Other files holding this route's copy; with `entry`, they date its sitemap <lastmod>. */
+  sources?: string[];
   noindex?: boolean;
   changefreq?: 'always' | 'hourly' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'never';
   priority?: number;
@@ -56,6 +58,7 @@ export interface RouteMeta {
 export const ROUTES: RouteMeta[] = [
   {
     path: '/',
+    sources: ['src/App.tsx', 'src/components/Hero.tsx', 'src/components/Portfolio.tsx', 'src/data/caseStudies.ts', 'src/data/services.ts'],
     title: 'Software & AI Development Company in Tunis | Bytes Monks',
     description:
       'Software and AI development from Tunis: web apps, AI agents, data pipelines and managed cloud. We also source engineers, and goods from China.',
@@ -68,6 +71,7 @@ export const ROUTES: RouteMeta[] = [
   ...services.map((s): RouteMeta => ({
     path: s.path,
     entry: 'src/pages/ServicePage.tsx',
+    sources: ['src/data/services.ts', 'src/data/caseStudies.ts'],
     title: s.title,
     description: s.description,
     keywords: s.keywords,
@@ -83,6 +87,7 @@ export const ROUTES: RouteMeta[] = [
     path: '/talent-sourcing',
     entry: 'src/pages/TalentSourcing.tsx',
     hand: true,
+    sources: ['src/data/talentSourcing.ts'],
     title: 'Tech Talent Sourcing | Hire Vetted Engineers · Bytes Monks',
     description:
       'AI, software, data and DevOps engineers, found and vetted by engineers who do the work. Hire permanent, on contract, or as a squad.',
@@ -114,12 +119,14 @@ export const ROUTES: RouteMeta[] = [
     ],
     entry: 'src/pages/ProductSourcing.tsx',
     hand: true,
+    sources: ['src/data/productSourcing.ts'],
     changefreq: 'weekly',
     priority: 0.9,
   },
   {
     path: '/pricing',
     entry: 'src/pages/Pricing.tsx',
+    sources: ['src/data/pricing.ts', 'src/data/pricingFaqs.ts'],
     title: 'Managed Hosting & Engineering Retainer Pricing | Bytes Monks',
     description:
       'Prices for managed hosting plans and monthly engineering retainers, plus our own products. Talent and product sourcing are quoted per brief.',
@@ -136,6 +143,7 @@ export const ROUTES: RouteMeta[] = [
   {
     path: '/hiring',
     entry: 'src/pages/Hiring.tsx',
+    sources: ['src/data/jobs.ts'],
     title: 'Remote Marketing & Business Internships | Bytes Monks',
     description:
       'Remote internships at a small software company in Tunis. Marketing and business development roles, working directly with the founders.',

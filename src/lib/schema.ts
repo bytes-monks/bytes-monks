@@ -65,7 +65,7 @@ export function service(opts: {
   description: string;
   serviceType: string;
   path: string;
-  offers?: { name: string; description: string }[];
+  offers?: { name: string; description?: string; path?: string }[];
 }): JsonLd {
   const node: JsonLd = {
     '@type': 'Service',
@@ -87,7 +87,12 @@ export function service(opts: {
       name: opts.name,
       itemListElement: opts.offers.map((o) => ({
         '@type': 'Offer',
-        itemOffered: { '@type': 'Service', name: o.name, description: o.description },
+        itemOffered: {
+          '@type': 'Service',
+          name: o.name,
+          description: o.description,
+          url: o.path && absoluteUrl(o.path),
+        },
       })),
     };
   }
@@ -98,7 +103,7 @@ export function jobPosting(opts: {
   id: string;
   title: string;
   description: string;
-  employmentType: string;
+  employmentType: string[];
   datePosted: string;
   validThrough: string;
   remote?: boolean;
@@ -146,7 +151,7 @@ export function servicePriceBand(opts: {
   description: string;
   path: string;
   currency: string;
-  unitText: string;
+  unitCode: string;
   tiers: { name: string; price: number; description: string }[];
 }): JsonLd {
   const prices = opts.tiers.map((t) => t.price);
@@ -174,7 +179,7 @@ export function servicePriceBand(opts: {
           '@type': 'UnitPriceSpecification',
           price: t.price,
           priceCurrency: opts.currency,
-          unitText: opts.unitText,
+          unitCode: opts.unitCode,
         },
       })),
     },
