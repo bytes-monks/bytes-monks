@@ -97,7 +97,7 @@ export default function Contact({ topic = '' }: { topic?: string }) {
       <div style={{ border: '1px solid var(--ink)', padding: 'clamp(28px, 5vw, 72px)', position: 'relative', background: 'color-mix(in oklch, var(--bg-deep) 30%, var(--bg))' }}>
         <div className="benediction-grid" style={{ display: 'grid', gridTemplateColumns: '1.3fr 1fr', gap: 64, alignItems: 'start' }}>
           <div>
-            <span className="eyebrow">VII. Contact · Benediction</span>
+            <span className="eyebrow">Contact · Benediction</span>
             <h2 className="serif" style={{ fontSize: 'clamp(44px, 7vw, 96px)', lineHeight: 0.9, marginTop: 22, fontWeight: 500, letterSpacing: '-0.02em' }}>
               Send us your <span className="italic" style={{ color: 'var(--vermillion)' }}>hardest</span>{' '}
               <br />problem.

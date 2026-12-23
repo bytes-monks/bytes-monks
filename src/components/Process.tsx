@@ -36,7 +36,7 @@ export default function Process() {
     <section id="process" className="section" style={{ paddingTop: 140 }}>
       <Reveal>
         <div style={{ marginBottom: 64 }}>
-          <span className="eyebrow">III. How We Work · The Rule</span>
+          <span className="eyebrow">IV. How We Work · The Rule</span>
           <h2 className="serif" style={{ fontSize: 'clamp(44px, 6vw, 92px)', lineHeight: 0.95, marginTop: 18, fontWeight: 500, letterSpacing: '-0.02em' }}>
             Four precepts, <span className="italic" style={{ color: 'var(--vermillion)' }}>kept in order</span>.
           </h2>

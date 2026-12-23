@@ -14,14 +14,14 @@ export default function About() {
       <Reveal>
         <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: 64, gap: 32, flexWrap: 'wrap' }}>
           <div>
-            <span className="eyebrow">I. About · On the Order</span>
+            <span className="eyebrow">VI. About · On the Order</span>
             <h2 className="serif" style={{ fontSize: 'clamp(44px, 6vw, 92px)', lineHeight: 0.95, marginTop: 18, fontWeight: 500, letterSpacing: '-0.02em' }}>
               The quiet craftsmen{' '}
               <br />of <span className="italic" style={{ color: 'var(--vermillion)' }}>your software</span>.
             </h2>
           </div>
-          <div className="mono hidden md:block" style={{ fontSize: 11, color: 'var(--ink-faint)', letterSpacing: '0.16em', textTransform: 'uppercase', writingMode: 'vertical-rl', transform: 'rotate(180deg)', alignSelf: 'flex-start' }}>
-            Folio I · recto
+          <div className="mono hidden md:block" style={{ fontSize: 12, color: 'var(--ink-faint)', letterSpacing: '0.1em', textTransform: 'uppercase', writingMode: 'vertical-rl', transform: 'rotate(180deg)', alignSelf: 'flex-start' }}>
+            Folio VI · recto
           </div>
         </div>
       </Reveal>

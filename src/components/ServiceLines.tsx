@@ -15,12 +15,7 @@ interface Line {
 /**
  * Home-page bridge into the two sourcing lines.
  *
- * Deliberately not the bordered box + right-hand CTA rail that CTA.tsx uses —
- * it sits a couple of sections above that, and repeating the shell made the
- * page read as three stacked calls to action.
- *
- * The eyebrow is un-numbered on purpose: numbering it would force renumbering
- * Epistles (VI) and Benediction (VII) across three other components.
+ * The eyebrow is un-numbered on purpose: sourcing is not one of the disciplines.
  */
 export default function ServiceLines() {
   const lines: Line[] = [

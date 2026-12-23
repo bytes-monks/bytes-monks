@@ -6,7 +6,7 @@ export default function Testimonials() {
     <section id="epistles" className="section" style={{ paddingTop: 140 }}>
       <Reveal>
         <div style={{ marginBottom: 72 }}>
-          <span className="eyebrow">VI. Client Letters · Epistles</span>
+          <span className="eyebrow">III. Client Letters · Epistles</span>
           <h2 className="serif" style={{ fontSize: 'clamp(44px, 6vw, 92px)', lineHeight: 0.95, marginTop: 18, fontWeight: 500, letterSpacing: '-0.02em' }}>
             Letters kept under <span className="italic" style={{ color: 'var(--vermillion)' }}>seal</span>.
           </h2>

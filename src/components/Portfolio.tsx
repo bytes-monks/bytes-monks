@@ -10,7 +10,7 @@ export default function Portfolio() {
       <Reveal>
         <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 32, flexWrap: 'wrap', marginBottom: 72 }}>
           <div>
-            <span className="eyebrow">IV. Case Studies · The Chronicles</span>
+            <span className="eyebrow">II. Case Studies · The Chronicles</span>
             <h2 className="serif" style={{ fontSize: 'clamp(44px, 6vw, 92px)', lineHeight: 0.95, marginTop: 18, fontWeight: 500, letterSpacing: '-0.02em' }}>
               Works already <span className="italic" style={{ color: 'var(--vermillion)' }}>entered into the book</span>.
             </h2>
