@@ -50,9 +50,8 @@ export interface SaasProduct {
   freeTrial: string | null;
   url: string;
   cta?: string;
-  /** 'paused' hides the outbound link and the price tiers. Set it whenever the
-   *  product's host stops answering — a dead link next to plans that sell
-   *  uptime monitoring costs more trust than the listing earns. */
+  /** 'paused' hides the card. Set it whenever the product's host stops
+   *  answering: a dead product next to plans that sell uptime costs trust. */
   status?: 'live' | 'paused';
 }
 
@@ -85,7 +84,7 @@ export const platformPlans: Plan[] = [
     description: 'For products in production. Real monitoring, faster answers.',
     numeral: 'II',
     highlight: true,
-    cta: 'Request the Trial',
+    cta: 'Request the 14-day Trial',
     features: [
       { text: 'Up to 10 deployed services', included: true },
       { text: '500 GB managed storage', included: true },

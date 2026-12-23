@@ -22,7 +22,7 @@ function planHref(name: string) {
 
 // ─── Sub-components ───────────────────────────────────────────────────────────
 
-function SectionHeader({ eyebrow, title, subtitle }: { eyebrow: string; title: React.ReactNode; subtitle?: string }) {
+function SectionHeader({ eyebrow, title, subtitle }: { eyebrow: string; title: React.ReactNode; subtitle?: React.ReactNode }) {
   return (
     <div
       style={{ marginBottom: 48, display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 24, flexWrap: 'wrap' }}
@@ -83,7 +83,7 @@ export default function Pricing() {
 
           {/* Billing toggle */}
           <div style={{ flexShrink: 0 }}>
-            <p className="mono" style={{ fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginBottom: 10, textAlign: 'center' }}>Billing cycle</p>
+            <p className="mono" style={{ fontSize: 12, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginBottom: 10 }}>Billing cycle</p>
             <div role="group" aria-label="Billing cycle" style={{ display: 'inline-flex', border: '1px solid var(--ink)' }}>
               <button type="button" aria-pressed={!annual} onClick={() => setAnnual(false)} className="mono" style={{ padding: '12px 20px', fontSize: 11, letterSpacing: '0.12em', textTransform: 'uppercase', background: !annual ? 'var(--ink)' : 'transparent', color: !annual ? 'var(--bg)' : 'var(--ink-soft)', border: 'none', cursor: 'pointer' }}>Monthly</button>
               <button type="button" aria-pressed={annual} onClick={() => setAnnual(true)} className="mono" style={{ padding: '12px 20px', fontSize: 11, letterSpacing: '0.12em', textTransform: 'uppercase', background: annual ? 'var(--ink)' : 'transparent', color: annual ? 'var(--bg)' : 'var(--ink-soft)', border: 'none', borderLeft: '1px solid var(--ink)', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -99,7 +99,7 @@ export default function Pricing() {
         <SectionHeader
           eyebrow="I. SaaS Running Platform"
           title={<>Managed infrastructure <span className="italic" style={{ color: 'var(--vermillion)' }}>plans</span></>}
-          subtitle="We run your infrastructure. You build the product."
+          subtitle={<>We run your infrastructure. You build the product. <Link to="/services/devops-cloud" className="link-ink">What the work covers</Link></>}
         />
 
         <div className="pricing-3" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 24, marginBottom: 32 }}>
@@ -142,7 +142,9 @@ export default function Pricing() {
           ))}
         </div>
 
-        <p className="mono" style={{ fontSize: 10, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--ink-faint)', display: 'flex', gap: 24, flexWrap: 'wrap' }}>
+        <p className="mono" style={{ fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink-faint)', display: 'flex', gap: 24, flexWrap: 'wrap' }}>
+          <span>⁜ Each button opens the form below; we reply within a day</span>
+          <span>⁜ 14-day trial on Growth, no credit card</span>
           <span>⁜ No setup fees</span>
           <span>⁜ Cancel any time</span>
           <span>⁜ Secure payments — VAT invoices included</span>
@@ -208,13 +210,13 @@ export default function Pricing() {
       {/* SaaS products */}
       <section className="section" style={{ paddingTop: 80, paddingBottom: 80 }}>
         <SectionHeader
-          eyebrow="III. Live Products"
-          title={<>Our running <span className="italic" style={{ color: 'var(--vermillion)' }}>SaaS projects</span></>}
-          subtitle="We run our own products too. Each is priced by usage or subscription."
+          eyebrow="III. Our Own Products"
+          title={<>Built for <span className="italic" style={{ color: 'var(--vermillion)' }}>ourselves</span></>}
+          subtitle="We ship and run our own work too."
         />
 
         <div className="pricing-2" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 24 }}>
-          {saasProducts.map((product) => (
+          {saasProducts.filter((p) => p.status !== 'paused').map((product) => (
             <div key={product.name}>
               <div style={{ border: '1px solid var(--rule)', background: 'var(--bg)', padding: '30px', height: '100%', display: 'flex', flexDirection: 'column' }}>
                 <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 16, marginBottom: 16 }}>
@@ -227,14 +229,11 @@ export default function Pricing() {
                       <p className="mono" style={{ fontSize: 10, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginTop: 4 }}>{product.tagline}</p>
                     </div>
                   </div>
-                  <span className="mono" style={{ fontSize: 9, letterSpacing: '0.12em', textTransform: 'uppercase', color: product.status === 'paused' ? 'var(--ink-faint)' : 'var(--vermillion)', border: `1px solid ${product.status === 'paused' ? 'var(--rule)' : 'var(--vermillion)'}`, padding: '4px 8px', flexShrink: 0 }}>{product.status === 'paused' ? 'Paused' : product.model}</span>
+                  <span className="mono" style={{ fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--vermillion)', border: '1px solid var(--vermillion)', padding: '4px 8px', flexShrink: 0 }}>{product.model}</span>
                 </div>
 
                 <p className="sans" style={{ fontSize: 14, lineHeight: 1.6, color: 'var(--ink-soft)', marginBottom: 24 }}>{product.description}</p>
 
-                {product.status === 'paused' ? (
-                  <p className="serif italic" style={{ fontSize: 15, color: 'var(--ink-faint)', marginTop: 'auto' }}>Not taking sign-ups right now.</p>
-                ) : (<>
                 <div style={{ display: 'grid', gridTemplateColumns: `repeat(${product.tiers.length}, 1fr)`, gap: 10, marginBottom: 20 }}>
                   {product.tiers.map((tier) => (
                     <div key={tier.name} style={{ border: `1px solid ${tier.highlight ? 'var(--vermillion)' : 'var(--rule)'}`, background: tier.highlight ? 'color-mix(in oklch, var(--vermillion) 5%, var(--bg))' : 'var(--bg)', padding: '12px', textAlign: 'center' }}>
@@ -252,7 +251,6 @@ export default function Pricing() {
                     <span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 </div>
-                </>)}
               </div>
             </div>
           ))}
@@ -265,7 +263,7 @@ export default function Pricing() {
           {[
             { title: 'Payments', body: 'Handled by a PCI-DSS Level 1 provider. We never see your card number.' },
             { title: 'Invoices', body: 'Tax worked out for your country. An invoice after every payment.' },
-            { title: 'Cancellation', body: 'Cancel from the billing dashboard. Access runs to the end of the paid period.' },
+            { title: 'Cancellation', body: 'Platform plans run to the end of the paid period. Retainers need 14 days written notice.' },
           ].map((item, i) => (
             <div key={i} style={{ padding: '32px', borderRight: i < 2 ? '1px solid var(--rule)' : 'none' }}>
               <div className="serif italic" aria-hidden style={{ fontSize: 22, color: 'var(--vermillion)', marginBottom: 10 }}>{['i.', 'ii.', 'iii.'][i]}</div>

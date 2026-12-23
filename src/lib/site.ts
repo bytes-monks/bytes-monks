@@ -119,7 +119,7 @@ export const ROUTES: RouteMeta[] = [
     sources: ['src/data/pricing.ts', 'src/data/pricingFaqs.ts'],
     title: 'Managed Hosting & Engineering Retainer Pricing | Bytes Monks',
     description:
-      'Prices for managed hosting plans and monthly engineering retainers, plus our own products. Talent and product sourcing are quoted per brief.',
+      'Prices for managed hosting plans and monthly engineering retainers. Talent and product sourcing are quoted per brief.',
     keywords:
       'software development pricing, engineering retainer, managed platform plans, SaaS pricing, development agency rates',
     ogType: 'website',

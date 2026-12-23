@@ -20,10 +20,11 @@ const navLinks = [
 const CTAS: Record<string, { label: string; short: string; to: string }> = {
   '/talent-sourcing': { label: 'Send a Brief', short: 'Brief', to: '/talent-sourcing#brief' },
   '/product-sourcing': { label: 'Get a Quote', short: 'Quote', to: '/product-sourcing#brief' },
+  '/pricing': { label: 'Start a Project', short: 'Contact', to: '/pricing#contact' },
   '/hiring': { label: 'See Open Roles', short: 'Roles', to: '/hiring#positions' },
   ...Object.fromEntries(services.map((s) => [s.path, { label: 'Start a Project', short: 'Contact', to: `${s.path}#contact` }])),
 };
-const DEFAULT_CTA = { label: 'Commission Work', short: 'Contact', to: '/#contact' };
+const DEFAULT_CTA = { label: 'Start a Project', short: 'Contact', to: '/#contact' };
 
 export default function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);
