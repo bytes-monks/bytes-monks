@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Users, Layers, Globe, ShieldCheck } from 'lucide-react';
 import Navigation from '../components/Navigation';
@@ -7,7 +7,7 @@ import Seo from '../components/Seo';
 import { Reveal, Ornament } from '../components/monastic';
 import { Field, FaqRow, SectionHead, SuccessPanel, useFormSubmit, FORM_ENDPOINT, MoreDetails } from '../components/sourcingUi';
 import {
-  bench, disciplines, engagements, faqs, proof, rite, vetting,
+  ALSO_SOURCED, bench, disciplines, engagements, faqs, proof, rite, vetting,
 } from '../data/talentSourcing';
 import type { Hand } from '../data/talentSourcing';
 
@@ -184,7 +184,6 @@ function SourcingForms({ side, setSide }: { side: Side; setSide: (s: Side) => vo
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
 export default function TalentSourcing() {
-  const [filter, setFilter] = useState<string>('all');
   const [side, setSide] = useState<Side>('brief');
 
   // /talent-sourcing#join is the candidate entrance — the footer and the dual CTA
@@ -192,11 +191,6 @@ export default function TalentSourcing() {
   useEffect(() => {
     if (window.location.hash === '#join') setSide('bench');
   }, []);
-
-  const visible = useMemo(
-    () => (filter === 'all' ? bench : bench.filter((h) => h.discipline === filter)),
-    [filter]
-  );
 
 
   return (
@@ -311,44 +305,12 @@ export default function TalentSourcing() {
             we share real folios under NDA: anonymised CVs, availability, and rates.
           </p>
 
-          <div role="group" aria-label="Filter the bench by discipline" style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 32 }}>
-            {[{ id: 'all', name: 'All hands' }, ...disciplines].map((d) => {
-              const on = filter === d.id;
-              return (
-                <button
-                  key={d.id}
-                  onClick={() => setFilter(d.id)}
-                  aria-pressed={on}
-                  className="mono"
-                  style={{
-                    fontSize: 10, letterSpacing: '0.14em', textTransform: 'uppercase', padding: '9px 14px',
-                    border: `1px solid ${on ? 'var(--ink)' : 'var(--rule)'}`,
-                    background: on ? 'var(--ink)' : 'transparent',
-                    color: on ? 'var(--bg)' : 'var(--ink-soft)',
-                    cursor: 'pointer', transition: 'all 0.2s ease',
-                  }}
-                >
-                  {d.name}
-                </button>
-              );
-            })}
+          <div className="bench-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 24 }}>
+            {bench.map((h) => <HandCard key={h.ref} hand={h} />)}
           </div>
-
-          <p aria-live="polite" className="sr-only">
-            {`Showing ${visible.length} of ${bench.length} role shapes${
-              filter === 'all' ? '' : ` in ${disciplines.find((d) => d.id === filter)?.name ?? ''}`
-            }.`}
+          <p className="serif italic" style={{ fontSize: 20, color: 'var(--ink-soft)', marginTop: 28 }}>
+            We also source {ALSO_SOURCED}.
           </p>
-
-          {visible.length ? (
-            <div className="bench-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 24 }}>
-              {visible.map((h) => <HandCard key={h.ref} hand={h} />)}
-            </div>
-          ) : (
-            <p className="serif italic" style={{ fontSize: 20, color: 'var(--ink-soft)', padding: '40px 0' }}>
-              No hands under this discipline yet. Send the brief and we'll go and find them.
-            </p>
-          )}
         </section>
 
         {/* ── III. The Rite ────────────────────────────────────────────────── */}

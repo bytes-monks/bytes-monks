@@ -24,7 +24,7 @@ export const policyClaims = [
   'Every direct placement carries a replacement guarantee.',
 ] as const;
 
-// ─── Disciplines: the six role families, also the Bench filter vocabulary ─────
+// ─── Disciplines: the six role families ─────
 // Names and subtitles come from src/data/disciplines.ts so /sourcing and the
 // home page's Services section can never disagree; only the sourcing gloss is
 // defined here.
@@ -65,6 +65,7 @@ export interface Hand {
   discipline: string;
 }
 
+/** One shape per discipline; ALSO_SOURCED names the rest. */
 export const bench: Hand[] = [
   {
     ref: 'Hand I', role: 'AI Engineer', seniority: 'Senior', years: 'VIII years',
@@ -77,46 +78,28 @@ export const bench: Hand[] = [
     note: 'Has deleted more code than most engineers write.', discipline: 'fabricandi',
   },
   {
-    ref: 'Hand III', role: 'Full-Stack Engineer', seniority: 'Senior', years: 'VII years',
-    stack: ['TypeScript', 'React', 'Node', 'Next.js', 'Postgres'],
-    note: 'Fluent in both halves of the wire.', discipline: 'fabricandi',
-  },
-  {
-    ref: 'Hand IV', role: 'Data Engineer', seniority: 'Mid–Senior', years: 'VI years',
+    ref: 'Hand III', role: 'Data Engineer', seniority: 'Mid–Senior', years: 'VI years',
     stack: ['Python', 'dbt', 'Airflow', 'Snowflake', 'Spark'],
     note: 'Makes the warehouse legible to the board.', discipline: 'datarum',
   },
   {
-    ref: 'Hand V', role: 'DevOps / SRE', seniority: 'Senior', years: 'IX years',
+    ref: 'Hand IV', role: 'DevOps / SRE', seniority: 'Senior', years: 'IX years',
     stack: ['Terraform', 'Kubernetes', 'AWS', 'ArgoCD', 'Prometheus'],
     note: 'Keeps the vigil so the team sleeps.', discipline: 'sustinendi',
   },
   {
-    ref: 'Hand VI', role: 'ML / MLOps Engineer', seniority: 'Mid', years: 'V years',
-    stack: ['Python', 'MLflow', 'Kubeflow', 'Vertex AI', 'Docker'],
-    note: 'Takes models out of notebooks, into production.', discipline: 'intelligentia',
-  },
-  {
-    ref: 'Hand VII', role: 'Product Designer', seniority: 'Senior', years: 'VIII years',
+    ref: 'Hand V', role: 'Product Designer', seniority: 'Senior', years: 'VIII years',
     stack: ['Figma', 'Design systems', 'Prototyping', 'Research', 'WCAG'],
     note: 'Draws the thing before anyone builds the wrong one.', discipline: 'formae',
   },
   {
-    ref: 'Hand VIII', role: 'Engineering Manager', seniority: 'Lead', years: 'XII years',
+    ref: 'Hand VI', role: 'Engineering Manager', seniority: 'Lead', years: 'XII years',
     stack: ['Architecture', 'Hiring', 'Delivery', 'Mentoring', 'Roadmap'],
     note: 'Turns six good engineers into one good team.', discipline: 'regendi',
   },
-  {
-    ref: 'Hand IX', role: 'Mobile Engineer', seniority: 'Senior', years: 'VII years',
-    stack: ['Swift', 'Kotlin', 'React Native', 'Store CI', 'Offline sync'],
-    note: 'Ships to two app stores without drama.', discipline: 'fabricandi',
-  },
-  {
-    ref: 'Hand X', role: 'QA / Test Engineer', seniority: 'Mid–Senior', years: 'VI years',
-    stack: ['Playwright', 'Cypress', 'pytest', 'Load testing', 'CI gates'],
-    note: 'Finds the bug before your customer does.', discipline: 'fabricandi',
-  },
 ];
+
+export const ALSO_SOURCED = 'full-stack, ML / MLOps, mobile and QA engineers';
 
 // ─── The Rite: the sourcing process ──────────────────────────────────────────
 
