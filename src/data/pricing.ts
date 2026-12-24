@@ -50,7 +50,7 @@ export interface SaasProduct {
   freeTrial: string | null;
   url: string;
   cta?: string;
-  /** 'paused' hides the card. Set it whenever the product's host stops
+  /** 'paused' hides the card, and so does 'Free to Play': the page sells things. Set it whenever the product's host stops
    *  answering: a dead product next to plans that sell uptime costs trust. */
   status?: 'live' | 'paused';
 }
