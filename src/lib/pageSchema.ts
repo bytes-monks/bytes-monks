@@ -82,7 +82,7 @@ export function pageJsonLd(path: string): JsonLd[] {
             'Finding, vetting and placing AI, software, data, DevOps, design and engineering-leadership talent. Permanent, contract, or an embedded squad.',
           serviceType: 'Technical recruitment and staff augmentation',
           path: '/talent-sourcing',
-          offers: engagements.map((e) => ({ name: `${e.name} — ${e.subtitle}`, description: e.line })),
+          offers: engagements.map((e) => ({ name: e.subtitle, description: e.line })),
         }),
         faqPage('/talent-sourcing', talentFaqs),
       ];
@@ -96,7 +96,7 @@ export function pageJsonLd(path: string): JsonLd[] {
             'Supplier search and verification, sample handling, price negotiation, quality inspection, private label and OEM production, freight and customs for goods manufactured in China.',
           serviceType: 'Product sourcing, supplier verification and import management',
           path: '/product-sourcing',
-          offers: tradeModels.map((m) => ({ name: `${m.name} — ${m.subtitle}`, description: m.line })),
+          offers: tradeModels.map((m) => ({ name: m.subtitle, description: m.line })),
         }),
         faqPage('/product-sourcing', productFaqs),
       ];
@@ -151,7 +151,7 @@ export function pageJsonLd(path: string): JsonLd[] {
           description: svc.description,
           serviceType: svc.subtitle,
           path: svc.path,
-          offers: svc.works.map((w) => ({ name: w })),
+          offers: svc.works.map((w) => ({ name: w.t, description: w.d })),
         }),
         faqPage(svc.path, svc.faqs),
       ];

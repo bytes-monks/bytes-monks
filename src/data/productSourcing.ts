@@ -9,8 +9,8 @@
 // But four of those processes need a capability you must confirm you have:
 //
 //   1. CONFIRMED by the owner, 2026-12-23.
-//      Inspection on the ground in China. `assay`, the proof band, the hero
-//      panel and `theBalance` all depend on an inspector you can appoint —
+//      Inspection on the ground in China. `assay`, the hero panel
+//      and `theBalance` all depend on an inspector you can appoint —
 //      your own person, or a contracted QC firm. If you cannot appoint one,
 //      cut items 02-04 of `assay`, cut `theBalance`, and drop the inspection
 //      door from the form.
@@ -24,7 +24,7 @@
 //
 // Also settle: the three figures in TERMS below; whether Ars Electrica is a
 // category you will really take (CE / EMC / RoHS obligations follow it into
-// the EU); and whether you will release supplier contacts (proof cell IV).
+// the EU); and whether you will release supplier contacts (the last FAQ).
 
 export const TERMS = {
   /** Flat fee for a one-off sourcing project. Set a number to publish it. */
@@ -263,13 +263,8 @@ export const faqs: Faq[] = [
     q: 'Can you inspect a supplier I already found?',
     a: 'Yes, and that is often the cheapest place to start. Send us the supplier and the order, and we will come back with what an inspection covers and what it costs.',
   },
-];
-
-// ─── Proof band — qualitative, no figures ────────────────────────────────────
-
-export const proof = [
-  { k: 'I', t: 'Inspected before you pay the balance', d: 'Goods are checked while the supplier still wants the balance.' },
-  { k: 'II', t: 'Photos we took ourselves', d: 'Dated pictures from the line, not the seller’s catalogue.' },
-  { k: 'III', t: 'One landed cost, not three', d: 'Unit price, freight and duty quoted as one number.' },
-  { k: 'IV', t: 'The supplier is yours', d: 'We hand over the contact whenever you ask for it.' },
+  {
+    q: 'Do I get the supplier’s contact details?',
+    a: 'Yes. The supplier is yours, and we hand over the contact whenever you ask for it.',
+  },
 ];
