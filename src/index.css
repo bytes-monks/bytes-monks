@@ -159,11 +159,70 @@ body::after {
 .section {
   position: relative;
   z-index: 3;
-  padding: 120px 48px;
+  /* The one vertical rhythm. Do not set paddingTop on a section inline: it
+     beats the phone value and doubled the gaps there. */
+  padding: clamp(56px, 7vw, 96px) 48px;
   max-width: 1320px;
   margin: 0 auto;
 }
-@media (max-width: 768px) { .section { padding: 80px 24px; } }
+/* Clears the fixed nav */
+.section.page-hero { padding-top: clamp(112px, 11vw, 160px); padding-bottom: clamp(32px, 4vw, 56px); }
+/* Background to the window edges, content on the same measure as its neighbours */
+.section.full-bleed { max-width: none; padding-inline: max(48px, calc((100vw - 1224px) / 2)); }
+@media (max-width: 768px) {
+  .section, .section.full-bleed { padding-inline: 24px; }
+}
+
+.hero { padding-top: 110px; }
+.hero > .section { padding-block: 40px; }
+@media (min-width: 921px) { .hero { min-height: 100vh; } }
+@media (max-width: 920px) { .hero { padding-top: 72px; } .hero > .section { padding-bottom: 0; } }
+
+.section-title {
+  font-size: clamp(36px, 5vw, 72px);
+  line-height: 1;
+  margin-top: 16px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* One dark band per page, at its midpoint. Components style from the custom
+   properties, so swapping them inverts everything inside. Screen only: printed,
+   it would be pale text on white paper. */
+@media screen {
+  .night {
+    --bg: oklch(0.20 0.014 50);
+    --bg-deep: oklch(0.24 0.018 50);
+    --ink: oklch(0.95 0.018 82);
+    --ink-soft: oklch(0.82 0.02 80);
+    --ink-faint: oklch(0.72 0.02 80);
+    --rule: oklch(0.42 0.02 60);
+    --rule-soft: oklch(0.34 0.02 60);
+    --vermillion: oklch(0.70 0.16 32);
+    background: var(--bg);
+    color: var(--ink);
+  }
+}
+
+/* The home headline's illuminated initial. ::first-letter keeps the word whole
+   for screen readers. */
+.illum { display: flow-root; }
+.illum::first-letter {
+  float: left;
+  font-weight: 500;
+  font-size: 1.62em;
+  line-height: 0.86;
+  padding: 0.06em 0.12em 0.1em;
+  margin: 0.06em 0.06em 0 0;
+  color: var(--bg);
+  background: var(--vermillion-deep);
+  border: 3px double var(--gilt);
+}
+@media (max-width: 640px) { .illum::first-letter { font-size: 1.5em; } }
+
+/* EB Garamond swaps u for v in text marked as Latin ("Svstinendi"). */
+:lang(la) { font-feature-settings: "locl" 0; }
 
 /* Buttons — in the components layer so Tailwind utilities such as `hidden`
    still win over `display: inline-flex`. */
@@ -197,19 +256,6 @@ body::after {
   .btn-ghost:hover { background: color-mix(in oklch, var(--ink) 8%, transparent); color: var(--ink); transform: translateY(-1px); }
 }
 
-/* Drop cap */
-.dropcap { display: flow-root; }  /* contain the float when the text is short */
-.dropcap::first-letter {
-  font-family: var(--font-serif);
-  font-weight: 700;
-  float: left;
-  font-size: 5.2em;
-  line-height: 0.82;
-  padding: 0.08em 0.1em 0 0;
-  color: var(--vermillion);
-  font-style: italic;
-}
-
 /* Link underline */
 .link-ink {
   color: var(--ink);
@@ -220,8 +266,8 @@ body::after {
 }
 @media (hover: hover) { .link-ink:hover { color: var(--vermillion); border-color: var(--vermillion); } }
 
-/* Illuminated hover: reveals a red leader line */
-.reveal-row { position: relative; }
+/* Numbered row; on hover it reveals a red leader line */
+.reveal-row { position: relative; display: grid; grid-template-columns: 60px 1fr; gap: 24px; align-items: start; padding: 28px 0 28px 40px; transition: padding 0.35s; }
 .reveal-row::before {
   content: '';
   position: absolute;
@@ -230,7 +276,11 @@ body::after {
   background: var(--vermillion);
   transition: width 0.45s cubic-bezier(.2,.8,.2,1);
 }
-@media (hover: hover) { .reveal-row:hover::before { width: 24px; } }
+@media (hover: hover) {
+  .reveal-row:hover::before { width: 24px; }
+  .reveal-row:hover { padding-left: 56px; }
+}
+@media (max-width: 640px) { .reveal-row { grid-template-columns: 28px 1fr; gap: 12px; padding: 22px 0; } }
 
 /* Blinking cursor */
 .cursor {
@@ -451,11 +501,13 @@ main:focus, h1[tabindex="-1"]:focus { outline: none; }
   .footer-grid,
   .folio-body,
   .psi-grid,
+  .case-detail,
   .epistles-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .case-detail { gap: 20px !important; }
 
-  .rule-row { grid-template-columns: 60px 1fr !important; gap: 16px 24px !important; }
-  .rule-row > :nth-child(3),
-  .rule-row > :nth-child(4) { grid-column: 1 / -1; }
+  /* The sigil and terminal sat between the offer and the first client on a
+     phone. Both are decoration, and the logo is already in the nav. */
+  .hero-ornament, .ticker { display: none !important; }
 
   .cta-side { border-left: none !important; border-top: 1px solid var(--rule) !important; }
   .disc-btn { border-right: none !important; }
@@ -475,10 +527,6 @@ main:focus, h1[tabindex="-1"]:focus { outline: none; }
    change has to re-cut which edges are drawn or stray rules appear at the
    container edge. */
 @media (max-width: 1080px) {
-  .sourcing-4 { grid-template-columns: 1fr 1fr !important; }
-  .sourcing-4 > *:nth-child(2n) { border-right: none !important; }
-  .sourcing-4 > *:nth-child(-n + 2) { border-bottom: 1px solid var(--rule); }
-
   .sourcing-3 { grid-template-columns: 1fr 1fr !important; }
 
   .terms-grid { grid-template-columns: 1fr 1fr !important; }
@@ -487,29 +535,21 @@ main:focus, h1[tabindex="-1"]:focus { outline: none; }
 }
 @media (max-width: 920px) {
   .sourcing-hero-grid,
-  .lines-grid,
-  .dual-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .lines-grid { grid-template-columns: minmax(0, 1fr) !important; }
   .lines-cell { border-right: none !important; }
   .lines-grid > *:first-child { border-bottom: 1px solid var(--rule); }
-  .dual-side { border-left: none !important; border-top: 1px solid var(--rule) !important; }
 }
 @media (max-width: 680px) {
-  .sourcing-4,
   .sourcing-3,
   .terms-grid,
   .handled-grid,
   .form-grid { grid-template-columns: minmax(0, 1fr) !important; }
 
-  .sourcing-4 > *,
   .sourcing-3 > *,
   .terms-grid > * { border-right: none !important; border-bottom: 1px solid var(--rule); }
   .sourcing-3 { border-left: none !important; }
-  .sourcing-4 > *:last-child,
   .terms-grid > *:last-child { border-bottom: none; }
 }
-
-/* "The Rite" reuses the four-column .rule-row from the home page's Process
-   section; its 920px collapse is defined with the other monastic grids above. */
 
 @media (max-width: 1024px) {
   .legal-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 48px !important; }
@@ -529,10 +569,26 @@ main:focus, h1[tabindex="-1"]:focus { outline: none; }
    Cosmo policy to 423px on a 390px phone. */
 .legal-grid p, .legal-grid li, .legal-grid li > span { overflow-wrap: anywhere; min-width: 0; }
 
-/* Process rail: at one column the line and dots cut through the body text. */
-@media (max-width: 920px) {
-  .rule-rail, .rule-dot { display: none !important; }
+/* Heroes with a side card: below this the headline has no room beside it. */
+@media (max-width: 1080px) {
+  .service-hero { grid-template-columns: minmax(0, 1fr) !important; gap: 40px !important; }
 }
+
+/* Pricing: one line per way to buy */
+.tariff-row { display: grid; grid-template-columns: 36px 1fr auto; gap: 12px; align-items: baseline; padding: 18px 0; border-top: 1px solid var(--ink); color: var(--ink); text-decoration: none; transition: color 0.2s; }
+.tariff-row:hover { color: var(--vermillion); }
+
+/* Names set as a signed register */
+.register { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 32px; list-style: none; padding: 0; border-top: 1px solid var(--ink); }
+.register a { display: block; padding: 18px 0; border-bottom: 1px solid var(--rule); font-family: var(--font-serif); font-size: 28px; line-height: 1.1; color: var(--ink); text-decoration: none; transition: color 0.2s, border-color 0.2s; }
+.register a:hover { color: var(--vermillion); border-color: var(--vermillion); }
+@media (max-width: 920px) {
+  .register { grid-template-columns: 1fr 1fr; gap: 0 20px; }
+  .register a { font-size: 21px; padding: 14px 0; }
+}
+
+.role-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 12px 48px; padding: 26px 0; border-bottom: 1px solid var(--rule-soft); }
+@media (max-width: 760px) { .role-row { grid-template-columns: minmax(0, 1fr); } }
 
 /* Services: every panel stays in the DOM (for crawlers and screen readers);
    only the active one is shown. On desktop the panels share column 2; at one
@@ -554,6 +610,11 @@ main:focus, h1[tabindex="-1"]:focus { outline: none; }
   .nav, .skip-link, .cookie-notice { display: none !important; }
   body::before, body::after { display: none !important; }
   .ticker-track, .sigil-astro { animation: none !important; }
+  /* Paper has no buttons to open these. index.html repeats the rules for
+     visitors without JavaScript. */
+  .collapsible { visibility: visible !important; grid-template-rows: 1fr !important; }
+  .disciplines-grid { display: block !important; }
+  .disc-panel[hidden] { display: block !important; }
 }
 
 /* Reduced motion */

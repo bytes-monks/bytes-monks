@@ -61,7 +61,7 @@ export default function LegalLayout({ title, subtitle, lastUpdated, sections }: 
 
       <main id="main" tabIndex={-1}>
       {/* Hero */}
-      <section className="section" style={{ paddingTop: 160, paddingBottom: 60, position: 'relative', zIndex: 3 }}>
+      <section className="section page-hero">
         <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 36, flexWrap: 'wrap' }}>
           <span className="eyebrow">{subtitle} · The Covenants</span>
           <span style={{ flex: 1, minWidth: 40, height: 1, background: 'var(--rule-soft)' }} />

@@ -3,8 +3,8 @@ import { ChevronDown } from 'lucide-react';
 import { Reveal } from './monastic';
 import { leadSource, track } from '../lib/track';
 
-/** Section header used by both sourcing pages: numbered eyebrow, a handwritten
- *  display line with one accented phrase, and an optional single-line sub. */
+/** Section header used across the site: a monastic eyebrow, a plain heading
+ *  that names the section, with one accented phrase, and an optional sub. */
 export function SectionHead({
   eyebrow, plain, accent, sub,
 }: { eyebrow: string; plain: string; accent: string; sub?: string }) {
@@ -12,8 +12,8 @@ export function SectionHead({
     <Reveal>
       <div style={{ marginBottom: 48 }}>
         <span className="eyebrow">{eyebrow}</span>
-        <h2 className="hand" style={{ fontSize: 'clamp(40px, 5.6vw, 82px)', lineHeight: 1.14, marginTop: 16, fontWeight: 600, letterSpacing: '-0.005em' }}>
-          {plain} <span style={{ color: 'var(--vermillion)' }}>{accent}</span>
+        <h2 className="serif section-title">
+          {plain} <span className="italic" style={{ color: 'var(--vermillion)' }}>{accent}</span>
         </h2>
         {sub && (
           <p className="serif italic" style={{ fontSize: 20, color: 'var(--ink-soft)', marginTop: 16, maxWidth: 620, lineHeight: 1.5 }}>
@@ -50,6 +50,7 @@ export function FaqRow({ item, id }: { item: { q: string; a: string }; id: strin
       </h3>
       <div
         id={id}
+        className="collapsible"
         style={{
           display: 'grid',
           gridTemplateRows: open ? '1fr' : '0fr',
@@ -83,12 +84,26 @@ const FIELD_HINTS: Record<string, { autoComplete?: string; inputMode?: React.HTM
   years: { inputMode: 'numeric' },
 };
 
+/**
+ * What the visitor has typed so far, by field id. The forms unmount when a tab
+ * or a page changes, which used to erase a half-written enquiry. In memory only:
+ * nothing is stored on the device, and it is empty at hydration.
+ */
+export const drafts: Record<string, string> = {};
+
+/** After a sent form, "Send another" starts with who they are and nothing else. */
+export function clearDrafts() {
+  for (const id of Object.keys(drafts)) if (!['name', 'email', 'company'].includes(id)) delete drafts[id];
+}
+
 export function Field({
   id, label, placeholder, type = 'text', required = false, options, textarea = false, disabled,
 }: {
   id: string; label: string; placeholder?: string; type?: string; required?: boolean;
   options?: string[]; textarea?: boolean; disabled: boolean;
 }) {
+  const draft = drafts[id] ?? '';
+  const keep = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => { drafts[id] = e.target.value; };
   return (
     <div>
       <label htmlFor={id} className="mono" style={labelStyle}>
@@ -96,14 +111,14 @@ export function Field({
         {required && <span aria-hidden style={{ color: 'var(--vermillion)' }}> *</span>}
       </label>
       {options ? (
-        <select id={id} name={id} required={required} disabled={disabled} defaultValue="" className="ms-input">
+        <select id={id} name={id} required={required} disabled={disabled} defaultValue={options.includes(draft) ? draft : ''} onChange={keep} className="ms-input">
           <option value="" disabled>Select one</option>
           {options.map((o) => <option key={o} value={o}>{o}</option>)}
         </select>
       ) : textarea ? (
-        <textarea id={id} name={id} rows={3} required={required} disabled={disabled} placeholder={placeholder} className="ms-input" style={{ resize: 'vertical', fontStyle: 'normal', fontSize: 18, lineHeight: 1.6 }} />
+        <textarea id={id} name={id} rows={3} defaultValue={draft} onChange={keep} required={required} disabled={disabled} placeholder={placeholder} className="ms-input" style={{ resize: 'vertical', fontStyle: 'normal', fontSize: 18, lineHeight: 1.6 }} />
       ) : (
-        <input id={id} name={id} type={type} required={required} disabled={disabled} placeholder={placeholder} className="ms-input" {...FIELD_HINTS[id]} />
+        <input id={id} name={id} type={type} defaultValue={draft} onChange={keep} required={required} disabled={disabled} placeholder={placeholder} className="ms-input" {...FIELD_HINTS[id]} />
       )}
     </div>
   );
@@ -169,6 +184,7 @@ export function useFormSubmit(formType: string) {
         signal: controller.signal,
       });
       if (!res.ok) throw new Error('Request failed');
+      clearDrafts();
       setStatus('success');
       track('generate_lead', { form_type: formType });
     } catch {
@@ -206,7 +222,7 @@ export function SuccessPanel({
       style={{ border: '1px solid var(--sage)', padding: '56px 40px', textAlign: 'center', background: 'var(--bg)' }}
     >
       <div className="seal" aria-hidden style={{ margin: '0 auto 24px' }}>✓</div>
-      <h3 className="hand" style={{ fontSize: 34, color: 'var(--ink)', marginBottom: 12 }}>{heading}</h3>
+      <h3 className="serif italic" style={{ fontSize: 30, color: 'var(--ink)', marginBottom: 12 }}>{heading}</h3>
       <p className="serif" style={{ fontSize: 18, color: 'var(--ink-soft)', lineHeight: 1.5, maxWidth: 460, margin: '0 auto' }}>{body}</p>
       <button type="button" className="btn btn-ghost" style={{ marginTop: 28 }} onClick={onReset}>Send another</button>
     </div>

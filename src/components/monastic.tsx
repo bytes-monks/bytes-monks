@@ -119,3 +119,39 @@ export function Reveal({
     </Tag>
   );
 }
+
+export interface Step { num: string; title: string; en: string; body: string; practice?: string }
+
+/** Numbered steps: plain English as the heading, the Latin as its caption.
+ *  `min` is the narrowest a column may get before the grid drops one. */
+export function Steps({ steps, min = 220 }: { steps: Step[]; min?: number }) {
+  return (
+    <ol style={{ display: 'grid', gridTemplateColumns: `repeat(auto-fit, minmax(min(${min}px, 100%), 1fr))`, gap: '36px 32px', listStyle: 'none', padding: '28px 0 0', borderTop: '1px solid var(--ink)' }}>
+      {steps.map((s) => (
+        <li key={s.num}>
+          <span className="mono" style={{ display: 'block', fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--vermillion)', marginBottom: 8 }}>{s.num}. <span lang="la">{s.title}</span></span>
+          <h3 className="serif" style={{ fontSize: 28, lineHeight: 1.1, fontWeight: 500, color: 'var(--ink)', marginBottom: 10 }}>{s.en}</h3>
+          <p className="serif" style={{ fontSize: 18, lineHeight: 1.5, color: 'var(--ink-soft)' }}>{s.body}</p>
+          {s.practice && <p className="mono" style={{ fontSize: 12, lineHeight: 1.6, color: 'var(--ink-faint)', marginTop: 12 }}>{s.practice}</p>}
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/** Numbered promises with a line of explanation each. */
+export function NumberedRows({ items }: { items: { t: string; d: string }[] }) {
+  return (
+    <div>
+      {items.map((v, i) => (
+        <div key={v.t} className="reveal-row" style={{ borderBottom: i < items.length - 1 ? '1px solid var(--rule-soft)' : 'none' }}>
+          <div className="mono" aria-hidden style={{ fontSize: 12, letterSpacing: '0.1em', color: 'var(--vermillion)', paddingTop: 8 }}>{String(i + 1).padStart(2, '0')}</div>
+          <div>
+            <h3 className="serif" style={{ fontSize: 26, lineHeight: 1.2, color: 'var(--ink)', marginBottom: 8, fontWeight: 500 }}>{v.t}</h3>
+            <p className="sans" style={{ fontSize: 15, color: 'var(--ink-soft)', lineHeight: 1.6 }}>{v.d}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}

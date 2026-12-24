@@ -117,6 +117,7 @@ function JobDetails({ job, open, id }: { job: JobOffer; open: boolean; id: strin
   return (
     <div
       id={id}
+      className="collapsible"
       style={{
         display: 'grid',
         gridTemplateRows: open ? '1fr' : '0fr',
@@ -172,7 +173,7 @@ export default function Hiring() {
 
       <main id="main" tabIndex={-1}>
       {/* Hero */}
-      <section className="section" style={{ paddingTop: 160, paddingBottom: 40 }}>
+      <section className="section page-hero">
         <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 36, flexWrap: 'wrap' }}>
           <span className="eyebrow" style={{ color: 'var(--sage)' }}>
             <span style={{ width: 6, height: 6, background: 'var(--sage)', borderRadius: '50%', display: 'inline-block', marginRight: 6 }} />
@@ -215,7 +216,7 @@ export default function Hiring() {
       </section>
 
       {/* Job listings */}
-      <section id="positions" className="section" style={{ paddingTop: 80, paddingBottom: 80 }}>
+      <section id="positions" className="section">
         <div style={{ marginBottom: 48, display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 24, flexWrap: 'wrap' }}>
           <div>
             <span className="eyebrow">Open Positions</span>
