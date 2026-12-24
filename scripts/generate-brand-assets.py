@@ -207,11 +207,25 @@ def icon(size: int, scale: float = 0.72) -> Image.Image:
     return img
 
 
+SERVICE_CARDS = (
+    ("ai-development", "Ars Intelligentia · AI", "AI that", "answers.",
+     "LLM agents, chatbots, integrations and automation, built and run in production.", "Ora et codica"),
+    ("custom-software-development", "Ars Fabricandi · Software", "Software,", "built.",
+     "Web apps, SaaS platforms, APIs and mobile apps. The smallest useful version first.", "Ora et codica"),
+    ("data-engineering", "Ars Datarum · Data", "Data you can", "read.",
+     "Pipelines, warehouses, vector search and analytics.", "Ora et codica"),
+    ("devops-cloud", "Ars Sustinendi · Cloud", "Cloud, kept", "running.",
+     "Cloud migration, Kubernetes, CI/CD, monitoring and managed hosting.", "Ora et codica"),
+    ("pricing", "The Tariff · Pricing", "What it", "costs.",
+     "Projects by quote. Managed hosting and engineering hours by the month.", "Ora et codica"),
+)
+
+
 def main() -> None:
     card(1200, 630,
-         "Ordo Bytorum · Est. MMXXI",
+         "Software & AI · Tunis",
          "Bytes", "Monks",
-         "Scalable software, intelligent AI systems, and the vetted engineers who build them.",
+         "Web apps, AI agents, data pipelines and managed cloud. We build it, then keep it running.",
          "bytesmonks.com", "Ora et codica").save(PUBLIC / "og-image.png", optimize=True)
 
     card(1200, 630,
@@ -226,12 +240,18 @@ def main() -> None:
          "We find the supplier, check the goods, and handle the freight out of China.",
          "bytesmonks.com/product-sourcing", "Quaere et proba").save(PUBLIC / "og-product-sourcing.png", optimize=True)
 
+    # One per service page and one for pricing. No prices here: a shared preview is
+    # cached for months, and src/data/pricing.ts would move without it.
+    for slug, eyebrow, line1, accent, sub, motto in SERVICE_CARDS:
+        path = "pricing" if slug == "pricing" else f"services/{slug}"
+        card(1200, 630, eyebrow, line1, accent, sub, f"bytesmonks.com/{path}", motto).save(PUBLIC / f"og-{slug}.png", optimize=True)
+
     icon(180).save(PUBLIC / "apple-touch-icon.png", optimize=True)
     icon(192).save(PUBLIC / "icon-192.png", optimize=True)
     icon(512).save(PUBLIC / "icon-512.png", optimize=True)
     icon(512, scale=0.52).save(PUBLIC / "icon-maskable-512.png", optimize=True)
 
-    for name in ("og-image.png", "og-talent-sourcing.png", "og-product-sourcing.png", "apple-touch-icon.png", "icon-192.png",
+    for name in ("og-image.png", "og-talent-sourcing.png", "og-product-sourcing.png", *(f"og-{c[0]}.png" for c in SERVICE_CARDS), "apple-touch-icon.png", "icon-192.png",
                  "icon-512.png", "icon-maskable-512.png"):
         p = PUBLIC / name
         print(f"[brand] {name:24} {Image.open(p).size} {p.stat().st_size / 1024:.1f} KB")

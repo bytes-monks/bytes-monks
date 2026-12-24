@@ -50,7 +50,7 @@ export interface RouteMeta {
 export const ROUTES: RouteMeta[] = [
   {
     path: '/',
-    sources: ['src/App.tsx', 'src/components/Hero.tsx', 'src/components/Portfolio.tsx', 'src/data/caseStudies.ts', 'src/data/services.ts'],
+    sources: ['src/App.tsx', 'src/components/Hero.tsx', 'src/components/Portfolio.tsx', 'src/components/About.tsx', 'src/data/caseStudies.ts', 'src/data/services.ts', 'src/data/testimonials.ts'],
     title: 'Software & AI Development Company in Tunis | Bytes Monks',
     description:
       'Software and AI development from Tunis: web apps, AI agents, data pipelines and managed cloud. We also source engineers, and goods from China.',
@@ -67,6 +67,9 @@ export const ROUTES: RouteMeta[] = [
     title: s.title,
     description: s.description,
     keywords: s.keywords,
+    // Drawn by scripts/generate-brand-assets.py
+    image: `${SITE_URL}/og-${s.path.split('/').pop()}.png`,
+    imageAlt: `Bytes Monks: ${s.subtitle}`,
     ogType: 'website',
     breadcrumb: [
       { name: 'Home', path: '/' },
@@ -85,7 +88,7 @@ export const ROUTES: RouteMeta[] = [
     keywords:
       'tech talent sourcing, IT recruitment agency, hire AI engineers, hire software developers, staff augmentation, dedicated development team, vetted engineers, technical recruiting, nearshore engineering talent',
     image: `${SITE_URL}/og-talent-sourcing.png`,
-    imageAlt: 'Bytes Monks talent sourcing — we find the hands',
+    imageAlt: 'Bytes Monks talent sourcing: we find the hands',
     ogType: 'website',
     breadcrumb: [
       { name: 'Home', path: '/' },
@@ -117,9 +120,11 @@ export const ROUTES: RouteMeta[] = [
     path: '/pricing',
     entry: 'src/pages/Pricing.tsx',
     sources: ['src/data/pricing.ts', 'src/data/pricingFaqs.ts'],
+    image: `${SITE_URL}/og-pricing.png`,
+    imageAlt: 'Bytes Monks pricing',
     title: 'Managed Hosting & Engineering Retainer Pricing | Bytes Monks',
     description:
-      'Prices for managed hosting plans and monthly engineering retainers. Talent and product sourcing are quoted per brief.',
+      'Prices for managed hosting plans and monthly engineering retainers. Software projects are quoted before they start; sourcing is quoted per brief.',
     keywords:
       'software development pricing, engineering retainer, managed platform plans, SaaS pricing, development agency rates',
     ogType: 'website',
