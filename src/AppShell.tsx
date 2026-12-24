@@ -45,6 +45,11 @@ function RouteChange() {
     // Within one page the browser handles Back, Forward and plain #anchors.
     if (navigation === 'POP' && !initial && samePage) return cleanup;
 
+    // On a reload or a return from another site the browser restores the scroll
+    // position; jumping to the hash again threw the reader back to the form.
+    const load = performance.getEntriesByType?.('navigation')[0] as PerformanceNavigationTiming | undefined;
+    if (initial && (load?.type === 'reload' || load?.type === 'back_forward')) return cleanup;
+
     if (hash && goBackTo === undefined) {
       const id = hash.slice(1);
       timer = setTimeout(() => {
