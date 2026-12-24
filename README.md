@@ -80,10 +80,14 @@ npm run check
 LAZY_DELAY_MS=300 npm run check   # simulate slow route chunks
 ```
 
+`check` runs two scripts. `check-leads.mjs` clicks through the built pages in jsdom:
+the chosen plan and billing reach the lead, a half-written form survives a tab
+switch, and the phone menu closes on a repeated tap. `check-hydration.mjs` is below.
+
 A hydration mismatch makes React throw the prerendered DOM away and re-render on
 the client — the whole benefit disappears silently. This script
 hydrates every generated page in jsdom with React in development mode and fails
-on any recoverable error or blank flash. CI runs it on every pull request and
+on any recoverable error or blank flash. CI runs both on every pull request and
 before every deploy.
 
 ## Regenerating assets
@@ -100,13 +104,16 @@ python3 scripts/optimize-images.py         # re-encode rasters to their render s
 `src/index.css` holds the whole palette as CSS custom properties on `:root`. Components
 style themselves inline from those variables; Tailwind is present but barely used.
 
+Headings: every h2 and h3 says in plain English what it heads. The Latin or
+monastic name goes in the eyebrow above it or the caption below it, never alone.
+
 Copy voice: the monastic frame stays (Latin discipline names, roman numerals,
 "the Order", the wax seal), but the prose is plain and short — no paragraph over
 two sentences, no sentence much over 18 words, no self-praise adjectives. If a
 new string reads like a brochure, it is wrong.
 
 Typography: EB Garamond (`.serif`), Inter (`.sans`), JetBrains Mono (`.mono`), and
-Caveat (`.hand`). `.hand` is a **marginalia layer** — display lines and asides only.
+Caveat (`.hand`). `.hand` is a **marginalia layer** — asides only, never a heading.
 Its guardrails are in the comment above the rule: minimum 18px, weight 600 below
 24px, ~90 characters per run, and never for body copy, form labels, prices, or
 legal text. All four faces are self-hosted latin subsets in

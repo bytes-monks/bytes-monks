@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build && vite build --ssr src/entry-server.tsx --outDir .ssr && node scripts/prerender.mjs",
-    "check": "node scripts/check-hydration.mjs",
+    "check": "node scripts/check-hydration.mjs && node scripts/check-leads.mjs",
     "preview": "vite preview",
     "build:spa": "tsc && vite build"
   },
