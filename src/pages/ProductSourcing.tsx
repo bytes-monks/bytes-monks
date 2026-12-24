@@ -4,37 +4,13 @@ import { Boxes, ClipboardCheck, Factory, Ship } from 'lucide-react';
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
 import Seo from '../components/Seo';
-import { Ornament, Reveal } from '../components/monastic';
+import { NumberedRows, Ornament, Reveal, Steps } from '../components/monastic';
 import { Field, FaqRow, SectionHead, SuccessPanel, useFormSubmit, FormError, FORM_ENDPOINT, MoreDetails } from '../components/sourcingUi';
 import {
-  assay, categories, faqs, handled, passage, proof, refusals, theBalance, tradeModels,
+  assay, categories, faqs, handled, passage, refusals, theBalance, tradeModels,
 } from '../data/productSourcing';
 
 type Door = 'quote' | 'inspection';
-
-// ─── Numbered trust rows, shared by The Assay and The Refusals ───────────────
-
-function NumberedRows({ items }: { items: { t: string; d: string }[] }) {
-  return (
-    <div>
-      {items.map((v, i) => (
-        <div
-          key={v.t}
-          className="reveal-row"
-          style={{ display: 'grid', gridTemplateColumns: '60px 1fr', alignItems: 'start', gap: 24, padding: '28px 0 28px 40px', borderBottom: i < items.length - 1 ? '1px solid var(--rule-soft)' : 'none', position: 'relative', transition: 'padding 0.35s' }}
-          onMouseEnter={(e) => (e.currentTarget.style.paddingLeft = '56px')}
-          onMouseLeave={(e) => (e.currentTarget.style.paddingLeft = '40px')}
-        >
-          <div className="mono" style={{ fontSize: 12, letterSpacing: '0.1em', color: 'var(--vermillion)', paddingTop: 8 }}>{String(i + 1).padStart(2, '0')}</div>
-          <div>
-            <h3 className="serif" style={{ fontSize: 26, lineHeight: 1.2, color: 'var(--ink)', marginBottom: 8, fontWeight: 500 }}>{v.t}</h3>
-            <p className="sans" style={{ fontSize: 15, color: 'var(--ink-soft)', lineHeight: 1.6 }}>{v.d}</p>
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
 
 // ─── The two doors ────────────────────────────────────────────────────────────
 
@@ -47,6 +23,7 @@ function BriefForms({ door, setDoor }: { door: Door; setDoor: (d: Door) => void 
     <button
       key={key}
       onClick={() => setDoor(key)}
+      disabled={disabled}
       aria-pressed={door === key}
       className="mono"
       style={{
@@ -92,7 +69,7 @@ function BriefForms({ door, setDoor }: { door: Door; setDoor: (d: Door) => void 
             <Field id="product" label="Product you want sourced" placeholder="A link or a description" required disabled={disabled} />
             <Field id="quantity" label="Quantity" placeholder="500 pieces, or your best guess" disabled={disabled} />
             <MoreDetails>
-            <Field id="family" label="Product category" disabled={disabled} options={[...categories.map((c) => `${c.name} — ${c.subtitle}`), 'Not sure yet']} />
+            <Field id="family" label="Product category" disabled={disabled} options={[...categories.map((c) => c.subtitle), 'Not sure yet']} />
             <Field id="targetPrice" label="Target price per piece, delivered" placeholder="Per piece, or “tell us the market”" disabled={disabled} />
             <Field id="branding" label="Branding" disabled={disabled} options={['Plain, unbranded', 'Our logo on the product', 'Our own packaging', 'Full private label']} />
             <Field id="destination" label="Delivery city and country" placeholder="City and country" disabled={disabled} />
@@ -106,8 +83,8 @@ function BriefForms({ door, setDoor }: { door: Door; setDoor: (d: Door) => void 
             <Field id="supplier" label="Supplier name and city" placeholder="Factory or trading company" required disabled={disabled} />
             <Field id="product" label="What they are making for you" placeholder="Product and quantity" required disabled={disabled} />
             <Field id="orderValue" label="Order value, roughly" placeholder="So we can size the inspection" disabled={disabled} />
-            <Field id="timing" label="When it ships" placeholder="A date, if you have one" disabled={disabled} />
-            <Field id="spec" label="Link to your spec or PO" placeholder="Anything the goods must match" disabled={disabled} />
+            <Field id="shipDate" label="When it ships" placeholder="A date, if you have one" disabled={disabled} />
+            <Field id="specOrPo" label="Link to your spec or PO" placeholder="Anything the goods must match" disabled={disabled} />
           </>
         )}
 
@@ -148,7 +125,7 @@ export default function ProductSourcing() {
 
       <main id="main" tabIndex={-1}>
         {/* ── Hero ─────────────────────────────────────────────────────────── */}
-        <section className="section" style={{ paddingTop: 160, paddingBottom: 40 }}>
+        <section className="section page-hero">
           <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 40, flexWrap: 'wrap' }}>
             <span className="eyebrow">Ars Mercatoria · Product Sourcing from China</span>
             <span style={{ flex: 1, minWidth: 40, height: 1, background: 'var(--rule-soft)' }} />
@@ -159,9 +136,9 @@ export default function ProductSourcing() {
 
           <div className="sourcing-hero-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 340px', gap: 56, alignItems: 'center' }}>
             <div>
-              <h1 className="hand" style={{ fontSize: 'clamp(46px, 7.4vw, 108px)', lineHeight: 1.06, fontWeight: 600, letterSpacing: '-0.01em' }}>
+              <h1 className="serif" style={{ fontSize: 'clamp(44px, 6.6vw, 92px)', lineHeight: 0.98, fontWeight: 500, letterSpacing: '-0.02em' }}>
                 <span className="h1-kicker">China product sourcing &amp; import agent</span>{' '}
-                We go and see the <span style={{ color: 'var(--vermillion)' }}>factory floor</span>.
+                We go and see the <span className="italic" style={{ color: 'var(--vermillion)' }}>factory floor</span>.
               </h1>
               <p className="serif italic" style={{ fontSize: 23, color: 'var(--ink-soft)', maxWidth: 620, lineHeight: 1.5, margin: '26px 0 10px' }}>
                 Product sourcing from China, for buyers in the EU and Tunisia.
@@ -200,25 +177,12 @@ export default function ProductSourcing() {
           </div>
         </section>
 
-        {/* ── Proof band ───────────────────────────────────────────────────── */}
-        <section className="section" style={{ paddingTop: 40, paddingBottom: 40 }}>
-          <div className="sourcing-4" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', borderTop: '1px solid var(--ink)', borderBottom: '1px solid var(--ink)' }}>
-            {proof.map((p, i) => (
-              <div key={p.k} style={{ padding: '28px 26px', borderRight: i < proof.length - 1 ? '1px solid var(--rule)' : 'none' }}>
-                <div className="serif italic" style={{ fontSize: 28, color: 'var(--vermillion)', lineHeight: 1 }}>{p.k}</div>
-                <div className="serif" style={{ fontSize: 20, fontWeight: 500, color: 'var(--ink)', marginTop: 12, lineHeight: 1.25 }}>{p.t}</div>
-                <p className="sans" style={{ fontSize: 13.5, color: 'var(--ink-soft)', lineHeight: 1.6, marginTop: 8 }}>{p.d}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
         {/* ── I. What we source ────────────────────────────────────────────── */}
-        <section id="categories" className="section" style={{ paddingTop: 100 }}>
+        <section id="categories" className="section">
           <SectionHead
             eyebrow="I. What we source"
-            plain="Six families,"
-            accent="one standard."
+            plain="Six kinds of goods"
+            accent="we source"
             sub="We buy things that ship in boxes and survive the journey."
           />
           <div className="sourcing-3" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', borderTop: '1px solid var(--ink)', borderLeft: '1px solid var(--rule)' }}>
@@ -228,8 +192,8 @@ export default function ProductSourcing() {
                   <span className="serif italic" style={{ fontSize: 30, color: 'var(--vermillion)', lineHeight: 1 }}>{c.num}</span>
                   <span className="serif" aria-hidden style={{ fontSize: 22, color: 'var(--ink-trace)' }}>{c.sigil}</span>
                 </div>
-                <h3 className="serif" style={{ fontSize: 25, fontWeight: 500, color: 'var(--ink)', marginTop: 14, lineHeight: 1.15 }}>{c.name}</h3>
-                <div className="mono" style={{ fontSize: 12.5, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginTop: 8 }}>{c.subtitle}</div>
+                <h3 className="serif" style={{ fontSize: 25, fontWeight: 500, color: 'var(--ink)', marginTop: 14, lineHeight: 1.15 }}>{c.subtitle}</h3>
+                <div lang="la" className="mono" style={{ fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginTop: 8 }}>{c.name}</div>
                 <p className="sans" style={{ fontSize: 14, color: 'var(--ink-soft)', lineHeight: 1.6, marginTop: 14 }}>{c.gloss}</p>
               </div>
             ))}
@@ -240,49 +204,26 @@ export default function ProductSourcing() {
         </section>
 
         {/* ── II. The Passage ──────────────────────────────────────────────── */}
-        <section id="passage" className="section" style={{ paddingTop: 130 }}>
+        <section id="passage" className="section">
           <SectionHead
             eyebrow="II. The Passage"
-            plain="Six steps,"
-            accent="none skipped."
-            sub="The same passage for one carton or one container."
+            plain="From spec to delivery,"
+            accent="in six steps"
+            sub="The same for one carton or one container."
           />
-          <div style={{ position: 'relative' }}>
-            <div className="rule-rail" aria-hidden style={{ position: 'absolute', left: 78, top: 0, bottom: 0, width: 1, background: 'var(--rule)' }} />
-            {passage.map((r, i) => (
-              <Reveal key={r.num} delay={i * 80}>
-                <div className="rule-row" style={{ display: 'grid', gridTemplateColumns: '80px minmax(0, 1fr) minmax(0, 1.4fr) 240px', gap: 40, alignItems: 'start', padding: '44px 0', borderBottom: i < passage.length - 1 ? '1px solid var(--rule-soft)' : 'none', position: 'relative' }}>
-                  <div style={{ position: 'relative' }}>
-                    <div className="rule-dot" aria-hidden style={{ width: 24, height: 24, borderRadius: '50%', background: 'var(--bg)', border: '2px solid var(--vermillion)', position: 'absolute', left: 67, top: 10, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                      <div style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--vermillion)' }} />
-                    </div>
-                    <div className="serif italic" style={{ fontSize: 44, color: 'var(--vermillion)', lineHeight: 1, fontWeight: 500 }}>{r.num}</div>
-                  </div>
-                  <div>
-                    <h3 className="serif" style={{ fontSize: 36, lineHeight: 1, fontWeight: 500, color: 'var(--ink)', marginBottom: 8 }}>{r.title}</h3>
-                    <div className="mono" style={{ fontSize: 12, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--ink-faint)' }}>— {r.en}</div>
-                  </div>
-                  <p className="serif" style={{ fontSize: 19, lineHeight: 1.55, color: 'var(--ink-soft)' }}>{r.body}</p>
-                  <div style={{ padding: '14px 18px', borderLeft: '2px solid var(--vermillion)', background: 'color-mix(in oklch, var(--bg-deep) 30%, transparent)' }}>
-                    <div className="mono" style={{ fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginBottom: 8 }}>In practice</div>
-                    <div className="sans" style={{ fontSize: 13, color: 'var(--ink)', lineHeight: 1.5 }}>{r.practice}</div>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+          <Reveal><Steps steps={passage} min={320} /></Reveal>
         </section>
 
         {/* ── III. The Assay ───────────────────────────────────────────────── */}
-        <section id="assay" className="section" style={{ paddingTop: 130, paddingBottom: 100, background: 'color-mix(in oklch, var(--bg-deep) 50%, var(--bg))', maxWidth: 'unset' }}>
-          <div style={{ maxWidth: 1224, margin: '0 auto' }}>
+        <section id="assay" className="section full-bleed night">
+          <div>
             <div className="vows-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1.5fr', gap: 80, alignItems: 'start' }}>
               {/* Sticky on the grid item itself, so it has the whole row to travel. */}
               <Reveal style={{ position: 'sticky', top: 120 }}>
                 <div>
                   <span className="eyebrow">III. The Assay</span>
-                  <h2 className="hand" style={{ fontSize: 'clamp(38px, 4.6vw, 68px)', lineHeight: 1.14, marginTop: 16, fontWeight: 600 }}>
-                    Nothing ships <span style={{ color: 'var(--vermillion)' }}>unseen</span>.
+                  <h2 className="serif section-title">
+                    How we <span className="italic" style={{ color: 'var(--vermillion)' }}>check quality</span>
                   </h2>
                   <p className="hand" style={{ fontSize: 25, color: 'var(--ink-faint)', marginTop: 20, maxWidth: 340 }}>
                     If we wouldn’t accept the carton, it doesn’t leave China.
@@ -296,22 +237,22 @@ export default function ProductSourcing() {
         </section>
 
         {/* ── IV. The Refusals ─────────────────────────────────────────────── */}
-        <section className="section" style={{ paddingTop: 120 }}>
+        <section className="section">
           <SectionHead
             eyebrow="IV. The Refusals"
             plain="Four things we"
-            accent="turn down."
+            accent="turn down"
             sub="What a house will not do says more than what it will."
           />
           <div style={{ maxWidth: 900 }}><NumberedRows items={refusals} /></div>
         </section>
 
         {/* ── V. What we handle ────────────────────────────────────────────── */}
-        <section className="section" style={{ paddingTop: 120 }}>
+        <section className="section">
           <SectionHead
             eyebrow="V. What we handle"
-            plain="Eight jobs,"
-            accent="one desk."
+            plain="Eight jobs"
+            accent="we take off your desk"
           />
           <ul className="handled-grid" style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0 56px', borderTop: '1px solid var(--ink)' }}>
             {handled.map((h, i) => (
@@ -327,11 +268,11 @@ export default function ProductSourcing() {
         </section>
 
         {/* ── VI. Terms of Engagement ──────────────────────────────────────── */}
-        <section id="terms" className="section" style={{ paddingTop: 130 }}>
+        <section id="terms" className="section">
           <SectionHead
             eyebrow="VI. Terms of Engagement"
             plain="Three ways"
-            accent="to buy."
+            accent="to buy"
             sub="Choose by how much of the import you want to carry yourself."
           />
           <div className="terms-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 0, borderTop: '1px solid var(--ink)', borderBottom: '1px solid var(--ink)' }}>
@@ -347,8 +288,8 @@ export default function ProductSourcing() {
                 <div style={{ display: 'flex', alignItems: 'baseline', gap: 14 }}>
                   <span className="serif italic" style={{ fontSize: 32, color: 'var(--vermillion)', lineHeight: 1 }}>{m.num}</span>
                   <div>
-                    <h3 className="serif" style={{ fontSize: 28, fontWeight: 500, color: 'var(--ink)', lineHeight: 1.1 }}>{m.name}</h3>
-                    <div className="mono" style={{ fontSize: 12.5, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginTop: 7 }}>{m.subtitle}</div>
+                    <h3 className="serif" style={{ fontSize: 28, fontWeight: 500, color: 'var(--ink)', lineHeight: 1.1 }}>{m.subtitle}</h3>
+                    <div lang="la" className="mono" style={{ fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginTop: 7 }}>{m.name}</div>
                   </div>
                 </div>
 
@@ -377,7 +318,7 @@ export default function ProductSourcing() {
         </section>
 
         {/* ── The Balance ──────────────────────────────────────────────────── */}
-        <section className="section" style={{ paddingTop: 110 }}>
+        <section className="section">
           <Reveal>
             <div style={{ border: '1px solid var(--ink)', background: 'color-mix(in oklch, var(--bg-deep) 30%, var(--bg))', position: 'relative', padding: 'clamp(36px, 6vw, 72px)', textAlign: 'center' }}>
               {[{ top: 12, left: 12 }, { top: 12, right: 12 }, { bottom: 12, left: 12 }, { bottom: 12, right: 12 }].map((p, i) => (
@@ -390,8 +331,8 @@ export default function ProductSourcing() {
                 }} />
               ))}
               <span className="eyebrow" style={{ justifyContent: 'center' }}>{theBalance.eyebrow}</span>
-              <h2 className="hand" style={{ fontSize: 'clamp(34px, 4.8vw, 70px)', lineHeight: 1.14, marginTop: 18, fontWeight: 600 }}>
-                {theBalance.plain} <span style={{ color: 'var(--vermillion)' }}>{theBalance.accent}</span>
+              <h2 className="serif section-title">
+                {theBalance.plain} <span className="italic" style={{ color: 'var(--vermillion)' }}>{theBalance.accent}</span>
               </h2>
               <p className="serif" style={{ fontSize: 19, color: 'var(--ink-soft)', lineHeight: 1.6, maxWidth: 720, margin: '22px auto 0' }}>
                 {theBalance.body}
@@ -404,11 +345,11 @@ export default function ProductSourcing() {
         </section>
 
         {/* ── VII. FAQ ─────────────────────────────────────────────────────── */}
-        <section id="faq" className="section" style={{ paddingTop: 120 }}>
+        <section id="faq" className="section">
           <SectionHead
             eyebrow="VII. Questions answered"
-            plain="Asked before, answered"
-            accent="plainly."
+            plain="Buying from China:"
+            accent="common questions"
           />
           <div style={{ borderTop: '1px solid var(--ink)', maxWidth: 1000 }}>
             {faqs.map((f, i) => <FaqRow key={f.q} item={f} id={`ps-faq-${i}`} />)}
@@ -416,11 +357,11 @@ export default function ProductSourcing() {
         </section>
 
         {/* ── VIII. Benediction ────────────────────────────────────────────── */}
-        <section className="section" style={{ paddingTop: 120, paddingBottom: 40 }}>
+        <section className="section">
           <SectionHead
             eyebrow="VIII. Benediction"
             plain="Tell us what you want"
-            accent="made."
+            accent="made"
             sub="One page is enough. Product, quantity, and where it ships."
           />
           {/* The anchors sit on the form itself, so a CTA lands on its fields. */}

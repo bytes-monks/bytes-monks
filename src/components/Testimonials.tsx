@@ -1,51 +1,46 @@
 import { Reveal } from './monastic';
-import { testimonials as epistles } from '../data/testimonials';
+import { SectionHead } from './sourcingUi';
+import { patrons, testimonials as epistles } from '../data/testimonials';
 
+/** The quotes and the names together, straight after the offer. */
 export default function Testimonials() {
   return (
-    <section id="epistles" className="section" style={{ paddingTop: 140 }}>
-      <Reveal>
-        <div style={{ marginBottom: 72 }}>
-          <span className="eyebrow">III. Client Letters · Epistles</span>
-          <h2 className="serif" style={{ fontSize: 'clamp(44px, 6vw, 92px)', lineHeight: 0.95, marginTop: 18, fontWeight: 500, letterSpacing: '-0.02em' }}>
-            Letters kept under <span className="italic" style={{ color: 'var(--vermillion)' }}>seal</span>.
-          </h2>
-        </div>
-      </Reveal>
+    <section id="epistles" className="section">
+      <SectionHead eyebrow="Client Letters · Epistles" plain="What" accent="clients say" />
 
-      <div className="epistles-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 32 }}>
+      <div className="epistles-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 40 }}>
         {epistles.map((e, i) => (
-          <Reveal key={e.author} style={{ height: '100%' }} delay={i * 140}>
-            <article style={{ background: 'var(--bg)', border: '1px solid var(--rule)', padding: '40px 36px 32px', position: 'relative', height: '100%', minHeight: 360, display: 'flex', flexDirection: 'column' }}>
-              {/* Corner fold */}
-              <div style={{ position: 'absolute', top: 0, right: 0, width: 40, height: 40, background: 'linear-gradient(225deg, var(--rule-soft) 0 50%, transparent 50%)' }} aria-hidden />
-
-              <div className="mono" style={{ fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginBottom: 20 }}>
-                Epistola {['I', 'II', 'III'][i]} · to the Brothers
-              </div>
-
-              <div className="serif italic" aria-hidden style={{ fontSize: 80, color: 'var(--vermillion)', lineHeight: 0.6, marginBottom: -10, fontWeight: 700 }}>&ldquo;</div>
-
-              <p className="serif" style={{ fontSize: 20, lineHeight: 1.5, color: 'var(--ink)', flex: 1 }}>{e.quote}</p>
-
-              <div style={{ marginTop: 32, paddingTop: 24, borderTop: '1px solid var(--rule-soft)', display: 'flex', alignItems: 'center', gap: 14 }}>
+          <Reveal key={e.author} delay={i * 100} style={{ height: '100%' }}>
+            <figure style={{ borderTop: '1px solid var(--vermillion)', paddingTop: 24, height: '100%', display: 'flex', flexDirection: 'column', gap: 22 }}>
+              <blockquote className="serif" style={{ fontSize: 21, lineHeight: 1.45, color: 'var(--ink)', flex: 1 }}>“{e.quote}”</blockquote>
+              <figcaption style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
                 {e.photo ? (
-                  <img src={e.photo} alt="" width={176} height={176} loading="lazy" decoding="async" style={{ width: 44, height: 44, borderRadius: '50%', objectFit: 'cover', flexShrink: 0 }} />
+                  <img src={e.photo} alt="" width={176} height={176} loading="lazy" decoding="async" style={{ width: 48, height: 48, borderRadius: '50%', objectFit: 'cover', flexShrink: 0 }} />
                 ) : (
-                  <div style={{ width: 44, height: 44, borderRadius: '50%', background: 'var(--ink)', color: 'var(--bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'EB Garamond', serif", fontStyle: 'italic', fontSize: 18, fontWeight: 600, flexShrink: 0 }}>
+                  <span aria-hidden className="serif italic" style={{ width: 48, height: 48, borderRadius: '50%', background: 'var(--ink)', color: 'var(--bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18, fontWeight: 600, flexShrink: 0 }}>
                     {e.author.split(' ').map((n) => n[0]).join('')}
-                  </div>
+                  </span>
                 )}
-                <div style={{ flex: 1 }}>
-                  <div className="serif" style={{ fontSize: 18, fontWeight: 500, color: 'var(--ink)' }}>{e.author}</div>
-                  <div className="mono" style={{ fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginTop: 3 }}>{e.role} · {e.house}</div>
-                </div>
-                <div className="seal" aria-hidden style={{ width: 40, height: 40, fontSize: 14 }}>⁂</div>
-              </div>
-            </article>
+                <span>
+                  <span className="serif" style={{ display: 'block', fontSize: 18, fontWeight: 500, color: 'var(--ink)' }}>{e.author}</span>
+                  <span className="sans" style={{ display: 'block', fontSize: 14, color: 'var(--ink-soft)' }}>{e.role}, {e.house}</span>
+                </span>
+              </figcaption>
+            </figure>
           </Reveal>
         ))}
       </div>
+
+      <Reveal>
+        <h3 className="eyebrow" style={{ marginTop: 56, marginBottom: 18, fontWeight: 400 }}>Our clients · Patrons of the Order</h3>
+        <ul className="register">
+          {patrons.map((p) => (
+            <li key={p.name}>
+              <a href={p.url} target="_blank" rel="noopener noreferrer">{p.name}<span className="sr-only"> (opens in a new tab)</span></a>
+            </li>
+          ))}
+        </ul>
+      </Reveal>
     </section>
   );
 }

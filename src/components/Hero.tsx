@@ -69,8 +69,8 @@ const lines: TermLine[] = [
   { text: 'ls ./also', kind: 'prompt', pause: 300 },
   { text: 'talent-sourcing/   product-sourcing/', kind: 'out', pause: 380, break: true },
   { text: 'head -1 vows.txt', kind: 'prompt', pause: 300 },
-  { text: 'I. Build only what will outlast its builder.', kind: 'out', pause: 340, break: true },
-  { text: '→ 6 crafts loaded. ready.', kind: 'key', pause: 1200 },
+  { text: 'I. Senior hands only.', kind: 'out', pause: 340, break: true },
+  { text: '→ ready.', kind: 'key', pause: 1200 },
 ];
 
 const doors = [
@@ -108,10 +108,10 @@ export default function Hero() {
   const sectionRef = useOffscreenPause<HTMLElement>();
 
   return (
-    <section ref={sectionRef} id="top" style={{ minHeight: '100vh', position: 'relative', paddingTop: 110, zIndex: 3 }}>
+    <section ref={sectionRef} id="top" className="hero" style={{ position: 'relative', zIndex: 3 }}>
       {/* Founding year, so it never goes stale */}
       <div
-        className="serif italic"
+        className="hero-ornament serif italic"
         style={{
           position: 'absolute', right: 40, bottom: 40, fontSize: 180,
           color: 'color-mix(in oklch, var(--ink-trace) 28%, transparent)',
@@ -122,7 +122,7 @@ export default function Hero() {
         MMXXI
       </div>
 
-      <div className="section" style={{ paddingTop: 40, paddingBottom: 40, position: 'relative', zIndex: 2 }}>
+      <div className="section" style={{ zIndex: 2 }}>
         {/* Eyebrow */}
         <Reveal>
           <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 24, flexWrap: 'wrap' }}>
@@ -139,9 +139,9 @@ export default function Hero() {
           {/* Left */}
           <div>
             <Reveal delay={80}>
-              <h1 className="serif" style={{ fontSize: 'clamp(46px, 6.7vw, 96px)', lineHeight: 0.92, fontWeight: 500, letterSpacing: '-0.02em', marginBottom: 24 }}>
+              <h1 className="serif" style={{ fontSize: 'clamp(42px, 5.5vw, 80px)', lineHeight: 0.95, fontWeight: 500, letterSpacing: '-0.02em', marginBottom: 24 }}>
                 <span className="h1-kicker">Software &amp; AI development company in Tunis</span>{' '}
-                We build your software, then <span className="italic" style={{ color: 'var(--vermillion)', fontWeight: 500 }}>keep it running</span>.
+                <span className="illum">We build your software, then <span className="italic" style={{ color: 'var(--vermillion)', fontWeight: 500 }}>keep it running</span>.</span>
               </h1>
             </Reveal>
 
@@ -153,8 +153,8 @@ export default function Hero() {
             </Reveal>
 
             <Reveal delay={320}>
-              <div style={{ display: 'flex', gap: 12, marginBottom: 48, flexWrap: 'wrap' }}>
-                <a href="#contact" className="btn" data-cta="hero">Start a Project →</a>
+              <div style={{ display: 'flex', gap: 12, marginBottom: 40, flexWrap: 'wrap' }}>
+                <Link to="#contact" className="btn" data-cta="hero">Start a Project →</Link>
                 <a href="#portfolio" className="btn btn-ghost">See Our Work</a>
               </div>
             </Reveal>
@@ -173,7 +173,7 @@ export default function Hero() {
           </div>
 
           {/* Right: sigil + scriptorium terminal */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 28, position: 'relative' }}>
+          <div className="hero-ornament" style={{ display: 'flex', flexDirection: 'column', gap: 28, position: 'relative' }}>
             <Reveal delay={280}>
               <div className="flicker" aria-hidden style={{ display: 'flex', justifyContent: 'center', position: 'relative' }}>
                 <Sigil size={280} />

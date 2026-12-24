@@ -20,14 +20,21 @@ interface ServiceCopy {
   keywords: string;
   oath: string;
   gloss: string;
-  works: string[];
+  /** What we build: the name, and what the client gets. An example only where one exists. */
+  works: { t: string; d: string }[];
   /** Questions only this page answers. Facts come from the case studies and plans. */
   faqs: FaqItem[];
 }
 
 const [starter, growth, scale] = platformPlans;
-const [essential] = retainerPlans;
+const [essential, , dedicated] = retainerPlans;
 const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
+
+/** Built from the plans, so the answer cannot disagree with the pricing page. */
+const costFaq = (what: string): FaqItem => ({
+  q: `How much does ${what} cost?`,
+  a: `A project is quoted in writing before it starts. Monthly retainers run from ${usd(essential.price)} for 20 hours to ${usd(dedicated.price)} for a full-time equivalent.`,
+});
 
 export type Service = Discipline & ServiceCopy;
 
@@ -45,10 +52,17 @@ const copy: ServiceCopy[] = [
     oath: 'To make machines think, and keep them honest.',
     gloss:
       'We build LLM agents, CV-matching pipelines, and automation that runs without a babysitter.',
-    works: ['Custom AI systems', 'LLM integrations', 'Chatbots & agents', 'CV-to-role matching', 'Workflow automation'],
+    works: [
+      { t: 'Custom AI systems', d: 'The model and everything around it. For AI Xperts that meant payments, transcription, analytics and backups.' },
+      { t: 'LLM integrations', d: 'A language model added to software you already run, so people use it where they already work.' },
+      { t: 'Chatbots & agents', d: "Assistants that answer from your own documents, like the Co-Pilot we built for AI Xperts." },
+      { t: 'CV-to-role matching', d: 'A pipeline that reads CVs, compares them with the role, and returns a ranked list.' },
+      { t: 'Workflow automation', d: 'Repeated manual steps turned into a job that runs on its own.' },
+    ],
     faqs: [
-      { q: 'Can it answer from our own documents?', a: "Yes. We built an AI Co-Pilot that answers from each user's own knowledge base, and it runs in production." },
-      { q: 'What do you build around the model?', a: 'Whatever it needs to run as a product. On that project: payments, transcription, analytics, CI/CD and database backups.' },
+      { q: 'Can an AI assistant answer from our own documents?', a: "Yes. For AI Xperts we built an AI Co-Pilot that answers from each user's own knowledge base, and it runs in production." },
+      { q: 'What does an AI product need besides the model?', a: 'Whatever lets it run as a product. On the AI Xperts Co-Pilot we built payments, transcription, analytics, CI/CD and database backups.' },
+      costFaq('AI development'),
     ],
   },
   {
@@ -64,10 +78,17 @@ const copy: ServiceCopy[] = [
     oath: 'To make things that work, and keep working.',
     gloss:
       "Web apps, SaaS platforms, APIs, and mobile apps. We start with the smallest version that's actually useful.",
-    works: ['Web applications', 'SaaS platforms', 'Backend architecture', 'API development', 'Mobile apps'],
+    works: [
+      { t: 'Web applications', d: 'An app your customers or your team open in the browser, from the first screen to the server behind it.' },
+      { t: 'SaaS platforms', d: 'A product with accounts, payments and an admin panel, ready to sell by subscription.' },
+      { t: 'Backend architecture', d: "The server, database and jobs behind your product. For Khotoua we built the game's backend." },
+      { t: 'API development', d: 'Endpoints that your app, your partners and your other systems can call.' },
+      { t: 'Mobile apps', d: 'Phone apps and the backend they talk to. Our own game, Cosmo Eats Stars, is on Google Play.' },
+    ],
     faqs: [
-      { q: 'Do we have to build it all at once?', a: "No. We start with the smallest version that's actually useful, and add to it from there." },
-      { q: 'Who fixes it afterwards?', a: `You can keep us on a retainer. ${essential.name} is ${essential.hours} for ${usd(essential.price)}, and covers bug fixes, small features and security updates.` },
+      { q: 'Can you build custom software in stages?', a: "Yes. We start with the smallest version that's actually useful, and add to it from there." },
+      { q: 'Who maintains the software after launch?', a: `We can, if you want. You can keep us on a retainer. ${essential.name} is ${essential.hours} for ${usd(essential.price)}, and covers bug fixes, small features and security updates.` },
+      costFaq('custom software development'),
     ],
   },
   {
@@ -83,9 +104,16 @@ const copy: ServiceCopy[] = [
     oath: 'To render the unseen legible.',
     gloss:
       'Pipelines, warehouses, and vector stores. Raw data goes in, numbers your team can actually read come out.',
-    works: ['Data pipelines', 'Vector search', 'Analytics systems', 'AI-driven insights', 'Data warehousing'],
+    works: [
+      { t: 'Data pipelines', d: 'Scheduled jobs that collect data from your systems, clean it, and put it where you need it.' },
+      { t: 'Vector search', d: 'Search by meaning instead of exact words, so an AI assistant finds the right passage in your documents.' },
+      { t: 'Analytics systems', d: 'What happens in your product, recorded and shown as numbers your team can read.' },
+      { t: 'AI-driven insights', d: 'Models that sort, summarise or flag your data, so nobody has to read every row.' },
+      { t: 'Data warehousing', d: 'One database that holds the figures from all your tools, ready to query.' },
+    ],
     faqs: [
-      { q: 'Our database is slow. Can you fix that?', a: 'We have done it before. On one migration we moved the database to PostgreSQL and tuned the slow queries, and queries ran up to 80% faster.' },
+      { q: 'Can you speed up a slow database?', a: 'Yes. On one migration we moved the database to PostgreSQL and tuned the slow queries, and queries ran up to 80% faster.' },
+      costFaq('data engineering'),
     ],
   },
   {
@@ -101,10 +129,16 @@ const copy: ServiceCopy[] = [
     oath: 'To keep the vigil, and keep it well.',
     gloss:
       "Deploys that need no maintenance window, and CI/CD that actually runs. Production doesn't care what time it is.",
-    works: ['Cloud deployment', 'Docker & Kubernetes', 'CI/CD pipelines', 'Performance tuning', 'Monitoring & logging'],
+    works: [
+      { t: 'Cloud deployment', d: 'Your product set up on a cloud provider, or moved to another one. We took one client from OVH to Azure.' },
+      { t: 'Docker & Kubernetes', d: 'Your services packed in containers, so they run the same way on a laptop and in production.' },
+      { t: 'CI/CD pipelines', d: 'Every change tested and deployed by a script, with a separate pipeline for each environment.' },
+      { t: 'Performance tuning', d: 'Slow queries found and fixed. On one migration they ran up to 80% faster.' },
+      { t: 'Monitoring & logging', d: 'Uptime checks, logs and alerts, so you know when something breaks.' },
+    ],
     faqs: [
-      { q: 'Can you move us to another cloud?', a: 'Yes. We moved one client from OVH to Azure, with backups and GitHub Actions pipelines for each environment.' },
-      { q: 'What does managed hosting cost?', a: `From ${usd(starter.monthlyPrice)} a month for up to two services, with CI/CD, SSL and uptime checks. ${growth.name} is ${usd(growth.monthlyPrice)} and ${scale.name} is ${usd(scale.monthlyPrice)}.` },
+      { q: 'Can you move us to another cloud provider?', a: 'Yes. We moved one client from OVH to Azure, with backups and GitHub Actions pipelines for each environment.' },
+      { q: 'How much does managed cloud hosting cost?', a: `From ${usd(starter.monthlyPrice)} a month for up to two services, with CI/CD, SSL and uptime checks. ${growth.name} is ${usd(growth.monthlyPrice)} and ${scale.name} is ${usd(scale.monthlyPrice)}.` },
     ],
   },
 ];
@@ -124,6 +158,10 @@ export const serviceFaqs: FaqItem[] = [
   {
     q: 'Who runs it after launch?',
     a: 'We can. We host and run products on managed platform plans, and sell engineering hours by the month on a retainer with a stated response time. Both are priced on the pricing page.',
+  },
+  {
+    q: 'Who owns the code?',
+    a: 'You do, once the final invoice is paid. We keep our own tools, libraries and methods.',
   },
   {
     q: 'Who does the work?',

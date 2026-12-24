@@ -1,62 +1,32 @@
-import { Reveal, Ornament } from './monastic';
+import { Link } from 'react-router-dom';
+import { NumberedRows, Reveal } from './monastic';
 
-const ledger = [
-  { k: 'Founded', v: 'MMXXI' },
-  { k: 'Scriptoria', v: 'Tunis · Remote' },
-  { k: 'Disciplines', v: 'AI · Code · Data · Cloud' },
-  { k: 'Lines of service', v: 'Build · Run · Source' },
-  { k: 'The vigil', v: 'Kept to the hours your plan names' },
+const vows = [
+  { t: 'Senior hands only', d: 'No juniors learning on your budget. Everyone who touches your code has been burned before.' },
+  { t: 'Clear speech at all times', d: 'No black boxes. You always know where the work stands, and we tell you the moment something slips.' },
+  { t: 'Code read as prose', d: "If the next engineer can't read it, we rewrite it. Docs are a kindness, not a chore." },
+  { t: 'We stay', d: 'If your product grows, we stay and grow with it.' },
 ];
 
 export default function About() {
   return (
-    <section id="about" className="section" style={{ paddingTop: 80 }}>
-      <Reveal>
-        <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: 64, gap: 32, flexWrap: 'wrap' }}>
-          <div>
-            <span className="eyebrow">VI. About · On the Order</span>
-            <h2 className="serif" style={{ fontSize: 'clamp(44px, 6vw, 92px)', lineHeight: 0.95, marginTop: 18, fontWeight: 500, letterSpacing: '-0.02em' }}>
-              The quiet craftsmen{' '}
-              <br />of <span className="italic" style={{ color: 'var(--vermillion)' }}>your software</span>.
-            </h2>
-          </div>
-          <div className="mono hidden md:block" style={{ fontSize: 12, color: 'var(--ink-faint)', letterSpacing: '0.1em', textTransform: 'uppercase', writingMode: 'vertical-rl', transform: 'rotate(180deg)', alignSelf: 'flex-start' }}>
-            Folio VI · recto
-          </div>
-        </div>
-      </Reveal>
-
-      <div className="grid items-start" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(320px, 100%), 1fr))', gap: 80 }}>
-        <Reveal delay={120}>
-          <p className="serif dropcap" style={{ fontSize: 22, lineHeight: 1.6, color: 'var(--ink)' }}>
-            Bytes Monks builds and runs software and AI systems. We read the problem before
-            we write the answer.
+    <section id="about" className="section full-bleed night">
+      <div className="vows-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1.2fr', gap: 'clamp(40px, 6vw, 80px)', alignItems: 'start' }}>
+        <Reveal>
+          <span className="eyebrow">IV. About · Our Vows</span>
+          <h2 className="serif section-title">
+            A small team <span className="italic" style={{ color: 'var(--vermillion)' }}>in Tunis</span>
+          </h2>
+          <p className="serif" style={{ fontSize: 22, lineHeight: 1.5, marginTop: 28, maxWidth: 480 }}>
+            Bytes Monks is a software and AI development company in Tunis, founded in 2021.
+            We're a few people, and the engineers who do the work are senior.
           </p>
-          <div style={{ marginTop: 36, display: 'flex', alignItems: 'center', gap: 18 }}>
+          <div style={{ marginTop: 32, display: 'flex', alignItems: 'center', gap: 18 }}>
             <div className="seal" aria-hidden>BM</div>
-            <div>
-              <div className="serif italic" style={{ fontSize: 18, color: 'var(--ink)' }}>Sealed by the Scriptorium</div>
-              <div className="mono" style={{ fontSize: 12, color: 'var(--ink-faint)', letterSpacing: '0.1em', textTransform: 'uppercase', marginTop: 4 }}>
-                Tunis · Anno MMXXI
-              </div>
-            </div>
+            <Link to="#contact" className="btn" data-cta="about">Start a Project →</Link>
           </div>
         </Reveal>
-
-        <Reveal delay={220}>
-          <div style={{ borderLeft: '1px solid var(--rule)', paddingLeft: 40 }}>
-            {ledger.map((r, i) => (
-              <div key={i} style={{ display: 'grid', gridTemplateColumns: '160px 1fr', gap: 24, padding: '18px 0', borderBottom: i < ledger.length - 1 ? '1px solid var(--rule-soft)' : 'none' }}>
-                <div className="mono" style={{ fontSize: 12, color: 'var(--ink-faint)', letterSpacing: '0.1em', textTransform: 'uppercase', paddingTop: 4 }}>{r.k}</div>
-                <div className="serif italic" style={{ fontSize: 20, color: 'var(--ink)' }}>{r.v}</div>
-              </div>
-            ))}
-          </div>
-        </Reveal>
-      </div>
-
-      <div style={{ marginTop: 100 }}>
-        <Ornament />
+        <Reveal delay={120}><NumberedRows items={vows} /></Reveal>
       </div>
     </section>
   );

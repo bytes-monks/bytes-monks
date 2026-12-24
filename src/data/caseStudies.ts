@@ -2,10 +2,19 @@
 // `disciplines` are coreDisciplines ids.
 
 export interface CaseStudy {
+  /** Anchor of the study on its service pages. */
+  slug: string;
   anno: string;
+  year: string;
+  /** Plain statement of the work, used as the heading. */
+  headline: string;
+  /** Another heading for one service page, by discipline id, where two pages share a study. */
+  headlineOn?: Record<string, string>;
+  /** The monastic title, set beside the headline. */
   title: string;
   /** Shown when set. Only name a client the owner has confirmed for this study. */
   client?: string;
+  clientUrl?: string;
   category: string;
   /** Ids of every service it proves; the first is the one the home page links to. */
   disciplines: string[];
@@ -19,7 +28,11 @@ export interface CaseStudy {
 
 export const caseStudies: CaseStudy[] = [
   {
+    slug: 'ovh-to-azure-migration',
     anno: 'MMXXIV',
+    year: '2024',
+    headline: 'Cloud migration from OVH to Azure',
+    headlineOn: { datarum: 'PostgreSQL migration: queries up to 80% faster' },
     title: 'The Migration of the Cloud',
     category: 'Ars Sustinendi',
     disciplines: ['sustinendi', 'datarum'],
@@ -34,9 +47,13 @@ export const caseStudies: CaseStudy[] = [
     measureUnit: 'faster queries, at best',
   },
   {
+    slug: 'khotoua-platform',
     anno: 'MMXXIII',
+    year: '2023',
+    headline: 'Cloud infrastructure, admin panel and game backend',
     title: 'A Platform for Young Readers',
     client: 'Khotoua',
+    clientUrl: 'https://khotoua.com/',
     category: 'Ars Fabricandi',
     disciplines: ['fabricandi'],
     verse: "A children's learning platform, kept alive and growing for its young pupils.",
@@ -46,13 +63,17 @@ export const caseStudies: CaseStudy[] = [
       "We built and still run the cloud infrastructure, with automated backups. We also built the admin panel and the game's backend.",
     impact:
       'The platform keeps up as the user base grows. The team can see what is happening and fix it from the admin panel.',
-    measure: 'MMXXIII',
+    measure: '2023',
     measureUnit: 'built by us, still run by us',
   },
   {
+    slug: 'ai-xperts-co-pilot',
     anno: 'MMXXV',
+    year: '2025',
+    headline: 'An AI Co-Pilot that answers from your own documents',
     title: 'The Expert Agent',
     client: 'AI Xperts',
+    clientUrl: 'https://www.ai-xperts.io/',
     category: 'Ars Intelligentia',
     disciplines: ['intelligentia'],
     verse: "An artificial scribe, reasoning over its master's own books.",

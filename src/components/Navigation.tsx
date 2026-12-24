@@ -29,7 +29,7 @@ const DEFAULT_CTA = { label: 'Start a Project', short: 'Contact', to: '/#contact
 export default function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const { pathname, hash } = useLocation();
+  const { pathname, key } = useLocation();
   const menuRef = useRef<HTMLDivElement>(null);
   const burgerRef = useRef<HTMLButtonElement>(null);
   const cta = CTAS[pathname] ?? DEFAULT_CTA;
@@ -41,8 +41,9 @@ export default function Navigation() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Any navigation closes the menu.
-  useEffect(() => { setIsMobileMenuOpen(false); }, [pathname, hash]);
+  // Any navigation closes the menu. `key` changes even when the tapped link is
+  // already in the URL.
+  useEffect(() => { setIsMobileMenuOpen(false); }, [key]);
 
   // While open: lock page scroll, close on Escape (focus back to the burger),
   // and close when keyboard focus leaves the menu.
@@ -87,9 +88,10 @@ export default function Navigation() {
       <a href="#main" className="skip-link">Skip to content</a>
 
       {/* Logo lockup */}
-      <Link to="/" aria-label="Bytes Monks, home" style={{ display: 'flex', alignItems: 'center', gap: 12, color: 'var(--ink)', textDecoration: 'none', minWidth: 0, textTransform: 'uppercase' }}>
+      <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: 12, color: 'var(--ink)', textDecoration: 'none', minWidth: 0, textTransform: 'uppercase' }}>
+        <span className="sr-only">Bytes Monks, home</span>
         <span className="flicker" style={{ color: 'var(--ink)' }}>
-          <Mark size={38} />
+          <Mark size={38} variant="mark" />
         </span>
         <span aria-hidden style={{ display: 'inline-flex', flexDirection: 'column', lineHeight: 1 }}>
           <Wordmark height={16} />

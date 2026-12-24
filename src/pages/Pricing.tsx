@@ -16,9 +16,24 @@ const fmt = new Intl.NumberFormat('en-US');
 
 /** Plan CTAs carry the plan into the form at the foot of this page, which
  *  preselects the topic, so choosing a plan never leaves the page. */
-function planHref(name: string) {
-  return { search: `?plan=${encodeURIComponent(name.toLowerCase())}`, hash: '#contact' };
+function planHref(name: string, billing?: 'annual' | 'monthly') {
+  return { search: `?plan=${encodeURIComponent(name.toLowerCase())}${billing ? `&billing=${billing}` : ''}`, hash: '#contact' };
 }
+
+const tariff = [
+  { num: 'I', name: 'Projects', line: 'Scope, timeline, deliverables in writing', price: 'by quote', href: '#projects' },
+  { num: 'II', name: 'Managed hosting', line: platformPlans.map((p) => p.name).join(', '), price: `from $${fmt.format(platformPlans[0].monthlyPrice)}`, href: '#hosting' },
+  { num: 'III', name: 'Engineering hours', line: '20 hours a month to full time', price: `from $${fmt.format(retainerPlans[0].price)}`, href: '#retainers' },
+];
+
+// Each line restates the Terms of Service or the Refund Policy; change them together.
+const projectTerms = [
+  { t: 'Agreed on paper', d: 'Scope, timeline and deliverables go in a Statement of Work we both sign.' },
+  { t: 'Paid in stages', d: 'A deposit, then milestones you approve.' },
+  { t: 'Yours at the end', d: 'Once the final invoice is paid, everything we built for you is yours. We keep our own tools, libraries and methods.' },
+];
+
+const productsForSale = saasProducts.filter((p) => p.status !== 'paused' && p.model !== 'Free to Play');
 
 // ─── Sub-components ───────────────────────────────────────────────────────────
 
@@ -29,7 +44,7 @@ function SectionHeader({ eyebrow, title, subtitle }: { eyebrow: string; title: R
     >
       <div>
         <span className="eyebrow">{eyebrow}</span>
-        <h2 className="serif" style={{ fontSize: 'clamp(34px, 4.5vw, 64px)', lineHeight: 0.98, marginTop: 16, fontWeight: 500, letterSpacing: '-0.02em' }}>{title}</h2>
+        <h2 className="serif section-title">{title}</h2>
       </div>
       {subtitle && <p className="serif italic" style={{ fontSize: 17, color: 'var(--ink-soft)', maxWidth: 360 }}>{subtitle}</p>}
     </div>
@@ -61,27 +76,69 @@ export default function Pricing() {
 
       <main id="main" tabIndex={-1}>
       {/* Hero */}
-      <section className="section" style={{ paddingTop: 160, paddingBottom: 40 }}>
+      <section className="section page-hero">
         <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 36, flexWrap: 'wrap' }}>
           <span className="eyebrow">The Tariff of the Order</span>
           <span style={{ flex: 1, minWidth: 40, height: 1, background: 'var(--rule-soft)' }} />
           <Link to="/" className="mono" style={{ fontSize: 12, letterSpacing: '0.2em', color: 'var(--ink-faint)', textTransform: 'uppercase', textDecoration: 'none' }}>← Return to the scriptorium</Link>
         </div>
-        <div className="cta-grid" style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: 40, alignItems: 'end' }}>
+        <div className="service-hero" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 400px', gap: 64, alignItems: 'end' }}>
           <div>
-            <h1 className="serif" style={{ fontSize: 'clamp(44px, 7vw, 100px)', lineHeight: 0.9, fontWeight: 500, letterSpacing: '-0.025em' }}>
-              Hosting and engineering, <span className="italic" style={{ color: 'var(--vermillion)' }}>priced</span>.
+            <h1 className="serif" style={{ fontSize: 'clamp(42px, 5.6vw, 80px)', lineHeight: 0.95, fontWeight: 500, letterSpacing: '-0.025em' }}>
+              Projects by quote, hosting and hours <span className="italic" style={{ color: 'var(--vermillion)' }}>by the month</span>.
             </h1>
             <p className="serif italic" style={{ fontSize: 22, color: 'var(--ink-soft)', maxWidth: 600, lineHeight: 1.5, marginTop: 24 }}>
-              Two things you can buy: we host and run your product, or you buy our
-              engineering hours by the month. Cancel either.
+              Three ways to buy: we build it, we host and run it, or you take our
+              engineering hours each month.
             </p>
             <p className="serif" style={{ fontSize: 17, color: 'var(--ink-soft)', maxWidth: 600, lineHeight: 1.5, marginTop: 14 }}>
               Sourcing is quoted per brief: see <Link to="/talent-sourcing" className="link-ink">talent sourcing</Link> and <Link to="/product-sourcing" className="link-ink">product sourcing</Link>.
             </p>
           </div>
 
-          {/* Billing toggle */}
+          {/* The tariff at a glance, so a price is on the first screen */}
+          <nav aria-label="Prices on this page" style={{ borderBottom: '1px solid var(--ink)' }}>
+            {tariff.map((t) => (
+              <a key={t.href} href={t.href} className="tariff-row">
+                <span className="serif italic" aria-hidden style={{ fontSize: 26, color: 'var(--vermillion)' }}>{t.num}</span>
+                <span>
+                  <span className="serif" style={{ display: 'block', fontSize: 24, lineHeight: 1.15 }}>{t.name}</span>
+                  <span className="sans" style={{ display: 'block', fontSize: 13, color: 'var(--ink-soft)', marginTop: 4 }}>{t.line}</span>
+                </span>
+                <span className="serif italic" style={{ fontSize: 24, whiteSpace: 'nowrap' }}>{t.price}</span>
+              </a>
+            ))}
+          </nav>
+        </div>
+      </section>
+
+      {/* Projects: what the home page sells */}
+      <section id="projects" className="section">
+        <SectionHeader
+          eyebrow="I. Projects"
+          title={<>A build, quoted <span className="italic" style={{ color: 'var(--vermillion)' }}>before it starts</span></>}
+        />
+        <ol className="pricing-3" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 32, listStyle: 'none', padding: '28px 0 0', borderTop: '1px solid var(--ink)' }}>
+          {projectTerms.map((t, i) => (
+            <li key={t.t}>
+              <span className="mono" aria-hidden style={{ fontSize: 12, color: 'var(--vermillion)' }}>{String(i + 1).padStart(2, '0')}</span>
+              <h3 className="serif" style={{ fontSize: 26, fontWeight: 500, lineHeight: 1.15, margin: '8px 0' }}>{t.t}</h3>
+              <p className="serif" style={{ fontSize: 18, lineHeight: 1.5, color: 'var(--ink-soft)' }}>{t.d}</p>
+            </li>
+          ))}
+        </ol>
+        <Link to={planHref('project')} data-cta="pricing-project" className="btn" style={{ marginTop: 36 }}>Get a project quote →</Link>
+      </section>
+
+      {/* Platform plans */}
+      <section id="hosting" className="section">
+        <SectionHeader
+          eyebrow="II. Managed Hosting"
+          title={<>Managed infrastructure <span className="italic" style={{ color: 'var(--vermillion)' }}>plans</span></>}
+          subtitle={<>We run your infrastructure. You build the product. <Link to="/services/devops-cloud" className="link-ink">What the work covers</Link></>}
+        />
+
+        <div style={{ marginBottom: 36 }}>
           <div style={{ flexShrink: 0 }}>
             <p className="mono" style={{ fontSize: 12, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginBottom: 10 }}>Billing cycle</p>
             <div role="group" aria-label="Billing cycle" style={{ display: 'inline-flex', border: '1px solid var(--ink)' }}>
@@ -92,15 +149,6 @@ export default function Pricing() {
             </div>
           </div>
         </div>
-      </section>
-
-      {/* Platform plans */}
-      <section className="section" style={{ paddingTop: 80, paddingBottom: 80 }}>
-        <SectionHeader
-          eyebrow="I. SaaS Running Platform"
-          title={<>Managed infrastructure <span className="italic" style={{ color: 'var(--vermillion)' }}>plans</span></>}
-          subtitle={<>We run your infrastructure. You build the product. <Link to="/services/devops-cloud" className="link-ink">What the work covers</Link></>}
-        />
 
         <div className="pricing-3" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 24, marginBottom: 32 }}>
           {platformPlans.map((plan) => (
@@ -136,7 +184,7 @@ export default function Pricing() {
                   ))}
                 </ul>
 
-                <Link to={planHref(plan.name)} data-cta={`plan-${plan.name.toLowerCase()}`} className={plan.highlight ? 'btn' : 'btn btn-ghost'} style={{ justifyContent: 'center' }}>{plan.cta}</Link>
+                <Link to={planHref(plan.name, annual ? 'annual' : 'monthly')} data-cta={`plan-${plan.name.toLowerCase()}`} className={plan.highlight ? 'btn' : 'btn btn-ghost'} style={{ justifyContent: 'center' }}>{plan.cta}</Link>
               </div>
             </div>
           ))}
@@ -152,12 +200,12 @@ export default function Pricing() {
       </section>
 
       {/* Retainers */}
-      <section className="section" style={{ paddingTop: 0, paddingBottom: 80, background: 'color-mix(in oklch, var(--bg-deep) 40%, var(--bg))', maxWidth: 'unset' }}>
-        <div style={{ maxWidth: 1224, margin: '0 auto', paddingTop: 80 }}>
+      <section id="retainers" className="section full-bleed" style={{ background: 'color-mix(in oklch, var(--bg-deep) 40%, var(--bg))' }}>
+        <div>
           <SectionHeader
-            eyebrow="II. IT Services"
+            eyebrow="III. Engineering Hours"
             title={<>Engineering <span className="italic" style={{ color: 'var(--vermillion)' }}>retainers</span></>}
-            subtitle="Engineering hours, billed monthly. Pause or cancel with 14 days' notice."
+            subtitle={<>Hours for <Link to="/services/custom-software-development" className="link-ink">software</Link>, <Link to="/services/ai-development" className="link-ink">AI</Link> or <Link to="/services/data-engineering" className="link-ink">data</Link> work, billed monthly. Pause or cancel with 14 days' notice.</>}
           />
 
           <div className="pricing-3" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 24 }}>
@@ -202,21 +250,21 @@ export default function Pricing() {
           </div>
 
           <p className="serif italic" style={{ marginTop: 28, fontSize: 17, color: 'var(--ink-soft)' }}>
-            Odd scope, or a one-off project? <Link to={planHref('project')} data-cta="pricing-project" className="link-ink">Talk to us</Link> and we'll write you a proposal.
+            Not sure which plan fits? <Link to={planHref('unsure')} data-cta="pricing-unsure" className="link-ink">Tell us what you're running</Link> and we'll name one.
           </p>
         </div>
       </section>
 
-      {/* SaaS products */}
-      <section className="section" style={{ paddingTop: 80, paddingBottom: 80 }}>
+      {/* Our own products, once one is live and has a price */}
+      {productsForSale.length > 0 && <section className="section">
         <SectionHeader
-          eyebrow="III. Our Own Products"
+          eyebrow="IV. Our Own Products"
           title={<>Built for <span className="italic" style={{ color: 'var(--vermillion)' }}>ourselves</span></>}
           subtitle="We ship and run our own work too."
         />
 
         <div className="pricing-2" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 24 }}>
-          {saasProducts.filter((p) => p.status !== 'paused').map((product) => (
+          {productsForSale.map((product) => (
             <div key={product.name}>
               <div style={{ border: '1px solid var(--rule)', background: 'var(--bg)', padding: '30px', height: '100%', display: 'flex', flexDirection: 'column' }}>
                 <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 16, marginBottom: 16 }}>
@@ -255,56 +303,18 @@ export default function Pricing() {
             </div>
           ))}
         </div>
-      </section>
-
-      {/* Billing trust strip */}
-      <section className="section" style={{ paddingTop: 0, paddingBottom: 80 }}>
-        <div className="pricing-3" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 0, borderTop: '1px solid var(--ink)', borderBottom: '1px solid var(--ink)' }}>
-          {[
-            { title: 'Payments', body: 'Handled by a PCI-DSS Level 1 provider. We never see your card number.' },
-            { title: 'Invoices', body: 'Tax worked out for your country. An invoice after every payment.' },
-            { title: 'Cancellation', body: 'Platform plans run to the end of the paid period. Retainers need 14 days written notice.' },
-          ].map((item, i) => (
-            <div key={i} className="strip-cell" style={{ padding: '32px', borderRight: i < 2 ? '1px solid var(--rule)' : 'none' }}>
-              <div className="serif italic" aria-hidden style={{ fontSize: 22, color: 'var(--vermillion)', marginBottom: 10 }}>{['i.', 'ii.', 'iii.'][i]}</div>
-              <p className="serif" style={{ fontSize: 20, fontWeight: 500, color: 'var(--ink)', marginBottom: 8 }}>{item.title}</p>
-              <p className="sans" style={{ fontSize: 13, color: 'var(--ink-soft)', lineHeight: 1.6 }}>{item.body}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+      </section>}
 
       {/* FAQ */}
-      <section className="section" style={{ paddingTop: 0, paddingBottom: 80 }}>
+      <section className="section">
         <div style={{ marginBottom: 40 }}>
           <span className="eyebrow">Common Questions</span>
-          <h2 className="serif" style={{ fontSize: 'clamp(34px, 4.5vw, 64px)', lineHeight: 0.98, marginTop: 16, fontWeight: 500, letterSpacing: '-0.02em' }}>
-            Answered <span className="italic" style={{ color: 'var(--vermillion)' }}>plainly</span>.
+          <h2 className="serif section-title">
+            Billing, trials <span className="italic" style={{ color: 'var(--vermillion)' }}>and refunds</span>
           </h2>
         </div>
         <div style={{ maxWidth: 820 }}>
           {faqs.map((item, i) => <FaqRow key={i} item={item} id={`pricing-faq-${i}`} />)}
-        </div>
-      </section>
-
-      {/* Bottom CTA */}
-      <section className="section" style={{ paddingTop: 0, paddingBottom: 100 }}>
-        <div style={{ border: '1px solid var(--ink)', background: 'color-mix(in oklch, var(--bg-deep) 30%, var(--bg))' }}>
-          <div className="cta-grid" style={{ display: 'grid', gridTemplateColumns: '1fr auto' }}>
-            <div style={{ padding: 'clamp(32px, 5vw, 56px)' }}>
-              <span className="eyebrow">Not sure which plan fits?</span>
-              <h2 className="serif" style={{ fontSize: 'clamp(32px, 4.5vw, 60px)', lineHeight: 0.95, marginTop: 18, fontWeight: 500, letterSpacing: '-0.02em' }}>
-                Ask us which one{' '}<br /><span className="italic" style={{ color: 'var(--vermillion)' }}>to pick.</span>
-              </h2>
-              <p className="serif italic" style={{ fontSize: 19, color: 'var(--ink-soft)', marginTop: 20, maxWidth: 520, lineHeight: 1.5 }}>
-                Tell us what you're running. We'll reply with the plan that fits.
-              </p>
-            </div>
-            <div className="cta-side" style={{ borderLeft: '1px solid var(--rule)', background: 'color-mix(in oklch, var(--bg-deep) 50%, var(--bg))', padding: '48px', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 14, minWidth: 280 }}>
-              <Link to={planHref('unsure')} data-cta="pricing-unsure" className="btn" style={{ justifyContent: 'center' }}>Ask Which Plan Fits →</Link>
-              <p className="mono" style={{ fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink-faint)', textAlign: 'center' }}>24-hour reply · no obligation</p>
-            </div>
-          </div>
         </div>
       </section>
 

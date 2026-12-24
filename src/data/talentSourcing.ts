@@ -48,56 +48,17 @@ export interface SourcedDiscipline extends Discipline {
 export const disciplines: SourcedDiscipline[] = allDisciplines.map((d) => ({ ...d, gloss: GLOSS[d.id] }));
 
 // ─── The Bench ───────────────────────────────────────────────────────────────
-//
-// ⚠ These describe the SHAPE of the roles the house sources — seniority, stack,
-// and what good looks like. They are not people, and nothing here may imply a
-// live roster: no names, no photos, and deliberately no availability status.
-// When real (still anonymised) folios exist, replace these and keep the
-// disclaimer that sits above the grid.
+// One example role per discipline: the kind of person sourced, never a person.
+// No names, seniority or quotes here, or the rows start to read as candidates.
 
-export interface Hand {
-  ref: string;
-  role: string;
-  seniority: string;
-  years: string;
-  stack: string[];
-  note: string;
-  discipline: string;
-}
-
-/** One shape per discipline; ALSO_SOURCED names the rest. */
-export const bench: Hand[] = [
-  {
-    ref: 'Hand I', role: 'AI Engineer', seniority: 'Senior', years: 'VIII years',
-    stack: ['Python', 'PyTorch', 'LangGraph', 'RAG', 'AWS Bedrock'],
-    note: 'Ships agents that survive contact with real users.', discipline: 'intelligentia',
-  },
-  {
-    ref: 'Hand II', role: 'Backend Engineer', seniority: 'Staff', years: 'XI years',
-    stack: ['Go', 'PostgreSQL', 'gRPC', 'Kafka', 'Kubernetes'],
-    note: 'Has deleted more code than most engineers write.', discipline: 'fabricandi',
-  },
-  {
-    ref: 'Hand III', role: 'Data Engineer', seniority: 'Mid–Senior', years: 'VI years',
-    stack: ['Python', 'dbt', 'Airflow', 'Snowflake', 'Spark'],
-    note: 'Makes the warehouse legible to the board.', discipline: 'datarum',
-  },
-  {
-    ref: 'Hand IV', role: 'DevOps / SRE', seniority: 'Senior', years: 'IX years',
-    stack: ['Terraform', 'Kubernetes', 'AWS', 'ArgoCD', 'Prometheus'],
-    note: 'Keeps the vigil so the team sleeps.', discipline: 'sustinendi',
-  },
-  {
-    ref: 'Hand V', role: 'Product Designer', seniority: 'Senior', years: 'VIII years',
-    stack: ['Figma', 'Design systems', 'Prototyping', 'Research', 'WCAG'],
-    note: 'Draws the thing before anyone builds the wrong one.', discipline: 'formae',
-  },
-  {
-    ref: 'Hand VI', role: 'Engineering Manager', seniority: 'Lead', years: 'XII years',
-    stack: ['Architecture', 'Hiring', 'Delivery', 'Mentoring', 'Roadmap'],
-    note: 'Turns six good engineers into one good team.', discipline: 'regendi',
-  },
-];
+export const bench: Record<string, { role: string; stack: string[] }> = {
+  intelligentia: { role: 'AI Engineer', stack: ['Python', 'PyTorch', 'LangGraph', 'RAG', 'AWS Bedrock'] },
+  fabricandi: { role: 'Backend Engineer', stack: ['Go', 'PostgreSQL', 'gRPC', 'Kafka', 'Kubernetes'] },
+  datarum: { role: 'Data Engineer', stack: ['Python', 'dbt', 'Airflow', 'Snowflake', 'Spark'] },
+  sustinendi: { role: 'DevOps / SRE', stack: ['Terraform', 'Kubernetes', 'AWS', 'ArgoCD', 'Prometheus'] },
+  formae: { role: 'Product Designer', stack: ['Figma', 'Design systems', 'Prototyping', 'Research', 'WCAG'] },
+  regendi: { role: 'Engineering Manager', stack: ['Architecture', 'Hiring', 'Delivery', 'Mentoring', 'Roadmap'] },
+};
 
 export const ALSO_SOURCED = 'full-stack, ML / MLOps, mobile and QA engineers';
 
@@ -116,7 +77,7 @@ export const rite = [
   },
   {
     num: 'III', title: 'Probemus', en: 'We test',
-    body: 'An engineer screens every hand before you see it. We check the claims against the work.',
+    body: 'An engineer screens every candidate before you see them.',
     practice: 'Technical screen · work sample · references',
   },
   {
@@ -161,7 +122,7 @@ export const engagements: EngagementModel[] = [
     includes: [
       'Role brief, scorecard, and salary benchmarking',
       'Sourcing, screening, and vetting by an engineer',
-      'A shortlist with written notes on every hand',
+      'A shortlist with written notes on every candidate',
       'Interview scheduling, offer support, notice period',
       'Replacement guarantee, written into the engagement letter',
     ],
@@ -171,23 +132,23 @@ export const engagements: EngagementModel[] = [
     bestFor: 'Core roles you intend to keep for years.',
   },
   {
-    num: 'II', name: 'Manus Conductae', subtitle: 'Contract Hands · Staff Augmentation', highlight: true,
+    num: 'II', name: 'Manus Conductae', subtitle: 'Staff Augmentation', highlight: true,
     line: 'Vetted engineers embedded in your team, billed monthly, ended on notice.',
     includes: [
-      'Matched hands, briefed and ready before they start',
+      'Matched engineers, briefed and ready before they start',
       'We handle the contracting, invoicing, and compliance',
       'They report to your leads and work in your tools',
-      'Monthly rate per hand, ended on written notice',
+      'Monthly rate per person, ended on written notice',
       'Free replacement if the fit is wrong in the opening period',
     ],
-    price: 'Monthly rate per hand · by seniority',
+    price: 'Monthly rate per person · by seniority',
     bestFor: 'Capacity now, without a headcount fight.',
   },
   {
     num: 'III', name: 'Cohors', subtitle: 'Embedded Squad', highlight: false,
     line: 'A ready-made team with a lead, assembled by us.',
     includes: [
-      'A lead and the hands around them, shaped to the brief',
+      'A lead and the engineers around them, shaped to the brief',
       'One point of contact, one invoice',
       'Delivery cadence, ceremonies, and written reporting',
       'Ramp-up plan and documented handover from day one',
@@ -218,7 +179,7 @@ export const faqs: Faq[] = [
   },
   {
     q: 'How much does tech recruitment cost?',
-    a: 'Direct placements cost a percentage of first-year gross, invoiced when the person starts. Contract hands bill monthly per person, and squads as one monthly rate. We quote exact figures against your brief.',
+    a: 'Direct placements cost a percentage of first-year gross, invoiced when the person starts. Contract engineers bill monthly per person, and squads as one monthly rate. We quote exact figures against your brief.',
   },
   {
     q: 'What is staff augmentation?',
@@ -248,20 +209,10 @@ export const faqs: Faq[] = [
   },
   {
     q: 'Can you build a whole team rather than one person?',
-    a: 'Yes — that\'s the embedded squad. We find a lead and the hands around them from one brief, and you get one invoice.',
+    a: 'Yes — that\'s the embedded squad. We find a lead and the engineers around them from one brief, and you get one invoice.',
   },
   {
     q: 'Who owns the code a contracted engineer writes?',
     a: 'You do. IP assignment and confidentiality go into every contract before the first commit.',
   },
-];
-
-// ─── The qualitative proof band ──────────────────────────────────────────────
-// Swap for real figures once there are placements to count.
-
-export const proof = [
-  { k: 'I', t: 'Engineers vetting engineers', d: 'No keyword filters between you and the work.' },
-  { k: 'II', t: 'One standard across all six', d: 'The four crafts we practise, and the two that steer them.' },
-  { k: 'III', t: 'Written notes on every hand', d: 'A reason beside each name, never a bare CV.' },
-  { k: 'IV', t: 'A guarantee on direct placements', d: 'Set down in the engagement letter, not a handshake.' },
 ];
