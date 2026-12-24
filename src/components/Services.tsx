@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { flushSync } from 'react-dom';
 import { Link } from 'react-router-dom';
-import { Reveal } from './monastic';
+import { SectionHead } from './sourcingUi';
 import { services } from '../data/services';
 
 const disciplines = services;
@@ -22,15 +22,8 @@ export default function Services() {
   };
 
   return (
-    <section id="services" className="section" style={{ paddingTop: 120 }}>
-      <Reveal>
-        <div style={{ marginBottom: 56 }}>
-          <span className="eyebrow">I. Services · The Four Disciplines</span>
-          <h2 className="serif" style={{ fontSize: 'clamp(44px, 6vw, 92px)', lineHeight: 0.95, marginTop: 18, fontWeight: 500, letterSpacing: '-0.02em' }}>
-            Four arts, one <span className="italic" style={{ color: 'var(--vermillion)' }}>rule</span>.
-          </h2>
-        </div>
-      </Reveal>
+    <section id="services" className="section">
+      <SectionHead eyebrow="I. The Four Disciplines" plain="AI, software, data" accent="and cloud" />
 
       <div className="disciplines-grid" style={{ overflowAnchor: 'none', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1.3fr)', gap: 0, borderTop: '1px solid var(--ink)', borderBottom: '1px solid var(--ink)' }}>
         {disciplines.map((disc, i) => [
@@ -55,8 +48,8 @@ export default function Services() {
             <span style={{ display: 'flex', alignItems: 'baseline', gap: 24 }}>
               <span className="serif italic" aria-hidden style={{ fontSize: 36, color: 'var(--vermillion)', minWidth: 48, lineHeight: 1 }}>{disc.num}</span>
               <span style={{ flex: 1 }}>
-                <span lang="la" className="serif" style={{ display: 'block', fontSize: 28, lineHeight: 1.1, fontWeight: 500, color: 'var(--ink)' }}>{disc.name}</span>
-                <span className="mono" style={{ display: 'block', fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink-soft)', marginTop: 8 }}>{disc.subtitle}</span>
+                <span className="serif" style={{ display: 'block', fontSize: 28, lineHeight: 1.1, fontWeight: 500, color: 'var(--ink)' }}>{disc.subtitle}</span>
+                <span lang="la" className="mono" style={{ display: 'block', fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginTop: 8 }}>{disc.name}</span>
               </span>
               <span className="serif" aria-hidden style={{ fontSize: 28, color: active === i ? 'var(--vermillion)' : 'var(--ink-trace)', transition: 'color 0.3s' }}>{disc.sigil}</span>
             </span>
@@ -84,9 +77,9 @@ export default function Services() {
                 <h3 className="mono" style={{ fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginBottom: 18, fontWeight: 400 }}>{disc.subtitle}: what we build</h3>
                 <ul style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(200px, 100%), 1fr))', gap: '10px 24px', listStyle: 'none', padding: 0 }}>
                   {disc.works.map((w, j) => (
-                    <li key={w} className="serif" style={{ fontSize: 18, color: 'var(--ink)', display: 'flex', alignItems: 'center', gap: 12 }}>
+                    <li key={w.t} className="serif" style={{ fontSize: 18, color: 'var(--ink)', display: 'flex', alignItems: 'center', gap: 12 }}>
                       <span className="mono" aria-hidden style={{ fontSize: 12, color: 'var(--vermillion)' }}>{String(j + 1).padStart(2, '0')}</span>
-                      <span>{w}</span>
+                      <span>{w.t}</span>
                     </li>
                   ))}
                 </ul>

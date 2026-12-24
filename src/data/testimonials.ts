@@ -38,3 +38,14 @@ export const testimonials: Testimonial[] = [
     photo: '/clients/mootaz_zemmel.webp',
   },
 ];
+
+/** Clients, confirmed by the owner on 2026-12-24. */
+export const patrons = [
+  { name: 'Rakam AI', url: 'https://rakam.ai/' },
+  { name: 'DM Nova', url: 'https://dmnova.tech/' },
+  { name: 'Khotoua', url: 'https://khotoua.com/' },
+  { name: 'Jetfi Systems', url: 'https://jetfisystems.de/' },
+  { name: 'NLKit', url: 'https://www.nlkit.com/' },
+  { name: 'elBaladiya.tn', url: 'https://elbaladiya.tn/home' },
+  { name: 'AI Xperts', url: 'https://www.ai-xperts.io/' },
+];

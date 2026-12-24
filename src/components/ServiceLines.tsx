@@ -38,11 +38,11 @@ export default function ServiceLines() {
   ];
 
   return (
-    <section id="service-lines" className="section" style={{ paddingTop: 110, paddingBottom: 20 }}>
+    <section id="service-lines" className="section">
       <Reveal>
         <div style={{ marginBottom: 36 }}>
           <span className="eyebrow">Also of the Order · Sourcing</span>
-          <h2 className="serif" style={{ fontSize: 'clamp(34px, 4.4vw, 62px)', lineHeight: 1.02, marginTop: 16, fontWeight: 500, letterSpacing: '-0.02em' }}>
+          <h2 className="serif section-title">
             We also find <span className="italic" style={{ color: 'var(--vermillion)' }}>people and products</span>.
           </h2>
         </div>

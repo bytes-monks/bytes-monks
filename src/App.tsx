@@ -4,9 +4,7 @@ import About from './components/About';
 import Services from './components/Services';
 import Process from './components/Process';
 import Portfolio from './components/Portfolio';
-import WhyChooseUs from './components/WhyChooseUs';
 import Testimonials from './components/Testimonials';
-import Sponsors from './components/Sponsors';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import ServiceLines from './components/ServiceLines';
@@ -19,15 +17,13 @@ function App() {
       <Navigation />
       <main id="main" tabIndex={-1}>
         <Hero />
-        {/* The offer, then the proof, then how we work */}
-        <Sponsors />
+        {/* The offer, who vouches for it, the work, then how we work */}
+        <Testimonials />
         <Services />
         <Portfolio />
-        <Testimonials />
         <Process />
-        <WhyChooseUs />
-        <ServiceLines />
         <About />
+        <ServiceLines />
         <Contact />
       </main>
       <Footer />
