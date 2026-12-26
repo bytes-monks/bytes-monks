@@ -51,11 +51,6 @@ const HOME_SERVICES = [
     path: '/talent-sourcing',
     description: 'Finding, vetting and placing engineers. Permanent, contract, or an embedded squad.',
   },
-  {
-    name: 'Product Sourcing & Trade',
-    path: '/product-sourcing',
-    description: 'Finding and vetting factories in China, checking the goods, and handling freight to your door.',
-  },
 ];
 
 export function pageJsonLd(path: string): JsonLd[] {

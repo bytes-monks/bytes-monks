@@ -33,8 +33,9 @@ const columns: Col[] = [
     l: [
       { t: 'Tech talent sourcing', to: '/talent-sourcing' },
       { t: 'Hire vetted engineers', to: '/talent-sourcing#bench' },
+      // The only link to this page: it is kept out of the pitch, but a page with
+      // no internal link ranks worse.
       { t: 'Product sourcing from China', to: '/product-sourcing' },
-      { t: 'Inspection & QC', to: '/product-sourcing#assay' },
       { t: 'Join the bench', to: '/talent-sourcing#join' },
     ],
   },
@@ -79,7 +80,7 @@ export default function Footer() {
             Ordo Bytorum · Tunis · MMXXI—
           </div>
           <p className="serif italic" style={{ fontSize: 14, color: 'var(--ink-faint)', marginTop: 16, maxWidth: 280 }}>
-            We build and run software, AI and cloud systems from Tunis. We also source engineers and goods.
+            We build and run software, AI and cloud systems from Tunis. We also find engineers.
           </p>
           <div style={{ display: 'flex', gap: 12, marginTop: 24 }}>
             {socialLinks.map(({ href, Icon, label, external }) => (

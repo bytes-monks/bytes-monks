@@ -53,7 +53,7 @@ export const ROUTES: RouteMeta[] = [
     sources: ['src/App.tsx', 'src/components/Hero.tsx', 'src/components/Portfolio.tsx', 'src/components/About.tsx', 'src/data/caseStudies.ts', 'src/data/services.ts', 'src/data/testimonials.ts'],
     title: 'Software & AI Development Company in Tunis | Bytes Monks',
     description:
-      'Software and AI development from Tunis: web apps, AI agents, data pipelines and managed cloud. We also source engineers, and goods from China.',
+      'Software and AI development from Tunis: web apps, AI agents, data pipelines and managed cloud. We also find and vet engineers for your team.',
     keywords:
       'software development company Tunis, AI development company, custom software, machine learning, data engineering, DevOps, managed hosting',
     ogType: 'website',
@@ -124,7 +124,7 @@ export const ROUTES: RouteMeta[] = [
     imageAlt: 'Bytes Monks pricing',
     title: 'Managed Hosting & Engineering Retainer Pricing | Bytes Monks',
     description:
-      'Prices for managed hosting plans and monthly engineering retainers. Software projects are quoted before they start; sourcing is quoted per brief.',
+      'Prices for managed hosting plans and monthly engineering retainers. Software projects are quoted before they start; talent sourcing is quoted per brief.',
     keywords:
       'software development pricing, engineering retainer, managed platform plans, SaaS pricing, development agency rates',
     ogType: 'website',

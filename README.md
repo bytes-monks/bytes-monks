@@ -72,6 +72,9 @@ capability claims that need confirming, and a `TERMS` object whose figures are
 client name, or testimonial the business cannot yet evidence — if you add one,
 add the evidence with it.
 
+`/product-sourcing` is deliberately off the home page, menu, pricing and contact form.
+It is found through search: keep its footer link and its `ROUTES` entry.
+
 ## Verifying a build
 
 ```bash

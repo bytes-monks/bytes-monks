@@ -15,7 +15,6 @@ const projectTypes = [
   'Managed hosting',
   'Ongoing support (retainer)',
   'Hiring engineers (talent sourcing)',
-  'Sourcing products from China',
   'Other',
 ];
 
