@@ -5,10 +5,11 @@ import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
 import Seo from '../components/Seo';
 import { NumberedRows, Ornament, Reveal, Steps } from '../components/monastic';
-import { Field, FaqRow, SectionHead, SuccessPanel, useFormSubmit, FormError, FORM_ENDPOINT, MoreDetails } from '../components/sourcingUi';
+import { Field, FaqRow, SectionHead, SuccessPanel, useFormSubmit, FormError, FORM_ENDPOINT, MoreDetails, WhatsAppLink } from '../components/sourcingUi';
 import {
   ALSO_SOURCED, bench, disciplines, engagements, faqs, rite, vetting,
 } from '../data/talentSourcing';
+import { WHATSAPP } from '../lib/site';
 import { services } from '../data/services';
 
 type Side = 'brief' | 'bench';
@@ -101,6 +102,9 @@ function SourcingForms({ side, setSide }: { side: Side; setSide: (s: Side) => vo
             {disabled ? 'Sealing…' : side === 'brief' ? 'Seal & Send →' : 'Enter my name in the book →'}
           </button>
           {status === 'error' && <FormError />}
+          <WhatsAppLink cta="talent" className="link-ink serif italic" style={{ fontSize: 18, alignSelf: 'center' }}>
+            or ask on WhatsApp → {WHATSAPP.label}
+          </WhatsAppLink>
           <p className="mono" style={{ fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink-faint)', textAlign: 'center' }}>
             {side === 'brief' ? 'No spam. No obligation.' : 'No fee, ever. We ask before sending your CV anywhere. Kept for 2 years at most, deleted sooner if you ask.'}
           </p>

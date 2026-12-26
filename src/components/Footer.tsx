@@ -1,11 +1,13 @@
-import { Mail, Linkedin, Github } from 'lucide-react';
+import { Mail, MessageCircle, Linkedin, Github } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Mark, Wordmark } from './Logo';
 import { prefetchRoute } from '../routes';
 import { CONSENT_OPEN_EVENT } from '../lib/track';
+import { WHATSAPP } from '../lib/site';
 
 const socialLinks = [
   { href: 'mailto:contact@bytesmonks.com', Icon: Mail, label: 'Email', external: false },
+  { href: WHATSAPP.url, Icon: MessageCircle, label: 'WhatsApp', external: true, cta: 'whatsapp-footer' },
   { href: 'https://www.linkedin.com/company/bytes-monks/', Icon: Linkedin, label: 'LinkedIn', external: true },
   { href: 'https://github.com/bytes-monks', Icon: Github, label: 'GitHub', external: true },
 ];
@@ -33,8 +35,9 @@ const columns: Col[] = [
     l: [
       { t: 'Tech talent sourcing', to: '/talent-sourcing' },
       { t: 'Hire vetted engineers', to: '/talent-sourcing#bench' },
+      // The only link to this page: it is kept out of the pitch, but a page with
+      // no internal link ranks worse.
       { t: 'Product sourcing from China', to: '/product-sourcing' },
-      { t: 'Inspection & QC', to: '/product-sourcing#assay' },
       { t: 'Join the bench', to: '/talent-sourcing#join' },
     ],
   },
@@ -79,16 +82,17 @@ export default function Footer() {
             Ordo Bytorum · Tunis · MMXXI—
           </div>
           <p className="serif italic" style={{ fontSize: 14, color: 'var(--ink-faint)', marginTop: 16, maxWidth: 280 }}>
-            We build and run software, AI and cloud systems from Tunis. We also source engineers and goods.
+            We build and run software, AI and cloud systems from Tunis. We also find engineers.
           </p>
           <div style={{ display: 'flex', gap: 12, marginTop: 24 }}>
-            {socialLinks.map(({ href, Icon, label, external }) => (
+            {socialLinks.map(({ href, Icon, label, external, cta }) => (
               <a
                 key={label}
                 href={href}
                 target={external ? '_blank' : undefined}
                 rel={external ? 'noopener noreferrer' : undefined}
                 aria-label={label}
+                data-cta={cta}
                 style={{ width: 38, height: 38, border: '1px solid var(--rule)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--ink-soft)', transition: 'all 0.2s' }}
                 onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'var(--vermillion)'; e.currentTarget.style.color = 'var(--vermillion)'; }}
                 onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'var(--rule)'; e.currentTarget.style.color = 'var(--ink-soft)'; }}

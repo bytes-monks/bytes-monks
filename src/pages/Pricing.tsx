@@ -92,7 +92,7 @@ export default function Pricing() {
               engineering hours each month.
             </p>
             <p className="serif" style={{ fontSize: 17, color: 'var(--ink-soft)', maxWidth: 600, lineHeight: 1.5, marginTop: 14 }}>
-              Sourcing is quoted per brief: see <Link to="/talent-sourcing" className="link-ink">talent sourcing</Link> and <Link to="/product-sourcing" className="link-ink">product sourcing</Link>.
+              Hiring engineers is quoted per brief: see <Link to="/talent-sourcing" className="link-ink">talent sourcing</Link>.
             </p>
           </div>
 

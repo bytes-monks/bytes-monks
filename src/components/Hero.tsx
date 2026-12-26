@@ -67,7 +67,7 @@ const lines: TermLine[] = [
   { text: 'ls ./disciplines', kind: 'prompt', pause: 300 },
   { text: 'ai/   software/   data/   devops/', kind: 'out', pause: 380, break: true },
   { text: 'ls ./also', kind: 'prompt', pause: 300 },
-  { text: 'talent-sourcing/   product-sourcing/', kind: 'out', pause: 380, break: true },
+  { text: 'talent-sourcing/', kind: 'out', pause: 380, break: true },
   { text: 'head -1 vows.txt', kind: 'prompt', pause: 300 },
   { text: 'I. Senior hands only.', kind: 'out', pause: 340, break: true },
   { text: '→ ready.', kind: 'key', pause: 1200 },
@@ -76,7 +76,6 @@ const lines: TermLine[] = [
 const doors = [
   { latin: 'Ars Fabricandi', title: 'Software & AI', line: 'We build it, then run it.', to: '/#services' },
   { latin: 'Ars Vocandi', title: 'Talent sourcing', line: 'Engineers, vetted by engineers.', to: '/talent-sourcing' },
-  { latin: 'Ars Mercatoria', title: 'China sourcing', line: 'Goods inspected before you pay the balance.', to: '/product-sourcing' },
 ];
 
 const marginalia = [
@@ -148,7 +147,7 @@ export default function Hero() {
             <Reveal delay={220}>
               <p className="serif italic" style={{ fontSize: 'clamp(19px, 1.6vw, 22px)', lineHeight: 1.5, maxWidth: 560, color: 'var(--ink-soft)', marginBottom: 28 }}>
                 AI agents, web apps, data pipelines and managed cloud, from engineers in Tunis.
-                We also find engineers, and source goods from China.
+                We also find engineers for your team.
               </p>
             </Reveal>
 

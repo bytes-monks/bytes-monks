@@ -11,7 +11,6 @@ const navLinks = [
   { name: 'Services', latin: 'The Disciplines', to: '/#services' },
   { name: 'Work', latin: 'Chronicles', to: '/#portfolio' },
   { name: 'Talent sourcing', latin: 'Ars Vocandi', to: '/talent-sourcing', page: true },
-  { name: 'China sourcing', latin: 'Ars Mercatoria', to: '/product-sourcing', page: true },
   { name: 'Pricing', latin: 'The Tariff', to: '/pricing', page: true },
   { name: 'Careers', latin: 'Take Vows', to: '/hiring', page: true },
 ];

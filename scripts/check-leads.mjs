@@ -131,6 +131,16 @@ const cases = {
     await p.click(p.button('I am hiring'))
     assert.equal(p.$('#role').value, 'Backend engineer')
   },
+  'China sourcing is off the home page but still linked for search': async () => {
+    const p = await open('/')
+    assert.doesNotMatch(p.$('main').textContent + p.$('nav').textContent + p.$('meta[name="description"]').content, /china|product.sourcing/i)
+    assert(p.$('footer a[href="/product-sourcing"]'))
+  },
+  'WhatsApp is next to every lead form': async () => {
+    for (const path of ['/', '/product-sourcing', '/talent-sourcing']) {
+      assert((await open(path)).$('main a[href="https://wa.me/21655966277"]'), `no WhatsApp link on ${path}`)
+    }
+  },
   'the phone menu closes when its link is already in the URL': async () => {
     const p = await open('/')
     for (let tap = 1; tap <= 2; tap++) {
