@@ -9,6 +9,7 @@ export const SITE_NAME = 'Bytes Monks';
 export const SITE_LOCALE = 'en_US';
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.png`;
 export const CONTACT_EMAIL = 'contact@bytesmonks.com';
+export const WHATSAPP = { label: '+216 55 966 277', url: 'https://wa.me/21655966277' };
 
 /** Fallback so every route emits the tag — otherwise <Seo> would leave the
  *  previous route's keywords in the head on client-side navigation. */

@@ -84,6 +84,7 @@ const sections = [
       'Crash reporting providers — crash logs and device details from our apps.',
       'Hiring companies — a candidate\'s profile, only with that candidate\'s agreement.',
       'Payment processors — only what is needed to take the payment.',
+      'WhatsApp (Meta) — your number and messages, only if you write to us there.',
       'Form delivery provider — receives what you send through our website forms and passes it to us.',
       'Cloud hosting providers — under data-processing agreements.',
       'Authorities — when the law, a court order, or someone\'s safety requires it.',
@@ -166,7 +167,7 @@ export default function PrivacyPolicy() {
     <LegalLayout
       title="Privacy Policy"
       subtitle="Legal"
-      lastUpdated="December 23, 2026"
+      lastUpdated="December 26, 2026"
       sections={sections}
     />
   );

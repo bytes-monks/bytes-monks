@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { Reveal } from './monastic';
 import { leadSource, track } from '../lib/track';
+import { WHATSAPP } from '../lib/site';
 
 /** Section header used across the site: a monastic eyebrow, a plain heading
  *  that names the section, with one accented phrase, and an optional sub. */
@@ -198,6 +199,14 @@ export function useFormSubmit(formType: string) {
   return { status, submit, reset: () => setStatus('idle'), successRef, disabled: status === 'loading' };
 }
 
+export function WhatsAppLink({ cta, className = 'link-ink', style, children }: { cta: string; className?: string; style?: React.CSSProperties; children: React.ReactNode }) {
+  return (
+    <a href={WHATSAPP.url} target="_blank" rel="noopener noreferrer" data-cta={`whatsapp-${cta}`} className={className} style={style}>
+      {children}<span className="sr-only"> (opens in a new tab)</span>
+    </a>
+  );
+}
+
 /** Takes focus on mount: the submit button was disabled while sending, which
  *  drops keyboard focus back to the top of the page. */
 export function FormError() {
@@ -206,7 +215,8 @@ export function FormError() {
   return (
     <p ref={ref} role="alert" tabIndex={-1} className="mono" style={{ fontSize: 12, letterSpacing: '0.06em', color: 'var(--vermillion)' }}>
       Something went wrong. Please try again or{' '}
-      <a href="mailto:contact@bytesmonks.com" className="link-ink">email us directly</a>.
+      <a href="mailto:contact@bytesmonks.com" className="link-ink">email us directly</a>, or{' '}
+      <WhatsAppLink cta="form-error">write on WhatsApp</WhatsAppLink>.
     </p>
   );
 }

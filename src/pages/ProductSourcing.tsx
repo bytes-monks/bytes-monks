@@ -5,10 +5,11 @@ import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
 import Seo from '../components/Seo';
 import { NumberedRows, Ornament, Reveal, Steps } from '../components/monastic';
-import { Field, FaqRow, SectionHead, SuccessPanel, useFormSubmit, FormError, FORM_ENDPOINT, MoreDetails } from '../components/sourcingUi';
+import { Field, FaqRow, SectionHead, SuccessPanel, useFormSubmit, FormError, FORM_ENDPOINT, MoreDetails, WhatsAppLink } from '../components/sourcingUi';
 import {
   assay, categories, faqs, handled, passage, refusals, theBalance, tradeModels,
 } from '../data/productSourcing';
+import { WHATSAPP } from '../lib/site';
 
 type Door = 'quote' | 'inspection';
 
@@ -97,6 +98,9 @@ function BriefForms({ door, setDoor }: { door: Door; setDoor: (d: Door) => void 
             {disabled ? 'Sealing…' : door === 'quote' ? 'Seal & Send →' : 'Send the supplier to us →'}
           </button>
           {status === 'error' && <FormError />}
+          <WhatsAppLink cta="product" className="link-ink serif italic" style={{ fontSize: 18, alignSelf: 'center' }}>
+            or ask on WhatsApp → {WHATSAPP.label}
+          </WhatsAppLink>
           <p className="mono" style={{ fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink-faint)', textAlign: 'center' }}>
             {door === 'quote' ? 'Photos? Email them after · no obligation' : 'Inspection only · no sourcing fee'}
           </p>

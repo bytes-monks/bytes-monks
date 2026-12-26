@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Ornament } from './monastic';
-import { FORM_ENDPOINT, FormError, SuccessPanel, clearDrafts, drafts } from './sourcingUi';
+import { FORM_ENDPOINT, FormError, SuccessPanel, WhatsAppLink, clearDrafts, drafts } from './sourcingUi';
 import { leadSource, track } from '../lib/track';
 import { services } from '../data/services';
 import { platformPlans, retainerPlans } from '../data/pricing';
+import { WHATSAPP } from '../lib/site';
 
 const projectTypes = [
   'AI / Machine Learning',
@@ -142,6 +143,9 @@ export default function Contact({ topic = '' }: { topic?: string }) {
               <a href="mailto:contact@bytesmonks.com" className="link-ink serif italic" style={{ fontSize: 18, alignSelf: 'flex-start' }}>
                 or write directly → contact@bytesmonks.com
               </a>
+              <WhatsAppLink cta="contact" className="link-ink serif italic" style={{ fontSize: 18, alignSelf: 'flex-start' }}>
+                or on WhatsApp → {WHATSAPP.label}
+              </WhatsAppLink>
               <div className="mono" style={{ fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink-soft)' }}>
                 Reply within 24 hours
               </div>
